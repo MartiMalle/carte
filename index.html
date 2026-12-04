@@ -836,7 +836,7 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
       'salon.exit': 'Touchez l’écran pour quitter', 'salon.card': 'Ma carte', 'salon.whatsapp': 'Mon WhatsApp', 'salon.agency': 'Présentation Agence',
       'toast.signature': 'Signature copiée : collez-la dans Outlook (Paramètres › Signature).', 'toast.signatureFail': 'Copie impossible sur cet appareil.',
       'toast.contact': 'Fiche contact prête : touchez « Créer un contact ».', 'toast.image': "L'image est prête.",
-      'vcard.note': 'Carte en ligne',
+      'vcard.note': 'Carte en ligne', 'signature.link': 'Ma carte de visite →',
     },
     en: {
       kicker: 'Business card', 'tab.card': 'My card', 'tab.whatsapp': 'My WhatsApp', 'tab.agency': 'Agency overview',
@@ -868,7 +868,7 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
       'salon.exit': 'Tap the screen to exit', 'salon.card': 'My card', 'salon.whatsapp': 'My WhatsApp', 'salon.agency': 'Agency overview',
       'toast.signature': 'Signature copied: paste it in Outlook (Settings › Signature).', 'toast.signatureFail': 'Copy is not available on this device.',
       'toast.contact': 'Contact card ready: tap “Create New Contact”.', 'toast.image': 'Your image is ready.',
-      'vcard.note': 'Online card',
+      'vcard.note': 'Online card', 'signature.link': 'My business card →',
     },
   });
 
@@ -939,7 +939,6 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
       p.presentation && `item1.URL:${p.presentation}`,
       p.presentation && 'item1.X-ABLabel:Présentation',
       p.bio && `NOTE:${vEsc(p.bio)}`,
-      `URL;TYPE=HOME:${SITE_URL}`,
       photoB64 && `PHOTO;ENCODING=b;TYPE=JPEG:${photoB64}`,
       'END:VCARD',
     ].filter(Boolean).join('\r\n');
@@ -1898,7 +1897,7 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
     ctx.font = '700 34px Inter, sans-serif';
     ctx.fillText(p.title, 380, 276);
     ctx.font = '500 26px Inter, sans-serif';
-    ctx.fillText(`${p.company} · ${prettyUrl(SITE_URL)}`, 380, 320);
+    ctx.fillText(p.company, 380, 320);
     return c;
   }
   async function shareCanvas(canvas, fileName) {
@@ -1928,13 +1927,13 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
 <tr><td style="font-weight:bold">${esc(p.title)}</td></tr>
 <tr><td>${esc(p.company)}</td></tr>
 <tr><td style="padding-top:8px"><a href="tel:${p.phoneMobile.replace(/[^\d+]/g, '')}" style="color:#000;text-decoration:none">${esc(p.phoneMobile)}</a></td></tr>
-<tr><td><a href="${SITE_URL}" style="color:#001747;font-weight:bold;text-decoration:none">${esc(prettyUrl(SITE_URL))} →</a></td></tr>
+<tr><td><a href="${SITE_URL}" style="color:#001747;font-weight:bold;text-decoration:none">${esc(t('signature.link'))}</a></td></tr>
 </table>`;
   }
   $('signatureBtn').addEventListener('click', async () => {
     const p = state.profile;
     const html = signatureHtml(p);
-    const text = `${p.firstName} ${p.lastName}\n${p.title}\n${p.company}\n${p.phoneMobile}\n${SITE_URL}`;
+    const text = `${p.firstName} ${p.lastName}\n${p.title}\n${p.company}\n${p.phoneMobile}`;
     try {
       if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
         await navigator.clipboard.write([new ClipboardItem({
