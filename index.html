@@ -447,7 +447,6 @@ body { background: transparent; }
 
 .owner-only { display: none !important; }
 body.is-owner .owner-only { display: revert !important; }
-body.is-owner .contact-btn.owner-only { display: grid !important; }
 
 .cta { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); animation: rise .7s 1.2s var(--ease-out) backwards; }
 .cta .btn { text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center; touch-action: manipulation; }
@@ -601,7 +600,7 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
     </div>
   </section>
   </div>
-  <button class="contact-btn owner-only" id="contactBtn" type="button" aria-haspopup="dialog" data-i18n-aria="nc.open">
+  <button class="contact-btn" id="contactBtn" type="button" aria-haspopup="dialog" data-i18n-aria="nc.open">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="8" r="3.6"/><path d="M2.8 20c.6-3.7 3.4-6 6.7-6 1.5 0 2.9.5 4 1.3"/><path d="M18 13.5v7M14.5 17h7"/></svg>
   </button>
   </div>
