@@ -85,6 +85,18 @@ button, input, textarea { font: inherit; }
 .name .line-inner { display: block; }
 .qr { display: block; background: var(--white); padding: 8px; aspect-ratio: 1; width: 136px; border: 0; cursor: zoom-in; }
 .qr svg { display: block; width: 100%; height: 100%; }
+/* Onglet Présentation Agence : bouton « partager sur WhatsApp » à côté du QR */
+#panel-agence { grid-template-rows: 1fr auto; }
+#panel-agence .qr { grid-row: 1 / 3; }
+#panel-agence .caption { grid-column: 2; grid-row: 2; }
+.wa-share { grid-column: 2; grid-row: 1; align-self: start; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #25D366; color: var(--white); box-shadow: 0 6px 18px rgba(37, 211, 102, .35), inset 0 1px 0 rgba(255,255,255,.35); transition: transform .2s ease, box-shadow .2s ease; -webkit-tap-highlight-color: transparent; }
+.wa-share svg { width: 26px; height: 26px; }
+.wa-share:active { transform: scale(.92); }
+@media (hover: hover) { .wa-share:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(37, 211, 102, .45); } }
+.wa-share[hidden] { display: none; }
+#panel-agence.tab-panel:not([hidden]) .wa-share { animation: wa-pop .5s cubic-bezier(.34, 1.56, .64, 1) .15s backwards; }
+@keyframes wa-pop { from { opacity: 0; transform: scale(.4) rotate(-20deg); } }
+@media (prefers-reduced-motion: reduce) { #panel-agence.tab-panel:not([hidden]) .wa-share { animation: none; } }
 .caption { font-size: 12px; line-height: 16px; margin: 0; }
 .caption strong { display: block; font-weight: 700; font-size: 14px; line-height: 18px; margin-bottom: 4px; }
 
@@ -592,6 +604,7 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
         </div>
         <div class="scan tab-panel" id="panel-agence" role="tabpanel" aria-labelledby="tab-agence" hidden>
           <button class="qr" id="qrAgency" type="button" data-hint-key="hint.agency"></button>
+          <a class="wa-share" id="agencyShare" target="_blank" rel="noopener" data-i18n-aria="agency.shareWa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
           <p class="caption" id="agencyCaption"><strong data-i18n="agency.capTitle"></strong><span id="agencyName"></span><a class="caption-link" id="agencyLink" target="_blank" rel="noopener"></a></p>
         </div>
       </div>
@@ -819,6 +832,7 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
       'card.capTitle': 'Ma carte en ligne', 'card.capText': "Scannez pour ouvrir cette carte et m'ajouter à vos contacts. Touchez le code : il s'agrandit 5 secondes.",
       'wa.capTitle': 'Écrivez-moi sur WhatsApp', 'wa.open': 'Ouvrir WhatsApp →',
       'agency.capTitle': "Découvrez l'agence", 'agency.deckName': 'McCANN Conakry — Présentation 2026', 'agency.present': 'Voir la présentation →', 'agency.site': 'Visiter le site →',
+      'agency.shareWa': 'Partager la présentation sur WhatsApp', 'agency.shareText': 'Découvrez McCANN Conakry, la présentation de l’agence 2026 :',
       'hint.card': 'Scannez maintenant pour ouvrir ma carte.', 'hint.whatsapp': "Scannez maintenant pour m'écrire sur WhatsApp.", 'hint.agency': "Scannez maintenant pour découvrir l'agence.",
       'qr.aria': 'Afficher le QR code en grand',
       'cta.add': 'Ajouter à mes contacts', 'cta.book': 'Prendre rendez-vous',
@@ -851,6 +865,7 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
       'card.capTitle': 'My online card', 'card.capText': 'Scan to open this card and add me to your contacts. Tap the code: it grows for 5 seconds.',
       'wa.capTitle': 'Message me on WhatsApp', 'wa.open': 'Open WhatsApp →',
       'agency.capTitle': 'Discover the agency', 'agency.deckName': 'McCANN Conakry — 2026 overview', 'agency.present': 'View the presentation →', 'agency.site': 'Visit the website →',
+      'agency.shareWa': 'Share the presentation on WhatsApp', 'agency.shareText': 'Discover McCANN Conakry, our 2026 agency presentation:',
       'hint.card': 'Scan now to open my card.', 'hint.whatsapp': 'Scan now to message me on WhatsApp.', 'hint.agency': 'Scan now to discover the agency.',
       'qr.aria': 'Show the QR code larger',
       'cta.add': 'Add to my contacts', 'cta.book': 'Book a meeting',
@@ -1070,12 +1085,18 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
   function renderAgency(p) {
     const url = p.presentation || p.website;
     $('qrAgency').hidden = !url;
+    $('agencyShare').hidden = !url;
     $('agencyCaption').hidden = !url;
     if (!url) return;
     $('qrAgency').innerHTML = qrToSvg(makeQr(url));
     $('agencyName').textContent = p.company || 'McCANN';
     $('agencyLink').href = url;
     $('agencyLink').textContent = t(p.presentation ? 'agency.present' : 'agency.site');
+    // Partage via WhatsApp : message prêt à envoyer, le destinataire est choisi dans WhatsApp
+    const share = $('agencyShare');
+    share.href = `https://wa.me/?text=${encodeURIComponent(`${t('agency.shareText')} ${url}`)}`;
+    share.setAttribute('aria-label', t('agency.shareWa'));
+    share.title = t('agency.shareWa');
   }
 
   // ---------- Diaporama ----------
