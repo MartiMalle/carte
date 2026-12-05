@@ -767,8 +767,8 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
   const CARD = Object.freeze({
     common: {
       firstName: 'Mamadou', lastName: 'Mallé', company: 'McCANN Conakry',
-      phoneMobile: '+224 626 26 26 74', phoneWork: '', phoneOther: '',
-      emailWork: '', emailPersonal: '',
+      phoneMobile: '+224 626 26 26 74', phoneWork: '+224 620 57 19 06', phoneOther: '',
+      emailWork: 'm.malle@mccannconakry.com', emailPersonal: 'martimalle@gmail.com',
       website: 'https://www.mccann.com', presentation: '',
       bookingUrl: '',      // lien de prise de rendez-vous (Outlook, Calendly…) — vide : demande par WhatsApp
       introVideoUrl: '',   // vidéo de présentation (YouTube, Vimeo ou fichier .mp4)
@@ -817,8 +817,8 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
       'book.message': 'Bonjour Mamadou, je souhaiterais planifier un rendez-vous avec vous.',
       'whoami.title': 'Qui suis-je ?', 'works.title': 'Réalisations', 'works.brands': 'Ils m’ont confié leur marque',
       'works.institutions': 'Institutions', 'works.skills': 'Expertises',
-      'links.aria': 'Coordonnées', 'link.mobile': 'Mobile', 'link.work': 'Bureau', 'link.whatsapp': 'WhatsApp', 'link.emailWork': 'E-mail pro',
-      'link.emailPersonal': 'E-mail perso', 'link.site': 'Site web', 'link.presentation': "Présentation de l'agence",
+      'links.aria': 'Coordonnées', 'link.mobile': 'Mobile', 'link.work': 'Bureau', 'link.phone2': 'Téléphone 2', 'link.whatsapp': 'WhatsApp', 'link.emailWork': 'E-mail McCANN',
+      'link.emailPersonal': 'Gmail', 'link.site': 'Site web', 'link.presentation': "Présentation de l'agence",
       'owner.title': 'Mes outils', 'owner.salon': 'Mode salon', 'owner.history': 'Mes rencontres', 'owner.story': 'Image Story',
       'owner.linkedin': 'Bannière LinkedIn', 'owner.signature': 'Copier ma signature e-mail',
       'nc.open': 'Enregistrer un nouveau contact', close: 'Fermer', 'nc.kicker': 'Nouveau contact', 'nc.title1': 'Enregistrer', 'nc.title2': 'un contact',
@@ -849,8 +849,8 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
       'book.message': 'Hello Mamadou, I would like to schedule a meeting with you.',
       'whoami.title': 'About me', 'works.title': 'Track record', 'works.brands': 'Brands that trusted me',
       'works.institutions': 'Institutions', 'works.skills': 'Expertise',
-      'links.aria': 'Contact details', 'link.mobile': 'Mobile', 'link.work': 'Office', 'link.whatsapp': 'WhatsApp', 'link.emailWork': 'Work email',
-      'link.emailPersonal': 'Personal email', 'link.site': 'Website', 'link.presentation': 'Agency presentation',
+      'links.aria': 'Contact details', 'link.mobile': 'Mobile', 'link.work': 'Office', 'link.phone2': 'Phone 2', 'link.whatsapp': 'WhatsApp', 'link.emailWork': 'McCANN email',
+      'link.emailPersonal': 'Gmail', 'link.site': 'Website', 'link.presentation': 'Agency presentation',
       'owner.title': 'My tools', 'owner.salon': 'Event mode', 'owner.history': 'People I met', 'owner.story': 'Story image',
       'owner.linkedin': 'LinkedIn banner', 'owner.signature': 'Copy my email signature',
       'nc.open': 'Save a new contact', close: 'Close', 'nc.kicker': 'New contact', 'nc.title1': 'Save', 'nc.title2': 'a contact',
@@ -894,7 +894,7 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
 
   const PHONES = [
     { key: 'phoneMobile', label: 'link.mobile', vType: 'CELL' },
-    { key: 'phoneWork', label: 'link.work', vType: 'WORK,VOICE' },
+    { key: 'phoneWork', label: 'link.phone2', vType: 'CELL' },
     { key: 'phoneOther', label: 'link.whatsapp', vType: 'CELL' },
   ];
   const EMAILS = [
