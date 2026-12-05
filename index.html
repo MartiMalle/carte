@@ -772,7 +772,6 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
       phoneMobile: '+224 626 26 26 74', phoneWork: '+224 610 26 26 73', phoneOther: '',
       emailWork: 'm.malle@mccannconakry.com', emailPersonal: 'martimalle@gmail.com',
       website: 'https://www.mccann-afrique.com',
-      presentation: `${SITE_URL}presentation/`, // présentation agence 2026, hébergée avec la carte
       bookingUrl: '',      // lien de prise de rendez-vous (Outlook, Calendly…) — vide : demande par WhatsApp
       introVideoUrl: '',   // vidéo de présentation (YouTube, Vimeo ou fichier .mp4)
       showreelUrl: '',     // showreel (YouTube, Vimeo ou fichier .mp4)
@@ -781,12 +780,14 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
       title: 'Directeur de création',
       office: { place: 'Hôtel Radisson Blu', city: 'Conakry', country: 'Guinée' },
       introVideoUrl: 'assets/intro-fr.mp4', // présentation de 15 s, voix clonée (Higgsfield)
+      presentation: `${SITE_URL}presentation/`, deckLabel: 'Présentation',
       bio: "Directeur de création chez McCANN Conakry depuis 2018, je transforme des briefs en campagnes depuis vingt ans, au Mali puis en Guinée. Graphiste et vidéaste de formation, je construis des plateformes de marque et des campagnes 360° pour plus de 60 marques et institutions, d’Orange à l’UNICEF. Film, motion 3D et IA générative font partie de mes outils au quotidien.",
     },
     en: {
       title: 'Creative Director',
       office: { place: 'Radisson Blu Hotel', city: 'Conakry', country: 'Guinea' },
       introVideoUrl: 'assets/intro-en.mp4',
+      presentation: `${SITE_URL}presentation/en/`, deckLabel: 'Presentation', // version anglaise de la présentation
       bio: "Creative Director at McCANN Conakry since 2018, I have been turning briefs into campaigns for twenty years, first in Mali, then in Guinea. A graphic designer and video maker by training, I build brand platforms and 360° campaigns for more than 60 brands and institutions, from Orange to UNICEF. Film, 3D motion and generative AI are part of my everyday toolkit.",
     },
   });
@@ -945,7 +946,7 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
       p.office && `ADR;TYPE=WORK:;;${vEsc(p.office.place)};${vEsc(p.office.city)};;;${vEsc(p.office.country)}`,
       p.website && `URL;TYPE=WORK:${p.website}`,
       p.presentation && `item1.URL:${p.presentation}`,
-      p.presentation && 'item1.X-ABLabel:Présentation',
+      p.presentation && `item1.X-ABLabel:${p.deckLabel}`,
       p.bio && `NOTE:${vEsc(p.bio)}`,
       photoB64 && `PHOTO;ENCODING=b;TYPE=JPEG:${photoB64}`,
       'END:VCARD',
