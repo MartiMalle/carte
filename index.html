@@ -409,8 +409,8 @@ body { background: transparent; }
 .card { touch-action: pan-y; }
 .card-stage.is-flipping .card { box-shadow: 0 30px 60px rgba(0,0,0,.45); }
 /* Profondeur pendant la rotation : les textes « flottent » au-dessus de la photo */
-.card-stage.is-flipping .name { text-shadow: 0 14px 22px rgba(0,8,30,.55); }
-.card-stage.is-flipping .kicker, .card-stage.is-flipping .role, .card-stage.is-flipping .company { text-shadow: 0 8px 16px rgba(0,8,30,.45); }
+.card-stage.is-flipping .name { text-shadow: 0 22px 30px rgba(0,8,30,.65); }
+.card-stage.is-flipping .kicker, .card-stage.is-flipping .role, .card-stage.is-flipping .company { text-shadow: 0 14px 22px rgba(0,8,30,.55); }
 .card-stage.is-flipping .tabbar, .card-stage.is-flipping .tab-panels { filter: drop-shadow(0 10px 14px rgba(0,8,30,.35)); }
 .card-stage > .contact-btn { animation: pop .7s 1.1s var(--ease-pop) backwards; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 /* Pendant l'agrandissement d'un QR, l'icône s'efface */
@@ -1612,28 +1612,28 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
   // (px ; négatif = derrière la surface). Pendant la rotation, une couche haute glisse davantage
   // que la carte et la photo glisse en sens inverse : l'œil lit l'écart comme de la profondeur.
   const FLIP_DEPTH_LAYERS = [
-    ['.slides', -28, 1.08],
-    ['.kicker', 26, 1.03],
-    ['.name', 52, 1.08],
-    ['.role', 38, 1.04],
-    ['.company', 30, 1.03],
-    ['.tabbar', 16, 1.02],
-    ['.tab-panels', 22, 1.03],
-    ['.glass-shine', -70, 1],
+    // [sélecteur, hauteur en px, agrandissement, flou de profondeur de champ en px]
+    ['.slides', -52, 1.14, 3.5],
+    ['.kicker', 46, 1.05, 0],
+    ['.name', 92, 1.14, 0],
+    ['.role', 66, 1.08, 0],
+    ['.company', 54, 1.06, 0],
+    ['.tabbar', 28, 1.03, 0],
+    ['.tab-panels', 38, 1.05, 0],
+    ['.glass-shine', -110, 1, 0],
   ];
   const depthEls = FLIP_DEPTH_LAYERS
-    .map(([sel, depth, scale]) => ({ el: document.querySelector(`#card ${sel}`), depth, scale }))
+    .map(([sel, depth, scale, blur]) => ({ el: document.querySelector(`#card ${sel}`), depth, scale, blur }))
     .filter(layer => layer.el);
 
   /** Fait glisser les couches pendant une moitié de rotation (phase « out » vers la tranche, « in » au retour). */
   function animateDepth(phase, sign, duration, easing) {
-    return depthEls.map(({ el, depth, scale }) => {
+    return depthEls.map(({ el, depth, scale, blur }) => {
       const x = sign * depth;
+      const f = (tx, sc, bl) => (blur ? { transform: `translateX(${tx}px) scale(${sc})`, filter: `blur(${bl}px)` } : { transform: `translateX(${tx}px) scale(${sc})` });
       const frames = phase === 'out'
-        ? [{ transform: 'translateX(0) scale(1)' }, { transform: `translateX(${x}px) scale(${scale})` }]
-        : [{ transform: `translateX(${-x}px) scale(${scale})` },
-           { transform: `translateX(${x * .12}px) scale(${1 + (scale - 1) * .3})`, offset: .7 },
-           { transform: 'translateX(0) scale(1)' }];
+        ? [f(0, 1, 0), f(x, scale, blur)]
+        : [{ ...f(-x, scale, blur) }, { ...f(x * .12, 1 + (scale - 1) * .3, blur * .3), offset: .7 }, f(0, 1, 0)];
       return el.animate(frames, { duration, easing }).finished;
     });
   }
