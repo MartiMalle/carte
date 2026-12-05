@@ -1,5 +1,5 @@
 // Hors ligne : la carte et ses fichiers sont gardés sur le téléphone après la première visite.
-const CACHE = 'carte-9075b84237c6';
+const CACHE = 'carte-3bf7270919db';
 const FILES = [
   "./",
   "index.html",
@@ -40,6 +40,8 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  // La présentation agence (dossier presentation/) n'est pas gardée hors ligne : trop lourde
+  if (new URL(request.url).pathname.includes('/presentation/')) return;
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)

@@ -767,9 +767,10 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
   const CARD = Object.freeze({
     common: {
       firstName: 'Mamadou', lastName: 'Mallé', company: 'McCANN Conakry',
-      phoneMobile: '+224 626 26 26 74', phoneWork: '+224 620 57 19 06', phoneOther: '',
+      phoneMobile: '+224 626 26 26 74', phoneWork: '+224 610 26 26 73', phoneOther: '',
       emailWork: 'm.malle@mccannconakry.com', emailPersonal: 'martimalle@gmail.com',
-      website: 'https://www.mccann.com', presentation: '',
+      website: 'https://www.mccann.com',
+      presentation: `${SITE_URL}presentation/`, // présentation agence 2026, hébergée avec la carte
       bookingUrl: '',      // lien de prise de rendez-vous (Outlook, Calendly…) — vide : demande par WhatsApp
       introVideoUrl: '',   // vidéo de présentation (YouTube, Vimeo ou fichier .mp4)
       showreelUrl: '',     // showreel (YouTube, Vimeo ou fichier .mp4)
@@ -812,7 +813,7 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
       kicker: 'Carte de visite', 'tab.card': 'Ma carte', 'tab.whatsapp': 'Mon WhatsApp', 'tab.agency': 'Présentation Agence',
       'card.capTitle': 'Ma carte en ligne', 'card.capText': "Scannez pour ouvrir cette carte et m'ajouter à vos contacts. Touchez le code : il s'agrandit 5 secondes.",
       'wa.capTitle': 'Écrivez-moi sur WhatsApp', 'wa.open': 'Ouvrir WhatsApp →',
-      'agency.capTitle': "Découvrez l'agence", 'agency.present': 'Voir la présentation →', 'agency.site': 'Visiter le site →',
+      'agency.capTitle': "Découvrez l'agence", 'agency.deckName': 'McCANN Conakry — Présentation 2026', 'agency.present': 'Voir la présentation →', 'agency.site': 'Visiter le site →',
       'hint.card': 'Scannez maintenant pour ouvrir ma carte.', 'hint.whatsapp': "Scannez maintenant pour m'écrire sur WhatsApp.", 'hint.agency': "Scannez maintenant pour découvrir l'agence.",
       'qr.aria': 'Afficher le QR code en grand',
       'cta.add': 'Ajouter à mes contacts', 'cta.book': 'Prendre rendez-vous',
@@ -844,7 +845,7 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
       kicker: 'Business card', 'tab.card': 'My card', 'tab.whatsapp': 'My WhatsApp', 'tab.agency': 'Agency overview',
       'card.capTitle': 'My online card', 'card.capText': 'Scan to open this card and add me to your contacts. Tap the code: it grows for 5 seconds.',
       'wa.capTitle': 'Message me on WhatsApp', 'wa.open': 'Open WhatsApp →',
-      'agency.capTitle': 'Discover the agency', 'agency.present': 'View the presentation →', 'agency.site': 'Visit the website →',
+      'agency.capTitle': 'Discover the agency', 'agency.deckName': 'McCANN Conakry — 2026 overview', 'agency.present': 'View the presentation →', 'agency.site': 'Visit the website →',
       'hint.card': 'Scan now to open my card.', 'hint.whatsapp': 'Scan now to message me on WhatsApp.', 'hint.agency': 'Scan now to discover the agency.',
       'qr.aria': 'Show the QR code larger',
       'cta.add': 'Add to my contacts', 'cta.book': 'Book a meeting',
@@ -983,7 +984,7 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
       ...EMAILS.filter(e => p[e.key]).map(e => ({ label: t(e.label), value: p[e.key], href: `mailto:${p[e.key]}` })),
       p.office && { label: t('link.office'), value: officeLabel(p.office), href: mapsUrl(p.office), external: true },
       p.website && { label: t('link.site'), value: prettyUrl(p.website), href: p.website, external: true },
-      p.presentation && { label: t('link.presentation'), value: prettyUrl(p.presentation), href: p.presentation, external: true },
+      p.presentation && { label: t('link.presentation'), value: t('agency.deckName'), href: p.presentation, external: true },
     ].filter(Boolean);
   }
 
