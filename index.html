@@ -542,9 +542,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); animation: pop .5s var(--ease-pop) both; }
 .unmute svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .unmute[hidden] { display: none; }
-/* Profondeur : les éléments À L'INTÉRIEUR des encadrés flottent à des hauteurs différentes (les encadrés restent fixes) */
-.has-depth { will-change: translate; filter: drop-shadow(0 calc(var(--z, 0) * .35px) calc(var(--z, 0) * .7px) rgba(0, 6, 25, .32)); }
-@media (prefers-reduced-motion: reduce) { .has-depth { will-change: auto; translate: none !important; } }
+
 
 /* Réalisations */
 .works { position: relative; overflow: hidden; padding: var(--space-3) var(--space-4) var(--space-4); border-radius: 24px;
@@ -1972,7 +1970,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     if (next === lang || !I18N[next]) return;
     lang = next;
     safeStorage.set(LANG_KEY, lang);
-    rerenderTexts(); // textes, profondeurs de la parallaxe et vidéo de la nouvelle langue
+    rerenderTexts(); // textes et vidéo de la nouvelle langue
     playIntro();
   }
   document.querySelectorAll('.lang button').forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
@@ -2354,53 +2352,6 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     if (btn) btn.hidden = !e.target.muted;
   }, true);
 
-  // ---------- Parallaxe des éléments intérieurs (Qui suis-je, Réalisations, contacts) ----------
-  // Chaque élément a sa propre « hauteur » (px) : au défilement et à l'inclinaison du téléphone,
-  // les plus hauts bougent davantage. Les encadrés eux-mêmes ne bougent pas.
-  const PARALLAX_SCROLL_K = 0.9;
-  const PARALLAX_TILT_X = 0.45;
-  const PARALLAX_TILT_Y = 0.35;
-  const PARALLAX_GROUPS = [
-    ['#whoami', [['.whoami-title', [8]], ['.whoami-text', [16]], ['#introVideo', [30]]]],
-    ['#works', [['.whoami-title', [6]], ['.stat', [16, 34, 26, 42]], ['.award', [30, 18]], ['.works-label', [8]],
-                ['.marquee', [12, 22]], ['.chip', [10, 24, 16, 30, 14]], ['#showreel', [24]]]],
-    ['#links', [['.link', [12, 30, 20, 36, 24]]]],
-  ];
-  let parallaxLayers = [];
-
-  function collectParallaxLayers() {
-    parallaxLayers = PARALLAX_GROUPS.flatMap(([sectionSel, rules]) => {
-      const section = document.querySelector(sectionSel);
-      if (!section) return [];
-      return rules.flatMap(([sel, depths]) => [...section.querySelectorAll(sel)].map((el, i) => {
-        const depth = depths[i % depths.length];
-        el.classList.add('has-depth');
-        el.style.setProperty('--z', depth);
-        return { section, el, depth };
-      }));
-    });
-  }
-
-  let lastTilt = { x: 0, y: 0 };
-  function parallaxFrame() {
-    const vh = innerHeight;
-    if (!touching) lastTilt = tilt.current; // pendant un toucher, l'inclinaison est figée (fiabilité des touchers sur iPhone)
-    const centers = new Map();
-    parallaxLayers.forEach(({ section }) => {
-      if (centers.has(section)) return;
-      const r = section.getBoundingClientRect(); // les encadrés ne bougent pas : pas d'effet de rebouclage
-      centers.set(section, r.bottom < -vh || r.top > 2 * vh ? null : clamp((r.top + r.height / 2 - vh / 2) / vh, -1, 1));
-    });
-    parallaxLayers.forEach(({ section, el, depth }) => {
-      const d = centers.get(section);
-      if (d === null) return;
-      const x = lastTilt.x * depth * PARALLAX_TILT_X;
-      const y = d * depth * PARALLAX_SCROLL_K + lastTilt.y * depth * PARALLAX_TILT_Y;
-      el.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
-    });
-    requestAnimationFrame(parallaxFrame);
-  }
-
   // ---------- Démarrage ----------
   function rerenderTexts() {
     state = { ...state, profile: profileFor(lang) };
@@ -2408,7 +2359,6 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     render(state.profile, true);
     renderWorks();
     renderCta();
-    collectParallaxLayers();
     const video = introVideoEl(); // nouvelle langue : nouvelle vidéo, relancée si elle est à l'écran
     if (video) requestAnimationFrame(() => {
       const r = $('introVideo').getBoundingClientRect();
@@ -2423,7 +2373,6 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
   }
 
   start();
-  if (!prefersReducedMotion()) requestAnimationFrame(parallaxFrame);
 
   // Hors ligne : la carte reste disponible une fois ouverte
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
