@@ -460,6 +460,8 @@ body { background: transparent; }
 .owner-only { display: none !important; }
 body.is-owner .owner-only { display: revert !important; }
 body.is-owner .contact-btn.owner-only { display: grid !important; }
+/* Onglets et QR codes : réservés à mon téléphone, jamais affichés chez l'interlocuteur */
+body:not(.is-owner) .tabbar, body:not(.is-owner) .tab-panels { display: none !important; }
 
 .cta { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); animation: rise .7s 1.2s var(--ease-out) backwards; }
 .cta .btn { text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center; touch-action: manipulation; }
