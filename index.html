@@ -536,6 +536,15 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
 .video iframe, .video video { width: 100%; height: 100%; border: 0; display: block; }
 #introVideo { aspect-ratio: 3 / 4; max-width: 320px; }
 #introVideo video { object-fit: cover; }
+#introVideo { position: relative; }
+.unmute { position: absolute; right: 12px; bottom: 60px; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 9px 14px 9px 11px; border: 0; border-radius: 999px;
+  background: rgba(0,12,40,.72); color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; touch-action: manipulation;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); animation: pop .5s var(--ease-pop) both; }
+.unmute svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.unmute[hidden] { display: none; }
+/* Profondeur : les éléments À L'INTÉRIEUR des encadrés flottent à des hauteurs différentes (les encadrés restent fixes) */
+.has-depth { will-change: translate; filter: drop-shadow(0 calc(var(--z, 0) * .35px) calc(var(--z, 0) * .7px) rgba(0, 6, 25, .32)); }
+@media (prefers-reduced-motion: reduce) { .has-depth { will-change: auto; translate: none !important; } }
 
 /* Réalisations */
 .works { position: relative; overflow: hidden; padding: var(--space-3) var(--space-4) var(--space-4); border-radius: 24px;
@@ -921,7 +930,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
       'qr.aria': 'Afficher le QR code en grand',
       'cta.add': 'Ajouter à mes contacts', 'cta.book': 'Prendre rendez-vous',
       'book.message': 'Bonjour Mamadou, je souhaiterais planifier un rendez-vous avec vous.',
-      'whoami.title': 'Qui suis-je ?', 'works.title': 'Réalisations', 'works.brands': 'Ils m’ont confié leur marque',
+      'whoami.title': 'Qui suis-je ?', 'video.unmute': 'Activer le son', 'works.title': 'Réalisations', 'works.brands': 'Ils m’ont confié leur marque',
       'works.institutions': 'Institutions', 'works.skills': 'Expertises',
       'links.aria': 'Coordonnées', 'link.mobile': 'Mobile', 'link.work': 'Bureau', 'link.phone2': 'Téléphone 2', 'link.office': 'Bureau', 'link.whatsapp': 'WhatsApp', 'link.emailWork': 'E-mail McCANN',
       'link.emailPersonal': 'Gmail', 'link.site': 'Site web', 'link.presentation': "Présentation de l'agence",
@@ -958,7 +967,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
       'qr.aria': 'Show the QR code larger',
       'cta.add': 'Add to my contacts', 'cta.book': 'Book a meeting',
       'book.message': 'Hello Mamadou, I would like to schedule a meeting with you.',
-      'whoami.title': 'About me', 'works.title': 'Track record', 'works.brands': 'Brands that trusted me',
+      'whoami.title': 'About me', 'video.unmute': 'Turn sound on', 'works.title': 'Track record', 'works.brands': 'Brands that trusted me',
       'works.institutions': 'Institutions', 'works.skills': 'Expertise',
       'links.aria': 'Contact details', 'link.mobile': 'Mobile', 'link.work': 'Office', 'link.phone2': 'Phone 2', 'link.office': 'Office', 'link.whatsapp': 'WhatsApp', 'link.emailWork': 'McCANN email',
       'link.emailPersonal': 'Gmail', 'link.site': 'Website', 'link.presentation': 'Agency presentation',
@@ -1963,11 +1972,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     if (next === lang || !I18N[next]) return;
     lang = next;
     safeStorage.set(LANG_KEY, lang);
-    state = { ...state, profile: profileFor(lang) };
-    applyI18n();
-    render(state.profile, true);
-    renderWorks();
-    renderCta();
+    rerenderTexts(); // textes, profondeurs de la parallaxe et vidéo de la nouvelle langue
     playIntro();
   }
   document.querySelectorAll('.lang button').forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
@@ -2287,6 +2292,115 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     }
   });
 
+  // ---------- Vidéo « Qui suis-je ? » : lecture automatique à chaque fois qu'elle apparaît ----------
+  // Les navigateurs n'autorisent la lecture automatique qu'en muet : on essaie avec le son si la
+  // personne l'a déjà activé, sinon en muet avec un bouton « Activer le son ».
+  const VIDEO_VISIBLE_RATIO = 0.55;
+  let wantsSound = false;
+  const UNMUTE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+  function introVideoEl() { return $('introVideo').querySelector('video'); }
+
+  function ensureUnmuteButton(video) {
+    let btn = $('introVideo').querySelector('.unmute');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'unmute';
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const v = introVideoEl();
+        if (!v) return;
+        wantsSound = true;
+        v.muted = false;
+        v.play().catch(err => console.warn('Lecture avec le son refusée', err));
+        btn.hidden = true;
+      });
+      $('introVideo').append(btn);
+    }
+    btn.innerHTML = `${UNMUTE_ICON}<span>${t('video.unmute')}</span>`;
+    btn.hidden = !video.muted;
+    return btn;
+  }
+
+  async function autoplayIntro() {
+    const video = introVideoEl();
+    if (!video || !video.paused) return;
+    if (video.ended) video.currentTime = 0;
+    video.muted = !wantsSound;
+    try {
+      await video.play();
+    } catch (err) {
+      if (video.muted) { console.warn('Lecture automatique impossible', err); return; }
+      video.muted = true; // le son n'est pas autorisé sans geste : on relance en muet
+      try { await video.play(); } catch (err2) { console.warn('Lecture automatique impossible', err2); return; }
+    }
+    ensureUnmuteButton(video);
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => entries.forEach(entry => {
+      const video = introVideoEl();
+      if (!video) return;
+      if (entry.isIntersecting && entry.intersectionRatio >= VIDEO_VISIBLE_RATIO) autoplayIntro();
+      else if (!video.paused) video.pause();
+    }), { threshold: [0, VIDEO_VISIBLE_RATIO] }).observe($('introVideo'));
+  }
+  // La personne coupe ou remet le son avec les commandes de la vidéo : on s'en souvient
+  $('introVideo').addEventListener('volumechange', e => {
+    if (e.target.tagName !== 'VIDEO') return;
+    wantsSound = !e.target.muted;
+    const btn = $('introVideo').querySelector('.unmute');
+    if (btn) btn.hidden = !e.target.muted;
+  }, true);
+
+  // ---------- Parallaxe des éléments intérieurs (Qui suis-je, Réalisations, contacts) ----------
+  // Chaque élément a sa propre « hauteur » (px) : au défilement et à l'inclinaison du téléphone,
+  // les plus hauts bougent davantage. Les encadrés eux-mêmes ne bougent pas.
+  const PARALLAX_SCROLL_K = 0.9;
+  const PARALLAX_TILT_X = 0.45;
+  const PARALLAX_TILT_Y = 0.35;
+  const PARALLAX_GROUPS = [
+    ['#whoami', [['.whoami-title', [8]], ['.whoami-text', [16]], ['#introVideo', [30]]]],
+    ['#works', [['.whoami-title', [6]], ['.stat', [16, 34, 26, 42]], ['.award', [30, 18]], ['.works-label', [8]],
+                ['.marquee', [12, 22]], ['.chip', [10, 24, 16, 30, 14]], ['#showreel', [24]]]],
+    ['#links', [['.link', [12, 30, 20, 36, 24]]]],
+  ];
+  let parallaxLayers = [];
+
+  function collectParallaxLayers() {
+    parallaxLayers = PARALLAX_GROUPS.flatMap(([sectionSel, rules]) => {
+      const section = document.querySelector(sectionSel);
+      if (!section) return [];
+      return rules.flatMap(([sel, depths]) => [...section.querySelectorAll(sel)].map((el, i) => {
+        const depth = depths[i % depths.length];
+        el.classList.add('has-depth');
+        el.style.setProperty('--z', depth);
+        return { section, el, depth };
+      }));
+    });
+  }
+
+  let lastTilt = { x: 0, y: 0 };
+  function parallaxFrame() {
+    const vh = innerHeight;
+    if (!touching) lastTilt = tilt.current; // pendant un toucher, l'inclinaison est figée (fiabilité des touchers sur iPhone)
+    const centers = new Map();
+    parallaxLayers.forEach(({ section }) => {
+      if (centers.has(section)) return;
+      const r = section.getBoundingClientRect(); // les encadrés ne bougent pas : pas d'effet de rebouclage
+      centers.set(section, r.bottom < -vh || r.top > 2 * vh ? null : clamp((r.top + r.height / 2 - vh / 2) / vh, -1, 1));
+    });
+    parallaxLayers.forEach(({ section, el, depth }) => {
+      const d = centers.get(section);
+      if (d === null) return;
+      const x = lastTilt.x * depth * PARALLAX_TILT_X;
+      const y = d * depth * PARALLAX_SCROLL_K + lastTilt.y * depth * PARALLAX_TILT_Y;
+      el.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+    });
+    requestAnimationFrame(parallaxFrame);
+  }
+
   // ---------- Démarrage ----------
   function rerenderTexts() {
     state = { ...state, profile: profileFor(lang) };
@@ -2294,6 +2408,12 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     render(state.profile, true);
     renderWorks();
     renderCta();
+    collectParallaxLayers();
+    const video = introVideoEl(); // nouvelle langue : nouvelle vidéo, relancée si elle est à l'écran
+    if (video) requestAnimationFrame(() => {
+      const r = $('introVideo').getBoundingClientRect();
+      if (r.top < innerHeight * (1 - VIDEO_VISIBLE_RATIO) && r.bottom > innerHeight * VIDEO_VISIBLE_RATIO) autoplayIntro();
+    });
   }
 
   function start() {
@@ -2303,6 +2423,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
   }
 
   start();
+  if (!prefersReducedMotion()) requestAnimationFrame(parallaxFrame);
 
   // Hors ligne : la carte reste disponible une fois ouverte
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
