@@ -510,6 +510,8 @@ body.is-owner .owner-only { display: revert !important; }
 body.is-owner .contact-btn.owner-only { display: grid !important; }
 /* Onglets et QR codes : réservés à mon téléphone, jamais affichés chez l'interlocuteur */
 body:not(.is-owner) .tabbar, body:not(.is-owner) #panel-card, body:not(.is-owner) #panel-whatsapp, body:not(.is-owner) #qrAgency { display: none !important; }
+/* Boutons « Ajouter à mes contacts » et « Prendre rendez-vous » : seulement chez l'interlocuteur */
+body.is-owner .cta { display: none !important; }
 /* L'interlocuteur garde seulement le partage de la présentation via WhatsApp */
 body:not(.is-owner) #panel-agence { display: grid !important; grid-template-columns: 48px 1fr; grid-template-rows: auto; align-items: center; }
 body:not(.is-owner) #panel-agence .wa-share { grid-column: 1; grid-row: 1; align-self: center; }

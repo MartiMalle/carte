@@ -1,5 +1,5 @@
 // Hors ligne : la carte et ses fichiers sont gardés sur le téléphone après la première visite.
-const CACHE = 'carte-318565c2bd89';
+const CACHE = 'carte-a9e6ad43bfae';
 const FILES = [
   "./",
   "index.html",
