@@ -408,6 +408,10 @@ body { background: transparent; }
 /* Retournement : un glissement horizontal fait pivoter la carte de 180° (même face au dos) */
 .card { touch-action: pan-y; }
 .card-stage.is-flipping .card { box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+/* Profondeur pendant la rotation : les textes « flottent » au-dessus de la photo */
+.card-stage.is-flipping .name { text-shadow: 0 14px 22px rgba(0,8,30,.55); }
+.card-stage.is-flipping .kicker, .card-stage.is-flipping .role, .card-stage.is-flipping .company { text-shadow: 0 8px 16px rgba(0,8,30,.45); }
+.card-stage.is-flipping .tabbar, .card-stage.is-flipping .tab-panels { filter: drop-shadow(0 10px 14px rgba(0,8,30,.35)); }
 .card-stage > .contact-btn { animation: pop .7s 1.1s var(--ease-pop) backwards; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 /* Pendant l'agrandissement d'un QR, l'icône s'efface */
 .tilt-flat .contact-btn { opacity: 0; pointer-events: none; transition: opacity .2s; }
@@ -1604,6 +1608,36 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
   let flipping = false;
   let suppressClickUntil = 0;
 
+  // Profondeur de champ : chaque couche est « posée » à une hauteur différente au-dessus de la carte
+  // (px ; négatif = derrière la surface). Pendant la rotation, une couche haute glisse davantage
+  // que la carte et la photo glisse en sens inverse : l'œil lit l'écart comme de la profondeur.
+  const FLIP_DEPTH_LAYERS = [
+    ['.slides', -28, 1.08],
+    ['.kicker', 26, 1.03],
+    ['.name', 52, 1.08],
+    ['.role', 38, 1.04],
+    ['.company', 30, 1.03],
+    ['.tabbar', 16, 1.02],
+    ['.tab-panels', 22, 1.03],
+    ['.glass-shine', -70, 1],
+  ];
+  const depthEls = FLIP_DEPTH_LAYERS
+    .map(([sel, depth, scale]) => ({ el: document.querySelector(`#card ${sel}`), depth, scale }))
+    .filter(layer => layer.el);
+
+  /** Fait glisser les couches pendant une moitié de rotation (phase « out » vers la tranche, « in » au retour). */
+  function animateDepth(phase, sign, duration, easing) {
+    return depthEls.map(({ el, depth, scale }) => {
+      const x = sign * depth;
+      const frames = phase === 'out'
+        ? [{ transform: 'translateX(0) scale(1)' }, { transform: `translateX(${x}px) scale(${scale})` }]
+        : [{ transform: `translateX(${-x}px) scale(${scale})` },
+           { transform: `translateX(${x * .12}px) scale(${1 + (scale - 1) * .3})`, offset: .7 },
+           { transform: 'translateX(0) scale(1)' }];
+      return el.animate(frames, { duration, easing }).finished;
+    });
+  }
+
   async function flipCard(direction) {
     if (flipping || isZoomed || !$('cardMenu').hidden || document.documentElement.classList.contains('tilt-flat')
       || document.body.classList.contains('nc-open') || document.body.classList.contains('open')) return;
@@ -1617,16 +1651,18 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
         await cardStage.animate([{ opacity: .2 }, { opacity: 1 }], { duration: 200 }).finished;
         return;
       }
-      await cardStage.animate([
+      const easeOut = 'cubic-bezier(.55,0,.85,.4)';
+      await Promise.all([cardStage.animate([
         { transform: 'perspective(1100px) rotateY(0deg) scale(1)' },
         { transform: `perspective(1100px) rotateY(${sign * 90}deg) scale(.9)` },
-      ], { duration: FLIP_HALF_IN_MS, easing: 'cubic-bezier(.55,0,.85,.4)' }).finished;
+      ], { duration: FLIP_HALF_IN_MS, easing: easeOut }).finished, ...animateDepth('out', sign, FLIP_HALF_IN_MS, easeOut)]);
       nextSlideForFlip(); // carte vue par la tranche : la nouvelle face montre une autre photo
-      await cardStage.animate([
+      const easeBack = 'cubic-bezier(.2,.7,.3,1)';
+      await Promise.all([cardStage.animate([
         { transform: `perspective(1100px) rotateY(${sign * -90}deg) scale(.9)` },
         { transform: `perspective(1100px) rotateY(${sign * 8}deg) scale(1.02)`, offset: .7 },
         { transform: 'perspective(1100px) rotateY(0deg) scale(1)' },
-      ], { duration: FLIP_HALF_OUT_MS, easing: 'cubic-bezier(.2,.7,.3,1)' }).finished;
+      ], { duration: FLIP_HALF_OUT_MS, easing: easeBack }).finished, ...animateDepth('in', sign, FLIP_HALF_OUT_MS, easeBack)]);
       rollName(); // le nom s'anime à chaque fin de rotation
     } catch (err) {
       console.warn('Retournement interrompu', err);
