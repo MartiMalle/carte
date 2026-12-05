@@ -397,6 +397,12 @@ body { background: transparent; }
 .card-stage > .contact-btn { animation: pop .7s 1.1s var(--ease-pop) backwards; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 /* Pendant l'agrandissement d'un QR, l'icône s'efface */
 .tilt-flat .contact-btn { opacity: 0; pointer-events: none; transition: opacity .2s; }
+/* Partage de mes CV via WhatsApp : juste à gauche de l'icône contact, visible par moi seul */
+.contact-btn.cv-btn { right: 66px; text-decoration: none; }
+.card-stage > .contact-btn.cv-btn { animation-delay: 1.25s; }
+.cv-btn::after { animation-delay: 4s; }
+.cv-badge { position: absolute; right: -3px; bottom: -3px; width: 19px; height: 19px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.cv-badge svg { width: 11px; height: 11px; fill: #fff; stroke: none; }
 
 .nc { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bottom) + 16px); perspective: 1200px; }
 .nc[hidden] { display: none; }
@@ -652,6 +658,10 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     </div>
   </section>
   </div>
+  <a class="contact-btn cv-btn owner-only" id="cvShare" target="_blank" rel="noopener" data-i18n-aria="cv.share">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 12.5h7M8.5 16h4.5"/></svg>
+    <span class="cv-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+  </a>
   <button class="contact-btn owner-only" id="contactBtn" type="button" aria-haspopup="dialog" data-i18n-aria="nc.open">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="8" r="3.6"/><path d="M2.8 20c.6-3.7 3.4-6 6.7-6 1.5 0 2.9.5 4 1.3"/><path d="M18 13.5v7M14.5 17h7"/></svg>
   </button>
@@ -830,6 +840,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
       office: { place: 'Hôtel Radisson Blu', city: 'Conakry', country: 'Guinée' },
       introVideoUrl: 'assets/intro-fr.mp4', // présentation de 15 s, voix clonée (Higgsfield)
       presentation: `${SITE_URL}presentation/`, deckLabel: 'Présentation',
+      cvUrl: `${SITE_URL}cv/CV-Mamadou-Malle-2026.pdf`, // mon CV, partagé par WhatsApp depuis mon téléphone
       bio: "Directeur de création chez McCANN Conakry depuis 2018, je transforme des briefs en campagnes depuis vingt ans, au Mali puis en Guinée. Graphiste et vidéaste de formation, je construis des plateformes de marque et des campagnes 360° pour plus de 60 marques et institutions, d’Orange à l’UNICEF. Film, motion 3D et IA générative font partie de mes outils au quotidien.",
     },
     en: {
@@ -837,6 +848,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
       office: { place: 'Radisson Blu Hotel', city: 'Conakry', country: 'Guinea' },
       introVideoUrl: 'assets/intro-en.mp4',
       presentation: `${SITE_URL}presentation/en/`, deckLabel: 'Presentation', // version anglaise de la présentation
+      cvUrl: `${SITE_URL}cv/CV-Mamadou-Malle-2026-EN.pdf`,
       bio: "Creative Director at McCANN Conakry since 2018, I have been turning briefs into campaigns for twenty years, first in Mali, then in Guinea. A graphic designer and video maker by training, I build brand platforms and 360° campaigns for more than 60 brands and institutions, from Orange to UNICEF. Film, 3D motion and generative AI are part of my everyday toolkit.",
     },
   });
@@ -879,6 +891,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
       'link.emailPersonal': 'Gmail', 'link.site': 'Site web', 'link.presentation': "Présentation de l'agence",
       'owner.title': 'Mes outils', 'owner.salon': 'Mode salon', 'owner.history': 'Mes rencontres', 'owner.story': 'Image Story',
       'owner.linkedin': 'Bannière LinkedIn', 'owner.signature': 'Copier ma signature e-mail',
+      'cv.share': 'Partager mon CV sur WhatsApp', 'cv.message': 'Bonjour, voici mon CV :',
       'nc.open': 'Enregistrer un nouveau contact', close: 'Fermer', 'nc.kicker': 'Nouveau contact', 'nc.title1': 'Enregistrer', 'nc.title2': 'un contact',
       'nc.first': 'Prénom *', 'nc.last': 'Nom *', 'nc.phone': 'Numéro', 'nc.email': 'Adresse e-mail', 'nc.firstContact': 'Premier contact',
       'nc.hint': 'Où et comment vous vous êtes rencontrés. Date ajoutée automatiquement :', 'nc.save': 'Enregistrer dans mes contacts',
@@ -912,6 +925,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
       'link.emailPersonal': 'Gmail', 'link.site': 'Website', 'link.presentation': 'Agency presentation',
       'owner.title': 'My tools', 'owner.salon': 'Event mode', 'owner.history': 'People I met', 'owner.story': 'Story image',
       'owner.linkedin': 'LinkedIn banner', 'owner.signature': 'Copy my email signature',
+      'cv.share': 'Share my CV on WhatsApp', 'cv.message': 'Hello, here is my CV:',
       'nc.open': 'Save a new contact', close: 'Close', 'nc.kicker': 'New contact', 'nc.title1': 'Save', 'nc.title2': 'a contact',
       'nc.first': 'First name *', 'nc.last': 'Last name *', 'nc.phone': 'Phone', 'nc.email': 'Email address', 'nc.firstContact': 'First contact',
       'nc.hint': 'Where and how you met. Date added automatically:', 'nc.save': 'Save to my contacts',
@@ -1090,6 +1104,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     renderBio(p);
     renderWhatsApp(p);
     renderAgency(p);
+    renderCvShare(p);
   }
 
   // ---------- Qui suis-je ? ----------
@@ -1118,6 +1133,16 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
   }
 
   // ---------- Onglet Présentation Agence : son propre QR (lien de la présentation, sinon le site) ----------
+  // ---------- Mes CV : partage via WhatsApp (bouton visible par moi seul) ----------
+  function renderCvShare(p) {
+    const share = $('cvShare');
+    share.hidden = !p.cvUrl;
+    if (!p.cvUrl) return;
+    share.href = `https://wa.me/?text=${encodeURIComponent(`${t('cv.message')} ${p.cvUrl}`)}`;
+    share.setAttribute('aria-label', t('cv.share'));
+    share.title = t('cv.share');
+  }
+
   function renderAgency(p) {
     const url = p.presentation || p.website;
     $('qrAgency').hidden = !url;
