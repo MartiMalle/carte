@@ -412,53 +412,10 @@ body { background: transparent; }
 .tilt-flat .contact-btn { opacity: 0; pointer-events: none; transition: opacity .2s; }
 /* Partage de mes CV via WhatsApp : juste à gauche de l'icône contact, visible par moi seul */
 .contact-btn.cv-btn { right: 66px; text-decoration: none; }
-.contact-btn.edit-btn { right: 118px; }
-.card-stage > .contact-btn.edit-btn { animation-delay: 1.4s; }
 
 /* =====================================================================
    TABLEAU DE BORD : modifier tous les textes de la carte (propriétaire seulement)
    ===================================================================== */
-.dash { position: fixed; inset: 0; z-index: 80; display: grid; align-items: end; background: rgba(0, 8, 28, .6);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.dash[hidden] { display: none; }
-.dash-sheet { display: flex; flex-direction: column; width: min(560px, 100%); max-height: 94dvh; margin: 0 auto; border-radius: 26px 26px 0 0;
-  background: linear-gradient(180deg, #0b2256, #020c26); color: #fff; box-shadow: 0 -20px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25);
-  animation: dash-up .45s var(--ease-pop); }
-@keyframes dash-up { from { transform: translateY(40px); opacity: 0; } }
-.dash-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 22px 22px 12px; }
-.dash-kicker { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .65; margin: 0 0 4px; }
-.dash-head h2 { font-family: "McCann Headline", Inter, sans-serif; font-size: 28px; line-height: 1; margin: 0; text-transform: uppercase; }
-.dash-close { width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 16px; cursor: pointer; }
-.dash-body { overflow-y: auto; padding: 4px 22px 18px; -webkit-overflow-scrolling: touch; }
-.dash-section { border-top: 1px solid rgba(255,255,255,.12); }
-.dash-section > summary { list-style: none; cursor: pointer; padding: 16px 0; font-weight: 700; font-size: 15px; display: flex; justify-content: space-between; }
-.dash-section > summary::-webkit-details-marker { display: none; }
-.dash-section > summary::after { content: "+"; opacity: .7; font-weight: 400; }
-.dash-section[open] > summary::after { content: "–"; }
-.dash-hint { font-size: 12px; line-height: 17px; opacity: .7; margin: -6px 0 12px; }
-.dash-field { display: block; margin-bottom: 12px; }
-.dash-field[hidden] { display: none; }
-.dash-field span { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; opacity: .75; margin-bottom: 5px; }
-.dash-field span em { font-style: normal; font-weight: 700; opacity: .9; }
-.dash-field input, .dash-field textarea { width: 100%; box-sizing: border-box; border: 0; border-radius: 12px; padding: 11px 12px; font: inherit; font-size: 16px;
-  color: #fff; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
-.dash-field textarea { min-height: 84px; resize: vertical; line-height: 1.4; }
-.dash-field input:focus, .dash-field textarea:focus { outline: none; box-shadow: inset 0 0 0 2px rgba(140,180,255,.9); }
-.dash-field.is-changed input, .dash-field.is-changed textarea { box-shadow: inset 0 0 0 1px rgba(37,211,102,.8); }
-.dash-search { margin-bottom: 14px; }
-.dash-foot { padding: 12px 22px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255,255,255,.12); }
-.dash-status { min-height: 18px; margin: 0 0 10px; font-size: 13px; line-height: 18px; }
-.dash-status.is-error { color: #ff9b9b; }
-.dash-status.is-ok { color: #7ee2a8; }
-.dash-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
-.dash-btn { border: 0; border-radius: 999px; padding: 14px; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; }
-.dash-btn.primary { background: #fff; color: #001747; }
-.dash-btn.ghost { background: rgba(255,255,255,.1); color: #fff; }
-.dash-btn:disabled { opacity: .5; cursor: progress; }
-.dash-steps { margin: 0 0 12px; padding-left: 18px; font-size: 13px; line-height: 19px; opacity: .85; }
-.dash-steps a { color: #9cc0ff; }
-body.dash-open { overflow: hidden; }
-@media (prefers-reduced-motion: reduce) { .dash-sheet { animation: none; } }
 .card-stage > .contact-btn.cv-btn { animation-delay: 1.25s; }
 .cv-badge { position: absolute; right: -3px; bottom: -3px; width: 19px; height: 19px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
 .cv-badge svg { width: 11px; height: 11px; fill: #fff; stroke: none; }
@@ -729,7 +686,6 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     </div>
   </section>
   </div>
-  <button class="contact-btn edit-btn owner-only" id="editBtn" type="button" aria-haspopup="dialog" aria-label="Modifier les textes de ma carte" title="Modifier les textes de ma carte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button>
   <a class="contact-btn cv-btn owner-only" id="cvShare" target="_blank" rel="noopener" data-i18n-aria="cv.share">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 12.5h7M8.5 16h4.5"/></svg>
     <span class="cv-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
@@ -814,24 +770,6 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     </div>
   </form>
 </div>
-
-  <!-- Tableau de bord : modifier les textes de la carte (propriétaire seulement) -->
-  <div class="dash" id="dash" role="dialog" aria-modal="true" aria-labelledby="dashTitle" hidden>
-    <div class="dash-sheet">
-      <header class="dash-head">
-        <div><p class="dash-kicker">Tableau de bord</p><h2 id="dashTitle">Modifier ma carte</h2></div>
-        <button class="dash-close" type="button" data-dash-close aria-label="Fermer">✕</button>
-      </header>
-      <div class="dash-body" id="dashBody"></div>
-      <footer class="dash-foot">
-        <p class="dash-status" id="dashStatus" role="status" aria-live="polite"></p>
-        <div class="dash-actions">
-          <button class="dash-btn ghost" id="dashRevert" type="button">Textes d'origine</button>
-          <button class="dash-btn primary" id="dashPublish" type="button">Publier</button>
-        </div>
-      </footer>
-    </div>
-  </div>
 
 <!-- Mes rencontres : historique local, relance WhatsApp, export CSV -->
 <div class="nc" id="history" role="dialog" aria-modal="true" aria-labelledby="historyTitle" hidden>
@@ -1059,86 +997,9 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
   })();
   let lang = initialLang;
 
-  // ---------- Textes modifiés depuis le tableau de bord (card.json, publié sur GitHub) ----------
-  // Seules les valeurs modifiées sont stockées ; tout le reste vient des textes par défaut ci-dessus.
-  // En ligne : à côté de la page ; fichier autonome (file://) : sur le site de la carte
-  const OVERRIDES_URL = new URL('card.json', location.protocol.startsWith('http') ? location.href : SITE_URL).href;
-  const OVERRIDES_CACHE_KEY = 'mccann-card-overrides-v1';
-  const OVERRIDE_MAX_LENGTH = 2000;
-  const OVERRIDES_FIRST_LOAD_TIMEOUT_MS = 1500;
-  let CARD = CARD_DEFAULT;
-  let WORKS = WORKS_DEFAULT;
-  let I18N = I18N_DEFAULT;
-  let overrides = {};
-
-  const deepFreeze = obj => {
-    Object.values(obj).forEach(v => { if (v && typeof v === 'object') deepFreeze(v); });
-    return Object.freeze(obj);
-  };
-  const isText = v => typeof v === 'string' && v.length <= OVERRIDE_MAX_LENGTH;
-  const isPlainObject = v => v && typeof v === 'object' && !Array.isArray(v);
-
-  /** Ne garde que des textes, pour des clés qui existent déjà (rien d'inconnu ne passe). */
-  function pickTexts(defaults, changes) {
-    if (!isPlainObject(changes)) return {};
-    return Object.fromEntries(Object.entries(changes).filter(([key, value]) => {
-      const original = defaults[key];
-      if (isPlainObject(original)) return isPlainObject(value);
-      return typeof original === 'string' && isText(value);
-    }).map(([key, value]) => [key, isPlainObject(defaults[key]) ? { ...defaults[key], ...pickTexts(defaults[key], value) } : value]));
-  }
-
-  function mergeWorks(defaults, changes) {
-    if (!isPlainObject(changes)) return defaults;
-    const list = (base, next) => Array.isArray(next) && next.every(isText) ? next.filter(Boolean) : base;
-    const rows = (base, next, keys) => base.map((row, i) => ({ ...row, ...(isPlainObject(next && next[i]) ? Object.fromEntries(keys.filter(k => isText(next[i][k])).map(k => [k, next[i][k]])) : {}) }));
-    return {
-      stats: rows(defaults.stats, changes.stats, ['fr', 'en']),
-      awards: rows(defaults.awards, changes.awards, ['fr', 'en', 'sub']),
-      brands: list(defaults.brands, changes.brands),
-      institutions: list(defaults.institutions, changes.institutions),
-      skills: { fr: list(defaults.skills.fr, changes.skills && changes.skills.fr), en: list(defaults.skills.en, changes.skills && changes.skills.en) },
-    };
-  }
-
-  function applyOverrides(next) {
-    const o = isPlainObject(next) ? next : {};
-    const card = isPlainObject(o.card) ? o.card : {};
-    const i18n = isPlainObject(o.i18n) ? o.i18n : {};
-    CARD = deepFreeze({
-      common: { ...CARD_DEFAULT.common, ...pickTexts(CARD_DEFAULT.common, card.common) },
-      fr: { ...CARD_DEFAULT.fr, ...pickTexts(CARD_DEFAULT.fr, card.fr) },
-      en: { ...CARD_DEFAULT.en, ...pickTexts(CARD_DEFAULT.en, card.en) },
-    });
-    I18N = deepFreeze({
-      fr: { ...I18N_DEFAULT.fr, ...pickTexts(I18N_DEFAULT.fr, i18n.fr) },
-      en: { ...I18N_DEFAULT.en, ...pickTexts(I18N_DEFAULT.en, i18n.en) },
-    });
-    WORKS = deepFreeze(mergeWorks(WORKS_DEFAULT, o.works));
-    overrides = o;
-  }
-
-  function readCachedOverrides() {
-    try { return JSON.parse(safeStorage.get(OVERRIDES_CACHE_KEY) || 'null'); } catch (err) { console.warn('Textes en cache illisibles', err); return null; }
-  }
-
-  async function fetchOverrides(timeoutMs) {
-    const controller = new AbortController();
-    const timer = timeoutMs ? setTimeout(() => controller.abort(), timeoutMs) : null;
-    try {
-      const response = await fetch(`${OVERRIDES_URL}?t=${Date.now()}`, { cache: 'no-store', signal: controller.signal });
-      if (response.status === 404) { safeStorage.set(OVERRIDES_CACHE_KEY, '{}'); return {}; } // aucun texte modifié pour l'instant
-      if (!response.ok) throw new Error(`card.json : HTTP ${response.status}`);
-      const data = await response.json();
-      safeStorage.set(OVERRIDES_CACHE_KEY, JSON.stringify(data));
-      return data;
-    } catch (err) {
-      console.warn('Textes modifiés indisponibles, textes par défaut utilisés', err);
-      return null;
-    } finally {
-      clearTimeout(timer);
-    }
-  }
+  const CARD = CARD_DEFAULT;
+  const WORKS = WORKS_DEFAULT;
+  const I18N = I18N_DEFAULT;
 
   const t = key => (I18N[lang] && I18N[lang][key]) || I18N.fr[key] || '';
   const profileFor = l => Object.freeze({ ...CARD.common, ...CARD[l], ...BUILTIN_PHOTOS, photoQr: '', photoInQr: false });
@@ -1744,7 +1605,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
 
   async function flipCard(direction) {
     if (flipping || isZoomed || !$('cardMenu').hidden || document.documentElement.classList.contains('tilt-flat')
-      || document.body.classList.contains('nc-open') || document.body.classList.contains('open') || document.body.classList.contains('dash-open')) return;
+      || document.body.classList.contains('nc-open') || document.body.classList.contains('open')) return;
     flipping = true;
     cardStage.classList.add('is-flipping');
     const sign = direction === 'left' ? -1 : 1;
@@ -2389,244 +2250,6 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     }
   });
 
-  // =====================================================================
-  // TABLEAU DE BORD : modifier tous les textes de la carte (propriétaire seulement)
-  // Les modifications sont publiées dans card.json sur GitHub (dépôt de la carte) : tout le monde
-  // les voit ensuite. La clé GitHub reste uniquement dans le stockage de ce téléphone.
-  // =====================================================================
-  const GH_REPO = 'MartiMalle/carte';
-  const GH_BRANCH = 'main';
-  const GH_FILE = 'card.json';
-  const GH_TOKEN_KEY = 'mccann-gh-token';
-  const GH_TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new';
-
-  const field = (label, path, opts = {}) => ({ label, path, ...opts });
-  const both = (label, base, opts) => [field(label, ['card', 'fr', ...base], { ...opts, lang: 'FR' }), field(label, ['card', 'en', ...base], { ...opts, lang: 'EN' })];
-  const DASH_SECTIONS = [
-    { title: 'Identité', open: true, fields: [
-      field('Prénom', ['card', 'common', 'firstName']), field('Nom', ['card', 'common', 'lastName']),
-      field('Société', ['card', 'common', 'company']), ...both('Poste', ['title']),
-    ] },
-    { title: 'Coordonnées', fields: [
-      field('Mobile', ['card', 'common', 'phoneMobile'], { type: 'tel' }), field('Téléphone 2', ['card', 'common', 'phoneWork'], { type: 'tel' }),
-      field('WhatsApp (si différent du mobile)', ['card', 'common', 'phoneOther'], { type: 'tel' }),
-      field('E-mail McCANN', ['card', 'common', 'emailWork'], { type: 'email' }), field('Gmail', ['card', 'common', 'emailPersonal'], { type: 'email' }),
-      field('Site web', ['card', 'common', 'website'], { type: 'url' }),
-      field('Lien de prise de rendez-vous (vide : demande par WhatsApp)', ['card', 'common', 'bookingUrl'], { type: 'url' }),
-    ] },
-    { title: 'Bureau', fields: [...both('Lieu', ['office', 'place']), ...both('Ville', ['office', 'city']), ...both('Pays', ['office', 'country'])] },
-    { title: 'Qui suis-je ?', fields: both('Texte', ['bio'], { multiline: true }) },
-    { title: 'Réalisations', fields: [
-      ...WORKS_DEFAULT.stats.flatMap((stat, i) => ['fr', 'en'].map(l => field(`Chiffre ${stat.value}${stat.suffix}`, ['works', 'stats', i, l], { lang: l.toUpperCase() }))),
-      ...WORKS_DEFAULT.awards.flatMap((award, i) => [
-        ...['fr', 'en'].map(l => field(`Distinction ${i + 1}`, ['works', 'awards', i, l], { lang: l.toUpperCase() })),
-        field(`Distinction ${i + 1} — détail`, ['works', 'awards', i, 'sub']),
-      ]),
-      field('Marques (séparées par des virgules)', ['works', 'brands'], { list: true, multiline: true }),
-      field('Institutions (séparées par des virgules)', ['works', 'institutions'], { list: true, multiline: true }),
-      field('Compétences', ['works', 'skills', 'fr'], { list: true, lang: 'FR' }), field('Compétences', ['works', 'skills', 'en'], { list: true, lang: 'EN' }),
-    ] },
-    { title: "Tous les autres textes de l'interface", i18n: true },
-    { title: 'Connexion à GitHub (une seule fois)', github: true },
-  ];
-
-  const getIn = (obj, path) => path.reduce((value, key) => (value == null ? undefined : value[key]), obj);
-  const DATA_DEFAULT = () => ({ card: CARD_DEFAULT, works: WORKS_DEFAULT, i18n: I18N_DEFAULT });
-  const DATA_CURRENT = () => ({ card: CARD, works: WORKS, i18n: I18N });
-  const toInput = (value, f) => (f.list ? (value || []).join(', ') : (value ?? ''));
-  const fromInput = (text, f) => (f.list ? text.split(',').map(x => x.trim()).filter(Boolean) : text.trim());
-  const sameValue = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-
-  function dashFieldEl(f) {
-    const label = document.createElement('label');
-    label.className = 'dash-field';
-    const caption = document.createElement('span');
-    caption.textContent = f.label;
-    if (f.lang) { const tag = document.createElement('em'); tag.textContent = f.lang; caption.append(tag); }
-    const input = document.createElement(f.multiline ? 'textarea' : 'input');
-    if (!f.multiline) input.type = f.type || 'text';
-    input.value = toInput(getIn(DATA_CURRENT(), f.path), f);
-    input.maxLength = OVERRIDE_MAX_LENGTH;
-    input.autocomplete = 'off';
-    input.dataset.path = JSON.stringify(f.path);
-    input.dataset.list = f.list ? '1' : '';
-    const markChanged = () => label.classList.toggle('is-changed', !sameValue(fromInput(input.value, f), getIn(DATA_DEFAULT(), f.path)));
-    input.addEventListener('input', markChanged);
-    markChanged();
-    label.append(caption, input);
-    return label;
-  }
-
-  function dashI18nSection(body) {
-    const search = document.createElement('input');
-    search.type = 'search';
-    search.placeholder = 'Rechercher un texte…';
-    const searchWrap = document.createElement('label');
-    searchWrap.className = 'dash-field dash-search';
-    searchWrap.append(search);
-    const list = document.createElement('div');
-    const fields = Object.keys(I18N_DEFAULT.fr).flatMap(key => ['fr', 'en'].map(l => dashFieldEl(field(I18N_DEFAULT.fr[key].slice(0, 60) || key, ['i18n', l, key], { lang: l.toUpperCase(), multiline: I18N_DEFAULT.fr[key].length > 70 }))));
-    list.append(...fields);
-    search.addEventListener('input', () => {
-      const q = search.value.trim().toLowerCase();
-      fields.forEach(el => { el.hidden = q !== '' && !el.textContent.toLowerCase().includes(q) && !el.querySelector('input, textarea').value.toLowerCase().includes(q); });
-    });
-    body.append(searchWrap, list);
-  }
-
-  function dashGithubSection(body) {
-    const steps = document.createElement('ol');
-    steps.className = 'dash-steps';
-    steps.innerHTML = `<li>Ouvrez <a href="${GH_TOKEN_URL}" target="_blank" rel="noopener">github.com → Fine-grained token</a> (connecté à votre compte).</li>
-      <li>Nom : « Carte de visite ». Expiration : 1 an.</li>
-      <li>Repository access : <b>Only select repositories</b> → <b>carte</b>.</li>
-      <li>Permissions → Repository → <b>Contents : Read and write</b>.</li>
-      <li>Générez la clé, copiez-la et collez-la ci-dessous.</li>`;
-    const hint = document.createElement('p');
-    hint.className = 'dash-hint';
-    hint.textContent = 'La clé reste uniquement sur ce téléphone. Elle ne donne accès qu’au dépôt de la carte.';
-    const tokenField = document.createElement('label');
-    tokenField.className = 'dash-field';
-    const caption = document.createElement('span');
-    caption.textContent = safeStorage.get(GH_TOKEN_KEY) ? 'Clé GitHub enregistrée ✓ (collez-en une autre pour la remplacer)' : 'Clé GitHub';
-    const input = document.createElement('input');
-    input.type = 'password';
-    input.id = 'dashToken';
-    input.autocomplete = 'off';
-    input.placeholder = 'github_pat_…';
-    tokenField.append(caption, input);
-    body.append(steps, hint, tokenField);
-  }
-
-  function renderDashboard() {
-    const body = $('dashBody');
-    body.replaceChildren(...DASH_SECTIONS.map(section => {
-      const details = document.createElement('details');
-      details.className = 'dash-section';
-      details.open = Boolean(section.open) || (section.github && !safeStorage.get(GH_TOKEN_KEY));
-      const summary = document.createElement('summary');
-      summary.textContent = section.title;
-      const content = document.createElement('div');
-      details.append(summary, content);
-      if (section.github) dashGithubSection(content);
-      else if (section.i18n) details.addEventListener('toggle', () => { if (details.open && !content.childElementCount) dashI18nSection(content); });
-      else content.append(...section.fields.map(dashFieldEl));
-      return details;
-    }));
-  }
-
-  function setDashStatus(message, kind = '') {
-    const status = $('dashStatus');
-    status.textContent = message;
-    status.className = `dash-status${kind ? ` is-${kind}` : ''}`;
-  }
-
-  /** Construit card.json à partir du formulaire : seulement ce qui diffère des textes d'origine. */
-  function collectOverrides() {
-    const next = JSON.parse(JSON.stringify(overrides || {}));
-    const setIn = (obj, path, value) => {
-      path.slice(0, -1).reduce((node, key, i) => {
-        if (node[key] == null) node[key] = typeof path[i + 1] === 'number' ? [] : {};
-        return node[key];
-      }, obj)[path[path.length - 1]] = value;
-    };
-    const deleteIn = (obj, path) => { const parent = getIn(obj, path.slice(0, -1)); if (parent && typeof parent === 'object') delete parent[path[path.length - 1]]; };
-    $('dashBody').querySelectorAll('[data-path]').forEach(input => {
-      const path = JSON.parse(input.dataset.path);
-      const f = { list: input.dataset.list === '1' };
-      const value = fromInput(input.value, f);
-      if (sameValue(value, getIn(DATA_DEFAULT(), path))) deleteIn(next, path);
-      else setIn(next, path, value);
-    });
-    return next;
-  }
-
-  const toBase64 = text => {
-    const bytes = new TextEncoder().encode(text);
-    let binary = '';
-    for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-    return btoa(binary);
-  };
-
-  async function githubRequest(method, token, body) {
-    const response = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${GH_FILE}${method === 'GET' ? `?ref=${GH_BRANCH}` : ''}`, {
-      method,
-      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(body ? { 'Content-Type': 'application/json' } : {}) },
-      body: body ? JSON.stringify(body) : undefined,
-    });
-    if (method === 'GET' && response.status === 404) return null;
-    if (!response.ok) {
-      const error = new Error(`GitHub ${response.status}`);
-      error.status = response.status;
-      throw error;
-    }
-    return response.json();
-  }
-
-  function githubErrorMessage(err) {
-    if (err.status === 401) return 'Clé GitHub refusée : elle est invalide ou a expiré. Créez-en une nouvelle (section Connexion à GitHub).';
-    if (err.status === 403 || err.status === 404) return 'Cette clé n’a pas le droit de modifier le dépôt « carte ». Vérifiez : dépôt carte sélectionné, Contents en Read and write.';
-    if (err.status === 409 || err.status === 422) return 'Le fichier a changé entre-temps. Réessayez.';
-    if (err instanceof TypeError) return 'Pas de connexion Internet : impossible de publier pour le moment.';
-    return `Publication impossible (${err.message}). Réessayez dans un instant.`;
-  }
-
-  async function publishOverrides(next, successMessage) {
-    const typed = ($('dashToken') && $('dashToken').value.trim()) || '';
-    if (typed) safeStorage.set(GH_TOKEN_KEY, typed);
-    const token = typed || safeStorage.get(GH_TOKEN_KEY);
-    if (!token) {
-      setDashStatus('Ajoutez d’abord votre clé GitHub (section Connexion à GitHub, en bas).', 'error');
-      const github = [...$('dashBody').querySelectorAll('.dash-section')].pop();
-      github.open = true;
-      github.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    const buttons = [$('dashPublish'), $('dashRevert')];
-    buttons.forEach(b => { b.disabled = true; });
-    setDashStatus('Publication en cours…');
-    try {
-      const current = await githubRequest('GET', token);
-      await githubRequest('PUT', token, {
-        message: 'Mise à jour des textes de la carte (tableau de bord)',
-        content: toBase64(`${JSON.stringify(next, null, 2)}\n`),
-        branch: GH_BRANCH,
-        ...(current && current.sha ? { sha: current.sha } : {}),
-      });
-      applyOverrides(next);
-      safeStorage.set(OVERRIDES_CACHE_KEY, JSON.stringify(next));
-      rerenderTexts();
-      setDashStatus(successMessage, 'ok');
-    } catch (err) {
-      console.error('Publication du tableau de bord', err);
-      if (err.status === 401) safeStorage.remove(GH_TOKEN_KEY);
-      setDashStatus(githubErrorMessage(err), 'error');
-    } finally {
-      buttons.forEach(b => { b.disabled = false; });
-    }
-  }
-
-  function openDashboard() {
-    renderDashboard();
-    setDashStatus('');
-    $('dash').hidden = false;
-    document.body.classList.add('dash-open');
-  }
-  function closeDashboard() {
-    $('dash').hidden = true;
-    document.body.classList.remove('dash-open');
-  }
-
-  $('editBtn').addEventListener('click', e => { e.stopPropagation(); openDashboard(); });
-  document.querySelectorAll('[data-dash-close]').forEach(el => el.addEventListener('click', closeDashboard));
-  $('dash').addEventListener('click', e => { if (e.target === $('dash')) closeDashboard(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('dash').hidden) closeDashboard(); });
-  $('dashPublish').addEventListener('click', () => publishOverrides(collectOverrides(), 'Publié ✓ Votre carte est à jour ici ; tout le monde verra les changements d’ici 1 à 2 minutes.'));
-  $('dashRevert').addEventListener('click', () => {
-    if (!confirm('Revenir aux textes d’origine pour tout le monde ? Vos modifications publiées seront retirées.')) return;
-    publishOverrides({}, 'Textes d’origine rétablis ✓ (visibles par tous d’ici 1 à 2 minutes).').then(() => { if ($('dashStatus').classList.contains('is-ok')) renderDashboard(); });
-  });
-
   // ---------- Démarrage ----------
   function rerenderTexts() {
     state = { ...state, profile: profileFor(lang) };
@@ -2642,19 +2265,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     else $('works').classList.add('in-view');
   }
 
-  const cachedOverrides = readCachedOverrides();
-  if (cachedOverrides) {
-    applyOverrides(cachedOverrides);
-    start();
-    fetchOverrides().then(fresh => {
-      if (fresh && JSON.stringify(fresh) !== JSON.stringify(cachedOverrides)) { applyOverrides(fresh); rerenderTexts(); }
-    });
-  } else {
-    fetchOverrides(OVERRIDES_FIRST_LOAD_TIMEOUT_MS).then(fresh => {
-      if (fresh) applyOverrides(fresh);
-      start();
-    });
-  }
+  start();
 
   // Hors ligne : la carte reste disponible une fois ouverte
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
