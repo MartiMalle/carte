@@ -369,7 +369,8 @@ body { background: transparent; }
   42%  { transform: translateY(-45%); opacity: 0; filter: blur(6px); }
   43%  { transform: translateY(65%); opacity: 0; filter: blur(6px); }
   100% { transform: none; opacity: 1; filter: none; } }
-.name.roll .line-inner { animation: name-roll .95s calc(var(--i, 0) * .09s) cubic-bezier(.65, 0, .35, 1) both; }
+/* plus précis que .card.play .name .line-inner (animation d'entrée), sinon le roulement ne se joue jamais */
+.card .name.roll .line-inner, .card.play .name.roll .line-inner { animation: name-roll .95s calc(var(--i, 0) * .09s) cubic-bezier(.65, 0, .35, 1) both; }
 .tab-panels { display: grid; }
 .tab-panel { grid-area: 1 / 1; }
 .tab-panel[hidden] { display: none; }
@@ -866,7 +867,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     fr: {
       title: 'Directeur de création',
       office: { place: 'Hôtel Radisson Blu', city: 'Conakry', country: 'Guinée' },
-      introVideoUrl: 'assets/intro-fr.mp4', // présentation de 15 s, voix clonée (Higgsfield)
+      introVideoUrl: 'assets/intro-fr.mp4', introPoster: 'assets/intro-fr.jpg', // film motion design de 68 s, voix off d'après le CV (src/motion)
       presentation: `${SITE_URL}presentation/`, deckLabel: 'Présentation',
       cvUrl: `${SITE_URL}cv/CV-Mamadou-Malle-2026.pdf`, // mon CV, partagé par WhatsApp depuis mon téléphone
       bio: "Directeur de création chez McCANN Conakry depuis 2018, je transforme des briefs en campagnes depuis vingt ans, au Mali puis en Guinée. Graphiste et vidéaste de formation, je construis des plateformes de marque et des campagnes 360° pour plus de 60 marques et institutions, d’Orange à l’UNICEF. Film, motion 3D et IA générative font partie de mes outils au quotidien.",
@@ -874,7 +875,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     en: {
       title: 'Creative Director',
       office: { place: 'Radisson Blu Hotel', city: 'Conakry', country: 'Guinea' },
-      introVideoUrl: 'assets/intro-en.mp4',
+      introVideoUrl: 'assets/intro-en.mp4', introPoster: 'assets/intro-en.jpg',
       presentation: `${SITE_URL}presentation/en/`, deckLabel: 'Presentation', // version anglaise de la présentation
       cvUrl: `${SITE_URL}cv/CV-Mamadou-Malle-2026-EN.pdf`,
       bio: "Creative Director at McCANN Conakry since 2018, I have been turning briefs into campaigns for twenty years, first in Mali, then in Guinea. A graphic designer and video maker by training, I build brand platforms and 360° campaigns for more than 60 brands and institutions, from Orange to UNICEF. Film, 3D motion and generative AI are part of my everyday toolkit.",
@@ -2016,11 +2017,11 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
       return chip;
     }));
     renderVideo($('showreel'), state.profile.showreelUrl);
-    renderVideo($('introVideo'), state.profile.introVideoUrl);
+    renderVideo($('introVideo'), state.profile.introVideoUrl, state.profile.introPoster);
   }
 
   /** Intègre une vidéo YouTube, Vimeo ou .mp4 si un lien est renseigné. */
-  function renderVideo(container, url) {
+  function renderVideo(container, url, poster) {
     container.hidden = !url;
     if (!url) { container.replaceChildren(); return; }
     const yt = url.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{6,})/);
@@ -2033,7 +2034,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
       frame.title = 'Vidéo';
       container.replaceChildren(frame);
     } else {
-      const video = Object.assign(document.createElement('video'), { src: url, controls: true, playsInline: true, preload: 'metadata', poster: BUILTIN_PHOTOS.photo });
+      const video = Object.assign(document.createElement('video'), { src: url, controls: true, playsInline: true, preload: 'metadata', poster: poster || BUILTIN_PHOTOS.photo });
       container.replaceChildren(video);
     }
   }
