@@ -263,30 +263,19 @@ body { background: transparent; }
 .btn-white { box-shadow: inset 0 -2px 0 rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.3); }
 /* Boutons d'action : animation permanente pour attirer l'attention (pulsation, halo, reflet), en alternance */
 .cta .btn { position: relative; overflow: hidden; isolation: isolate; }
-.cta .btn::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.85) 50%, transparent 70%); transform: translateX(-120%); }
-.cta .btn-blue::after { background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.5) 50%, transparent 70%); }
 .cta .btn > span { position: relative; z-index: 1; }
-.cta .btn-white { animation: cta-breathe 2.2s ease-in-out 2s infinite; }
-.cta .btn-white::after { animation: cta-shine 2.2s ease-in-out 2.25s infinite; }
-.cta .btn-blue { animation: cta-breathe 2.2s ease-in-out 3.1s infinite; }
+.cta .btn-white { animation: cta-breathe 3s ease-in-out 2s infinite; }
+.cta .btn-blue { animation: cta-breathe 3s ease-in-out 3.5s infinite; }
 .cta { position: relative; }
 .cta > .btn-white { grid-column: 1; grid-row: 1; z-index: 1; }
 .cta > .btn-blue { grid-column: 2; grid-row: 1; z-index: 1; }
 .cta::before, .cta::after { content: ""; grid-row: 1; border-radius: 9999px; pointer-events: none; opacity: 0; will-change: transform, opacity; }
-.cta::before { grid-column: 1; border: 2px solid rgba(255,255,255,.9); box-shadow: 0 0 18px rgba(255,255,255,.5); animation: cta-ring 2.2s ease-out 2s infinite; }
-.cta::after { grid-column: 2; border: 2px solid rgba(140,180,255,.95); box-shadow: 0 0 18px rgba(90,140,255,.6); animation: cta-ring 2.2s ease-out 3.1s infinite; }
+.cta::before { grid-column: 1; border: 2px solid rgba(255,255,255,.9); box-shadow: 0 0 18px rgba(255,255,255,.5); animation: cta-ring 3s ease-out 2s infinite; }
+.cta::after { grid-column: 2; border: 2px solid rgba(140,180,255,.95); box-shadow: 0 0 18px rgba(90,140,255,.6); animation: cta-ring 3s ease-out 3.5s infinite; }
 @keyframes cta-ring { 0% { opacity: .95; transform: scale(1); } 55%, 100% { opacity: 0; transform: scale(1.1, 1.45); } }
-.cta .btn-blue::after { animation: cta-shine 2.2s ease-in-out 3.35s infinite; }
 /* Double battement de cœur + léger balancement */
-@keyframes cta-breathe {
-  0%, 100% { scale: 1; rotate: 0deg; }
-  8% { scale: 1.09; rotate: -1.5deg; }
-  16% { scale: .98; rotate: 1.5deg; }
-  24% { scale: 1.07; rotate: -1deg; }
-  34% { scale: 1; rotate: 0deg; }
-}
+@keyframes cta-breathe { 0%, 100% { scale: 1; } 14% { scale: 1.05; } 30% { scale: 1; } }
 /* Deux anneaux qui s'étendent l'un après l'autre */
-@keyframes cta-shine { 0% { transform: translateX(-120%); } 35%, 100% { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) { .cta .btn, .cta .btn::after, .cta::before, .cta::after { animation: none !important; } }
 
 /* Reflet spéculaire qui suit l'inclinaison, et éclat qui balaie le verre */
@@ -411,7 +400,7 @@ body { background: transparent; }
   box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 0 0 1px rgba(255,255,255,.2), 0 8px 20px rgba(0,0,0,.35);
   transition: transform .4s var(--ease-pop); }
 .contact-btn svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.contact-btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 0 rgba(255,255,255,.55); animation: ping 3.2s 2.4s ease-out infinite; }
+.contact-btn::after { content: none; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.5); } 70%, 100% { box-shadow: 0 0 0 14px rgba(255,255,255,0); } }
 .contact-btn:active { transform: scale(.88); }
 .card-stage { position: relative; }
@@ -424,7 +413,6 @@ body { background: transparent; }
 /* Partage de mes CV via WhatsApp : juste à gauche de l'icône contact, visible par moi seul */
 .contact-btn.cv-btn { right: 66px; text-decoration: none; }
 .card-stage > .contact-btn.cv-btn { animation-delay: 1.25s; }
-.cv-btn::after { animation-delay: 4s; }
 .cv-badge { position: absolute; right: -3px; bottom: -3px; width: 19px; height: 19px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
 .cv-badge svg { width: 11px; height: 11px; fill: #fff; stroke: none; }
 
@@ -1573,8 +1561,8 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
 
   function tiltFrame(time) {
     const idle = performance.now() - tilt.lastInput > TILT_IDLE_MS;
-    // Au repos, la carte « respire » doucement
-    const target = idle ? { x: Math.sin(time / 2600) * 0.35, y: Math.cos(time / 3100) * 0.25 } : tilt.target;
+    // Au repos, la carte revient à plat (elle tourne déjà automatiquement)
+    const target = idle ? { x: 0, y: 0 } : tilt.target;
     const current = {
       x: tilt.current.x + (target.x - tilt.current.x) * TILT_SMOOTHING,
       y: tilt.current.y + (target.y - tilt.current.y) * TILT_SMOOTHING,
@@ -1758,7 +1746,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     name.classList.add('roll');
   }
   if (!prefersReducedMotion()) {
-    setTimeout(() => setInterval(rollName, NAME_ANIM_MS), NAME_ANIM_START_MS);
+    // Allègement : le nom ne s'anime plus en boucle (la carte tourne déjà toutes les 2 s)
   }
   document.querySelectorAll('.card .qr').forEach(btn => btn.addEventListener('click', () => zoomQr(btn)));
   $('qrStage').addEventListener('click', unzoomQr);
