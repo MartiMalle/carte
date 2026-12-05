@@ -1602,24 +1602,36 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     const sign = direction === 'left' ? -1 : 1;
     try {
       if (prefersReducedMotion()) {
-        await cardStage.animate([{ opacity: 1 }, { opacity: .2 }, { opacity: 1 }], { duration: 400 }).finished;
+        await cardStage.animate([{ opacity: 1 }, { opacity: .2 }], { duration: 200 }).finished;
+        nextSlideForFlip();
+        await cardStage.animate([{ opacity: .2 }, { opacity: 1 }], { duration: 200 }).finished;
         return;
       }
       await cardStage.animate([
         { transform: 'perspective(1100px) rotateY(0deg) scale(1)' },
         { transform: `perspective(1100px) rotateY(${sign * 90}deg) scale(.9)` },
       ], { duration: FLIP_HALF_IN_MS, easing: 'cubic-bezier(.55,0,.85,.4)' }).finished;
+      nextSlideForFlip(); // carte vue par la tranche : la nouvelle face montre une autre photo
       await cardStage.animate([
         { transform: `perspective(1100px) rotateY(${sign * -90}deg) scale(.9)` },
         { transform: `perspective(1100px) rotateY(${sign * 8}deg) scale(1.02)`, offset: .7 },
         { transform: 'perspective(1100px) rotateY(0deg) scale(1)' },
       ], { duration: FLIP_HALF_OUT_MS, easing: 'cubic-bezier(.2,.7,.3,1)' }).finished;
+      rollName(); // le nom s'anime à chaque fin de rotation
     } catch (err) {
       console.warn('Retournement interrompu', err);
     } finally {
       cardStage.classList.remove('is-flipping');
       flipping = false;
     }
+  }
+
+  /** Photo suivante au milieu d'une rotation ; le minuteur du diaporama repart de zéro (pas de double changement). */
+  function nextSlideForFlip() {
+    if (visibleSlides.length < 2) return;
+    clearInterval(slideTimer);
+    nextSlide();
+    slideTimer = setInterval(() => { if (!$('card').classList.contains('zooming')) nextSlide(); }, SLIDE_MS);
   }
 
   // Doigt : touchstart / touchend (le plus fiable sur iPhone). Souris : pointerdown / pointerup.
