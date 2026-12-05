@@ -1,0 +1,2390 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Ma Carte (moi)">
+<meta name="theme-color" content="#001747">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-180.png">
+<meta name="robots" content="noindex">
+<title>Mamadou Mallé — McCANN Conakry</title>
+<meta name="description" content="Carte de visite de Mamadou Mallé, Directeur de création chez McCANN Conakry.">
+<link rel="manifest" href="manifest-moi.webmanifest">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Mamadou Mallé — Directeur de création, McCANN Conakry">
+<meta property="og:description" content="Ajoutez-moi à vos contacts, écrivez-moi sur WhatsApp ou découvrez l'agence.">
+<meta property="og:image" content="https://martimalle.github.io/carte/assets/og.jpg">
+<meta property="og:url" content="https://martimalle.github.io/carte/">
+<style>
+@font-face { font-family: "McCann Headline"; src: url(assets/McCann-Headline.ttf) format("truetype"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Inter"; src: url(assets/Inter-Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(assets/Inter-Medium.ttf) format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(assets/Inter-Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+
+/* Jetons du design system McCANN : noir et blanc, McCANN blue en accent, angles droits. */
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --blue: #001747;
+  --rule: rgba(255,255,255,.25);
+  --font-headline: "McCann Headline", Impact, "Arial Narrow", sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --space-1: 8px; --space-2: 16px; --space-3: 24px; --space-4: 32px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font-sans); }
+
+/* Thèmes : fond de page, encre, panneau de carte, voile sur la photo, boutons */
+body { --page: #000; --ink: #fff; --card: var(--blue); --shade-rgb: 0, 23, 71; --name-ink: #fff; --role: #fff;
+  --btn1-bg: #fff; --btn1-ink: #000; --btn2-bg: var(--blue); --btn2-ink: #fff; --rule: rgba(255,255,255,.25); }
+body.t-noir { --card: #000; --shade-rgb: 0, 0, 0; }
+body.t-degrade { --card: #051745; }
+body.t-blanc { --page: #fff; --ink: #000; --card: #fff; --name-ink: #000; --role: var(--blue);
+  --btn1-bg: #000; --btn1-ink: #fff; --rule: rgba(0,0,0,.2); }
+body { min-height: 100dvh; -webkit-font-smoothing: antialiased; text-align: left; }
+button, input, textarea { font: inherit; }
+
+.app { max-width: 460px; margin: 0 auto; padding: calc(var(--safe-top) + var(--space-3)) var(--space-3) calc(var(--safe-bottom) + var(--space-4)); display: flex; flex-direction: column; gap: var(--space-3); }
+.logo { display: block; height: 24px; width: auto; align-self: flex-start; }
+.notice { font-size: 14px; line-height: 18px; margin: 0; }
+
+/* Carte premium : portrait sur la moitié supérieure, nom en McCANN Headline
+   posé sur le bas de la photo, qui se fond dans le panneau McCANN blue. */
+.card { position: relative; background: var(--card); overflow: hidden; }
+.hero { position: relative; }
+.hero-media { position: relative; overflow: hidden; aspect-ratio: 1 / 1; background: var(--blue) url(assets/mccann-gradient.jpg) center / cover no-repeat; }
+.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(var(--shade-rgb), 0) 38%, rgba(var(--shade-rgb), .55) 66%, rgba(var(--shade-rgb), .92) 88%, rgb(var(--shade-rgb)) 100%); }
+.hero.no-photo .hero-shade { display: none; }
+.hero-text { position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--space-3); color: #fff; }
+/* Nom sous la photo pour les thèmes dégradé et blanc (photo à bord franc) */
+.t-degrade .hero-text, .t-blanc .hero-text { position: static; padding: var(--space-4) var(--space-4) 0; color: var(--name-ink); }
+.t-degrade .hero-shade, .t-blanc .hero-shade { display: none; }
+.t-degrade .hero.no-photo .hero-media { background: var(--blue); }
+/* Dégradé McCANN jamais tourné : on montre sa partie basse (corail → bleu profond), lisible en blanc */
+.t-degrade .card { background: #051745 url(assets/mccann-gradient.jpg) center bottom / auto 240% no-repeat; }
+.t-blanc .card { border-bottom: 1px solid var(--rule); }
+.kicker { font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 var(--space-2); }
+.name { font-family: var(--font-headline); font-weight: 700; font-size: 64px; line-height: .74; text-transform: uppercase; margin: 0; padding-top: 8px; overflow-wrap: anywhere; }
+.name span { display: block; }
+.body { padding: var(--space-1) var(--space-4) var(--space-4); }
+.t-degrade .body, .t-blanc .body { padding-top: var(--space-2); }
+.t-blanc .qr { padding: 0; }
+.role { font-weight: 700; font-size: 20px; line-height: 24px; margin: 0; color: var(--role); }
+.company { font-weight: 500; font-size: 14px; line-height: 18px; margin: 4px 0 0; }
+.scan { position: relative; display: grid; grid-template-columns: 136px 1fr; gap: var(--space-2); align-items: end; margin-top: var(--space-3); padding-top: var(--space-3); }
+.scan::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--rule); transform-origin: 0 50%; }
+.name .line { display: block; clip-path: inset(-50% -10% -2px -10%); }
+/* Un peu d'air entre les lignes du nom pour que les accents en capitales (É de MALLÉ) restent lisibles */
+.name .line + .line { margin-top: .12em; }
+.name .line-inner { display: block; }
+.qr { display: block; background: var(--white); padding: 8px; aspect-ratio: 1; width: 136px; border: 0; cursor: zoom-in; }
+.qr svg { display: block; width: 100%; height: 100%; }
+/* Onglet Présentation Agence : bouton « partager sur WhatsApp » à côté du QR */
+#panel-agence { grid-template-rows: 1fr auto; }
+#panel-agence .qr { grid-row: 1 / 3; }
+#panel-agence .caption { grid-column: 2; grid-row: 2; }
+.wa-share { grid-column: 2; grid-row: 1; align-self: start; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #25D366; color: var(--white); box-shadow: 0 6px 18px rgba(37, 211, 102, .35), inset 0 1px 0 rgba(255,255,255,.35); transition: transform .2s ease, box-shadow .2s ease; -webkit-tap-highlight-color: transparent; }
+.wa-share svg { width: 26px; height: 26px; }
+.wa-share:active { transform: scale(.92); }
+@media (hover: hover) { .wa-share:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(37, 211, 102, .45); } }
+.wa-share[hidden] { display: none; }
+#panel-agence.tab-panel:not([hidden]) .wa-share { animation: wa-pop .5s cubic-bezier(.34, 1.56, .64, 1) .15s backwards; }
+@keyframes wa-pop { from { opacity: 0; transform: scale(.4) rotate(-20deg); } }
+@media (prefers-reduced-motion: reduce) { #panel-agence.tab-panel:not([hidden]) .wa-share { animation: none; } }
+.caption { font-size: 12px; line-height: 16px; margin: 0; }
+.caption strong { display: block; font-weight: 700; font-size: 14px; line-height: 18px; margin-bottom: 4px; }
+
+/* Courbes inspirées de mccann.com : départs secs, arrivées longues */
+:root { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-pop: cubic-bezier(.34, 1.56, .64, 1); --ease-in: cubic-bezier(.7, 0, .84, 0); }
+
+/* QR agrandi 5 secondes, dans la carte : flash blanc puis voile bleu, le QR jaillit au-dessus */
+.card::after { content: ""; position: absolute; inset: 0; z-index: 2; background: rgba(var(--shade-rgb), .9); opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.card.zooming::after { opacity: 1; animation: flash .45s ease-out; }
+@keyframes flash { 0% { background: rgba(255,255,255,.9); opacity: 1; } 100% { background: rgba(var(--shade-rgb), .9); opacity: 1; } }
+.qr-stage { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; padding: var(--space-3); color: var(--white); pointer-events: none; }
+.card.zooming .qr-stage { pointer-events: auto; cursor: zoom-out; }
+.qr-big { width: 100%; aspect-ratio: 1; background: var(--white); padding: var(--space-2); transform-origin: 0 0; visibility: hidden; }
+.qr-big svg { width: 100%; height: 100%; display: block; }
+.qr-stage .hint { font-weight: 500; font-size: 14px; line-height: 18px; margin: var(--space-2) 0 var(--space-1); }
+.qr-stage .hint, .qr-progress { opacity: 0; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease; }
+.card.zooming .qr-stage .hint, .card.zooming .qr-progress { opacity: 1; transform: none; transition: opacity .4s ease .35s, transform .6s var(--ease-out) .35s; }
+/* Compte à rebours : la barre se vide en 5 secondes */
+.qr-progress { height: 3px; width: 100%; background: rgba(255,255,255,.25); }
+.qr-progress span { display: block; height: 100%; background: var(--white); transform-origin: 0 50%; }
+.qr-stage.counting .qr-progress span { animation: countdown var(--qr-zoom-ms, 5000ms) linear forwards; }
+@keyframes countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.qr.zoomed { visibility: hidden; }
+
+/* Pendant le zoom : la photo plonge (zoom + flou), les textes filent vers le haut */
+.hero-photo, .hero-text, .body > * { transition: transform .5s var(--ease-out), opacity .35s ease, filter .5s ease; }
+.card.zooming .hero-photo { transform: scale(1.18); filter: blur(6px) brightness(.7); }
+.card.zooming .hero-text, .card.zooming .body > * { transform: translateY(-28px); opacity: 0; transition: transform .4s var(--ease-in), opacity .3s ease; }
+
+/* Animation « play » : rejouée à l'ouverture et à chaque retour du QR */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes wipe { 0% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes settle { from { transform: scale(1.32); filter: brightness(.35); } to { transform: none; filter: none; } }
+@keyframes line-in { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes track-in { from { opacity: 0; letter-spacing: .6em; } to { opacity: 1; letter-spacing: .08em; } }
+@keyframes blur-up { from { opacity: 0; transform: translateY(20px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes rule-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pop { from { opacity: 0; transform: scale(.55) rotate(-4deg); } to { opacity: 1; transform: none; } }
+@keyframes slide-left { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes row-in { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+.card.play { animation: flip-in 1.1s var(--ease-out) backwards; }
+/* Rideau blanc qui se lève (le « colour switch » du site) */
+.card::before { content: ""; position: absolute; inset: 0; z-index: 4; background: var(--white); transform: scaleY(0); transform-origin: 50% 0; pointer-events: none; }
+.card.play::before { animation: wipe .7s var(--ease-in) backwards; animation-timing-function: cubic-bezier(.76, 0, .24, 1); }
+.card.play .hero-photo { animation: settle 1.5s .15s var(--ease-out) backwards; }
+.card.play .kicker { animation: track-in .8s .45s var(--ease-out) backwards; }
+.card.play .name .line-inner { animation: line-in .9s calc(.5s + var(--i, 0) * .1s) var(--ease-out) backwards; }
+.card.play .role { animation: blur-up .7s .75s var(--ease-out) backwards; }
+.card.play .company { animation: blur-up .7s .82s var(--ease-out) backwards; }
+.card.play .scan::before { animation: rule-in .8s .85s var(--ease-out) backwards; }
+.card.play .qr { animation: pop .7s .95s var(--ease-pop) backwards; }
+.card.play .caption { animation: slide-left .7s 1.05s var(--ease-out) backwards; }
+.links.play .link { animation: row-in .6s calc(1.1s + var(--i, 0) * .06s) var(--ease-out) backwards; }
+.actions { animation: rise .6s 1.4s var(--ease-out) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .card, .card.play, .actions, .card.play::before, .card.play .hero-photo, .card.play .kicker, .card.play .name .line-inner,
+  .card.play .role, .card.play .company, .card.play .scan::before, .card.play .qr, .card.play .caption, .links.play .link,
+  .card.zooming::after { animation: none; }
+  .card::after, .qr-stage .hint, .qr-progress, .hero-photo, .hero-text, .body > * { transition: none !important; }
+  .card.zooming .hero-photo, .card.zooming .hero-text, .card.zooming .body > * { transform: none; filter: none; }
+}
+
+/* Diaporama de 5 photos : fondu enchaîné + zoom lent (Ken Burns), barres de progression façon stories */
+.slides { position: absolute; inset: 0; z-index: 0; cursor: pointer; }
+/* Étalonnage bleu McCANN commun aux 5 photos intégrées :
+   un voile « soft-light » qui bleuit les ombres, puis une teinte « color » qui unifie les couleurs */
+:root { --photo-depth: .45; --photo-tint: .5; }
+.slides::before, .slides::after { content: ""; position: absolute; inset: 0; z-index: 2; background: var(--blue); pointer-events: none; }
+.slides::before { mix-blend-mode: soft-light; opacity: var(--photo-depth); }
+.slides::after { mix-blend-mode: color; opacity: var(--photo-tint); }
+.hero.no-photo .slides { display: none; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease; }
+.slide.is-active { opacity: 1; z-index: 1; }
+.slide.is-active, .slide.leaving { animation: kenburns calc(var(--slide-ms, 4000ms) + 1200ms) linear forwards; }
+.slide:nth-child(1) { transform-origin: 50% 30%; }
+.slide:nth-child(2) { transform-origin: 30% 20%; }
+.slide:nth-child(3) { transform-origin: 70% 35%; }
+.slide:nth-child(4) { transform-origin: 40% 25%; }
+.slide:nth-child(5) { transform-origin: 60% 20%; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.12); } }
+.slide-bars { position: absolute; top: var(--space-3); left: var(--space-4); right: calc(var(--space-4) + 52px); display: flex; gap: 6px; z-index: 1; }
+.slide-bars[hidden] { display: none; }
+.slide-bars span { flex: 1; height: 2px; background: rgba(255,255,255,.35); position: relative; overflow: hidden; }
+.slide-bars span::after { content: ""; position: absolute; inset: 0; background: var(--white); transform: scaleX(0); transform-origin: 0 50%; }
+.slide-bars span.done::after { transform: scaleX(1); }
+.slide-bars span.active::after { animation: bar-fill var(--slide-ms, 4000ms) linear forwards; }
+@keyframes bar-fill { to { transform: scaleX(1); } }
+.card.play .slide-bars { animation: blur-up .6s .6s cubic-bezier(.16, 1, .3, 1) backwards; }
+@media (prefers-reduced-motion: reduce) { .slide.is-active, .slide.leaving, .card.play .slide-bars { animation: none; } .slide { transition: none; } }
+
+
+/* Liens : tableau à filets fins, flèche texte (pas d'icônes) */
+.links { border-top: 1px solid var(--rule); }
+.links[hidden] { display: none; }
+.link { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.link .txt { flex: 1; min-width: 0; }
+.link .lbl { font-size: 12px; line-height: 16px; }
+.link .val { font-weight: 700; font-size: 16px; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.link .arrow { font-weight: 700; font-size: 16px; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); }
+.btn { border: 0; border-radius: 9999px; padding: var(--space-2); font-weight: 700; font-size: 16px; cursor: pointer; }
+.btn-white { background: var(--btn1-bg); color: var(--btn1-ink); }
+.btn-blue { background: var(--btn2-bg); color: var(--btn2-ink); }
+.sheet .btn-white { background: #fff; color: #000; }
+.sheet .btn-blue { background: var(--blue); color: #fff; }
+.btn:active { opacity: .75; }
+
+/* Feuille d'édition */
+.sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.7); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 10; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 460px; margin: 0 auto; max-height: 94dvh; overflow-y: auto; background: #000; color: #fff; --rule: rgba(255,255,255,.25); border-top: 1px solid var(--rule); padding: var(--space-3) var(--space-3) calc(var(--safe-bottom) + var(--space-3)); transform: translateY(105%); transition: transform .3s cubic-bezier(.2,.8,.2,1); z-index: 11; }
+.open .sheet-bg { opacity: 1; pointer-events: auto; }
+.open .sheet { transform: none; }
+.sheet h2 { font-family: var(--font-headline); font-weight: 700; font-size: 32px; line-height: .74; text-transform: uppercase; margin: 0 0 var(--space-1); padding-top: 4px; }
+.sub { font-size: 12px; line-height: 16px; margin: 0 0 var(--space-2); }
+.group-title { font-weight: 500; font-size: 14px; line-height: 18px; margin: var(--space-3) 0 var(--space-1); padding-bottom: var(--space-1); border-bottom: 1px solid var(--rule); }
+.field { display: block; margin-bottom: var(--space-2); }
+.field span { display: block; font-size: 12px; line-height: 16px; margin-bottom: 4px; }
+.field input, .field textarea { width: 100%; background: var(--black); border: 0; border-bottom: 1px solid var(--rule); color: var(--white); border-radius: 0; padding: var(--space-1) 0; font-size: 16px; outline: none; }
+.field input:focus, .field textarea:focus { border-bottom-color: var(--white); }
+.field textarea { resize: vertical; min-height: 96px; line-height: 22px; }
+.field input.invalid { border-bottom-color: #ff8a8a; }
+.check { display: flex; gap: var(--space-1); align-items: flex-start; font-size: 12px; line-height: 16px; margin-top: var(--space-2); }
+.check input { accent-color: var(--blue); width: 18px; height: 18px; margin: 0; flex: none; }
+.err { color: #ff8a8a; font-size: 14px; min-height: 18px; margin: 0 0 var(--space-1); }
+
+/* =====================================================================
+   VERRE LIQUIDE + 3D
+   ===================================================================== */
+html { background: #000; }
+body { background: transparent; }
+
+
+/* Fond liquide : formes floues aux couleurs McCANN qui dérivent et se déforment */
+.liquid-bg { position: fixed; inset: -15%; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 0%, #061a4a 0%, #000 65%); }
+.blob { position: absolute; width: 62vmax; height: 62vmax; filter: blur(40px); opacity: .55; will-change: transform;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  animation: drift 26s ease-in-out infinite alternate, morph 14s ease-in-out infinite; }
+.b1 { background: #0a2a7a; top: -12%; left: -22%; }
+.b2 { background: #1da0e0; top: 28%; right: -34%; opacity: .32; animation-duration: 32s, 18s; }
+.b3 { background: #5e3b5b; bottom: -24%; left: -12%; opacity: .38; animation-duration: 28s, 16s; }
+.b4 { background: #001747; top: 52%; left: 18%; width: 42vmax; height: 42vmax; opacity: .6; animation-duration: 22s, 12s; }
+@keyframes drift { from { transform: translate(0, 0) rotate(0deg) scale(1); } to { transform: translate(12vmax, 9vmax) rotate(120deg) scale(1.15); } }
+@keyframes morph { 0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; } 50% { border-radius: 63% 37% 39% 61% / 56% 62% 38% 44%; } }
+
+/* Matière « verre liquide » : flou + saturation de ce qui est derrière, reflets sur les bords */
+.card, .panel, .whoami, .links, .tabbar, .btn-blue {
+  -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%); }
+.card, .panel {
+  border-radius: 28px;
+  background: linear-gradient(160deg, rgba(0, 23, 71, .62), rgba(0, 23, 71, .34));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(255,255,255,.1),
+    inset 0 0 0 1px rgba(255,255,255,.14), 0 30px 70px rgba(0,0,0,.55); }
+.whoami, .links {
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 0 0 1px rgba(255,255,255,.1), 0 18px 40px rgba(0,0,0,.35); }
+.links { border-top: 0; padding: 2px var(--space-3); }
+.links .link:last-child { border-bottom: 0; }
+.btn { transition: transform .35s var(--ease-pop), opacity .2s; }
+.btn:active { opacity: 1; transform: scale(.95); }
+.btn-blue { background: rgba(0, 23, 71, .55); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.18); }
+.btn-white { box-shadow: inset 0 -2px 0 rgba(0,0,0,.08), 0 8px 24px rgba(0,0,0,.3); }
+/* Boutons d'action : animation permanente pour attirer l'attention (pulsation, halo, reflet), en alternance */
+.cta .btn { position: relative; overflow: hidden; isolation: isolate; }
+.cta .btn > span { position: relative; z-index: 1; }
+.cta .btn-white { animation: cta-breathe 3s ease-in-out 2s infinite; }
+.cta .btn-blue { animation: cta-breathe 3s ease-in-out 3.5s infinite; }
+.cta { position: relative; }
+.cta > .btn-white { grid-column: 1; grid-row: 1; z-index: 1; }
+.cta > .btn-blue { grid-column: 2; grid-row: 1; z-index: 1; }
+.cta::before, .cta::after { content: ""; grid-row: 1; border-radius: 9999px; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.cta::before { grid-column: 1; border: 2px solid rgba(255,255,255,.9); box-shadow: 0 0 18px rgba(255,255,255,.5); animation: cta-ring 3s ease-out 2s infinite; }
+.cta::after { grid-column: 2; border: 2px solid rgba(140,180,255,.95); box-shadow: 0 0 18px rgba(90,140,255,.6); animation: cta-ring 3s ease-out 3.5s infinite; }
+@keyframes cta-ring { 0% { opacity: .95; transform: scale(1); } 55%, 100% { opacity: 0; transform: scale(1.1, 1.45); } }
+/* Double battement de cœur + léger balancement */
+@keyframes cta-breathe { 0%, 100% { scale: 1; } 14% { scale: 1.05; } 30% { scale: 1; } }
+/* Deux anneaux qui s'étendent l'un après l'autre */
+@media (prefers-reduced-motion: reduce) { .cta .btn, .cta .btn::after, .cta::before, .cta::after { animation: none !important; } }
+
+/* Reflet spéculaire qui suit l'inclinaison, et éclat qui balaie le verre */
+.glass-shine { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(60% 45% at var(--gx, 30%) var(--gy, 12%), rgba(255,255,255,.14), rgba(255,255,255,0) 70%); }
+.glass-shine::after { content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.16) 48%, transparent 58%);
+  background-size: 260% 100%; animation: sheen 7s ease-in-out infinite; opacity: .6; }
+@keyframes sheen { 0%, 55% { background-position: 150% 0; } 100% { background-position: -60% 0; } }
+.whoami, .panel { position: relative; overflow: hidden; }
+
+/* La photo se fond dans le verre au lieu de s'arrêter net */
+.hero-media { -webkit-mask-image: linear-gradient(#000 60%, transparent 100%); mask-image: linear-gradient(#000 60%, transparent 100%); }
+.hero-shade { background: linear-gradient(180deg, rgba(0,23,71,0) 40%, rgba(0,23,71,.45) 72%, rgba(0,23,71,.2) 100%); }
+
+/* 3D : la carte et les panneaux s'inclinent (doigt, souris, gyroscope) */
+.views { display: grid; perspective: 1200px; }
+.view { grid-area: 1 / 1; display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.view[hidden] { display: none; }
+.tilt, .panel { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-origin: 50% 40%; }
+.tilt-flat .tilt, .tilt-flat .panel { transform: none; }
+/* Profondeur : chaque couche glisse un peu différemment (parallaxe) */
+.tilt .slides { translate: calc(var(--px, 0) * -7px) calc(var(--py, 0) * -7px); scale: 1.05; }
+.tilt .hero-text { translate: calc(var(--px, 0) * 9px) calc(var(--py, 0) * 7px); }
+.tilt .scan { translate: calc(var(--px, 0) * 5px) calc(var(--py, 0) * 4px); }
+.twt-stamp { translate: calc(var(--px, 0) * 14px) calc(var(--py, 0) * 12px); }
+
+/* Entrée 3D de la carte : elle bascule depuis l'arrière */
+@keyframes flip-in { from { opacity: 0; transform: perspective(1000px) rotateX(55deg) rotateY(-14deg) translateY(70px) scale(.86); } to { opacity: 1; transform: none; } }
+
+/* Tampon TRUTH WELL TOLD™ : pièce qui tourne en 3D entre deux photos */
+.twt-stamp { position: absolute; left: 50%; top: 30%; width: 40%; height: auto; margin: -20% 0 0 -20%; z-index: 2;
+  opacity: 0; pointer-events: none; filter: drop-shadow(0 12px 24px rgba(0,0,0,.45)); }
+.twt-stamp.spin { animation: stamp-spin 1.7s cubic-bezier(.45, .05, .25, 1) both; }
+@keyframes stamp-spin {
+  0%   { opacity: 0; transform: perspective(700px) rotateY(-100deg) rotateX(18deg) scale(.35); }
+  32%  { opacity: 1; transform: perspective(700px) rotateY(0deg) rotateX(0deg) scale(1); }
+  62%  { opacity: 1; transform: perspective(700px) rotateY(12deg) rotateX(-4deg) scale(1.04); }
+  100% { opacity: 0; transform: perspective(700px) rotateY(100deg) rotateX(-18deg) scale(.4); } }
+
+/* Qui suis-je ? */
+.whoami { padding: var(--space-3) var(--space-4) var(--space-4); }
+.whoami-title { font-family: var(--font-headline); font-weight: 700; font-size: 40px; line-height: .74; text-transform: uppercase; margin: 0 0 var(--space-2); padding-top: 6px; }
+.whoami-text { font-size: 16px; line-height: 24px; margin: 0; white-space: pre-line; }
+.whoami-text.empty { font-size: 14px; line-height: 20px; opacity: .72; }
+.whoami.play .whoami-title { animation: blur-up .8s 1.15s var(--ease-out) backwards; }
+.whoami.play .whoami-text { animation: blur-up .8s 1.28s var(--ease-out) backwards; }
+
+/* Onglets en verre liquide dans la carte, entre le poste et le QR */
+.tabbar { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: var(--space-3); padding: 5px;
+  border-radius: 999px; background: rgba(255,255,255,.08);
+  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.12), 0 10px 24px rgba(0,0,0,.25); }
+.tab { position: relative; z-index: 1; background: none; border: 0; color: rgba(255,255,255,.72); cursor: pointer;
+  font-weight: 700; font-size: 11px; line-height: 13px; padding: 9px 4px; border-radius: 999px; text-align: center; transition: color .3s; }
+.tab.is-active { color: #fff; }
+/* Goutte de verre qui glisse vers l'onglet choisi en s'étirant */
+.tab-drop { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc((100% - 10px) / 3); border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.1));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(255,255,255,.18), 0 6px 16px rgba(0,0,0,.3);
+  transform: translateX(calc(var(--tab, 0) * 100%)); transition: transform .65s cubic-bezier(.34, 1.45, .64, 1); }
+.tab-drop.stretch { animation: drop-stretch .65s ease; }
+@keyframes drop-stretch { 0% { scale: 1 1; } 30% { scale: 1.28 .8; } 65% { scale: .94 1.06; } 100% { scale: 1 1; } }
+.card.play .tabbar { animation: blur-up .7s .88s var(--ease-out) backwards; }
+/* Onglet « Ma carte » à menu déroulant : en ligne / sans connexion */
+.tabbar { z-index: 5; }
+.tab[data-tab="card"]::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 5px; vertical-align: 2px;
+  border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); transition: transform .3s var(--ease-pop); }
+.tab[data-tab="card"][aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+.tab-menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 10; width: min(250px, 100%); padding: 6px; border-radius: 20px;
+  background: linear-gradient(180deg, rgba(22, 44, 104, .98), rgba(6, 18, 52, .98));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.14), 0 18px 40px rgba(0,0,0,.45);
+  transform-origin: 20% 0; animation: menu-drop .38s var(--ease-pop); }
+.tab-menu[hidden] { display: none; }
+@keyframes menu-drop { from { opacity: 0; transform: translateY(-8px) scale(.92); } }
+.tab-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px; border: 0; border-radius: 14px; background: none;
+  color: #fff; text-align: left; cursor: pointer; transition: background .2s; }
+.tab-menu-item + .tab-menu-item { margin-top: 2px; }
+.tab-menu-item:hover, .tab-menu-item:focus-visible { background: rgba(255,255,255,.1); outline: none; }
+.tab-menu-item.is-checked { background: rgba(255,255,255,.16); }
+.tab-menu-item strong { display: block; font-size: 13px; line-height: 16px; }
+.tab-menu-item small { display: block; font-size: 11px; line-height: 14px; opacity: .7; }
+.tab-menu-ico { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.14); }
+.tab-menu-ico svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.tab-menu-item.is-checked .tab-menu-ico { background: #fff; }
+.tab-menu-item.is-checked .tab-menu-ico svg { stroke: var(--navy, #001747); }
+.tab-menu-item.is-checked .tab-menu-ico circle[r="1.2"] { fill: var(--navy, #001747); }
+@media (prefers-reduced-motion: reduce) { .tab-menu { animation: none; } }
+@keyframes name-roll {
+  0%   { transform: none; opacity: 1; filter: none; }
+  42%  { transform: translateY(-45%); opacity: 0; filter: blur(6px); }
+  43%  { transform: translateY(65%); opacity: 0; filter: blur(6px); }
+  100% { transform: none; opacity: 1; filter: none; } }
+/* plus précis que .card.play .name .line-inner (animation d'entrée), sinon le roulement ne se joue jamais */
+.card .name.roll .line-inner, .card.play .name.roll .line-inner { animation: name-roll .95s calc(var(--i, 0) * .09s) cubic-bezier(.65, 0, .35, 1) both; }
+.tab-panels { display: grid; }
+.tab-panel { grid-area: 1 / 1; }
+.tab-panel[hidden] { display: none; }
+.tab-panels .scan { margin-top: var(--space-2); }
+.caption span { display: block; }
+.caption-link { display: inline-block; margin-top: 6px; color: #fff; font-weight: 700; text-decoration: none; }
+.qr[hidden] { display: none; }
+/* Changement d'onglet : le QR pivote en 3D, la légende glisse */
+@keyframes qr-flip-right { from { opacity: 0; transform: perspective(600px) rotateY(-95deg) scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes qr-flip-left { from { opacity: 0; transform: perspective(600px) rotateY(95deg) scale(.85); } to { opacity: 1; transform: none; } }
+.tab-panel.enter-right .qr { animation: qr-flip-right .7s var(--ease-out) both; }
+.tab-panel.enter-left .qr { animation: qr-flip-left .7s var(--ease-out) both; }
+.tab-panel.enter-right .caption, .tab-panel.enter-left .caption { animation: slide-left .6s .12s var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob, .glass-shine::after, .twt-stamp.spin, .whoami.play .whoami-title, .whoami.play .whoami-text, .tab-drop.stretch,
+  .card.play .tabbar, .name.roll .line-inner, .tab-panel.enter-right .qr, .tab-panel.enter-left .qr, .tab-panel .caption { animation: none !important; }
+  .tilt, .panel { transform: none; }
+  .tab-drop { transition: none; }
+}
+
+/* =====================================================================
+   ICÔNE CONTACT + PAGE « NOUVEAU CONTACT »
+   ===================================================================== */
+.contact-btn { position: absolute; top: 14px; right: 14px; z-index: 6; width: 44px; height: 44px; border: 0; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; cursor: pointer;
+  background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(14px) saturate(170%); backdrop-filter: blur(14px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 0 0 1px rgba(255,255,255,.2), 0 8px 20px rgba(0,0,0,.35);
+  transition: transform .4s var(--ease-pop); }
+.contact-btn svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.contact-btn::after { content: none; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.5); } 70%, 100% { box-shadow: 0 0 0 14px rgba(255,255,255,0); } }
+.contact-btn:active { transform: scale(.88); }
+.card-stage { position: relative; }
+/* Retournement : un glissement horizontal fait pivoter la carte de 180° (même face au dos) */
+.card { touch-action: pan-y; }
+.card-stage.is-flipping .card { box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+/* Profondeur pendant la rotation : les textes « flottent » au-dessus de la photo */
+.card-stage.is-flipping .name { text-shadow: 0 22px 30px rgba(0,8,30,.65); }
+.card-stage.is-flipping .kicker, .card-stage.is-flipping .role, .card-stage.is-flipping .company { text-shadow: 0 14px 22px rgba(0,8,30,.55); }
+.card-stage.is-flipping .tabbar, .card-stage.is-flipping .tab-panels { filter: drop-shadow(0 10px 14px rgba(0,8,30,.35)); }
+.card-stage > .contact-btn { animation: pop .7s 1.1s var(--ease-pop) backwards; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+/* Pendant l'agrandissement d'un QR, l'icône s'efface */
+.tilt-flat .contact-btn { opacity: 0; pointer-events: none; transition: opacity .2s; }
+/* Partage de mes CV via WhatsApp : juste à gauche de l'icône contact, visible par moi seul */
+.contact-btn.cv-btn { right: 66px; text-decoration: none; }
+
+/* =====================================================================
+   TABLEAU DE BORD : modifier tous les textes de la carte (propriétaire seulement)
+   ===================================================================== */
+.card-stage > .contact-btn.cv-btn { animation-delay: 1.25s; }
+.cv-badge { position: absolute; right: -3px; bottom: -3px; width: 19px; height: 19px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.cv-badge svg { width: 11px; height: 11px; fill: #fff; stroke: none; }
+
+.nc { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bottom) + 16px); perspective: 1200px; }
+.nc[hidden] { display: none; }
+.nc-backdrop { position: absolute; inset: 0; background: rgba(0, 8, 28, .55);
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); }
+.nc-panel { position: relative; width: min(100%, 420px); max-height: 100%; overflow-y: auto; overflow-x: hidden; padding: 28px 24px 24px; border-radius: 30px;
+  background: linear-gradient(160deg, rgba(0, 23, 71, .78), rgba(0, 23, 71, .5));
+  -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 0 0 1px rgba(255,255,255,.16), 0 40px 90px rgba(0,0,0,.6);
+  transform-origin: 50% 0%; }
+/* Bulles de lumière liquide qui flottent dans le panneau */
+.nc-orb { position: absolute; border-radius: 50%; filter: blur(30px); pointer-events: none; opacity: .5; animation: drift 14s ease-in-out infinite alternate, morph 9s ease-in-out infinite; }
+.nc-orb-1 { width: 220px; height: 220px; background: #1da0e0; top: -80px; right: -90px; opacity: .35; }
+.nc-orb-2 { width: 180px; height: 180px; background: #5e3b5b; bottom: -70px; left: -70px; animation-duration: 18s, 11s; }
+.nc-panel > *:not(.nc-orb):not(.glass-shine):not(.nc-close) { position: relative; z-index: 1; }
+.nc-close { position: absolute; top: 14px; right: 14px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+  display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px rgba(255,255,255,.16);
+  transition: transform .4s var(--ease-pop); }
+.nc-close svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.nc-close:active { transform: rotate(90deg) scale(.85); }
+.nc-kicker { font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 var(--space-2); }
+.nc-title { font-family: var(--font-headline); font-weight: 700; font-size: 52px; line-height: .74; text-transform: uppercase; margin: 0 0 var(--space-3); padding-top: 8px; }
+.nc-title .line { display: block; clip-path: inset(-50% -10% -2px -10%); }
+.nc-title .line + .line { margin-top: .12em; }
+.nc-title .line-inner { display: block; }
+.nc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/* Champs en verre, libellé flottant et ligne lumineuse qui se remplit au focus */
+.nc-field { position: relative; display: block; margin-bottom: 14px; border-radius: 16px; background: rgba(255,255,255,.07);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.1); transition: background .3s, box-shadow .3s, transform .35s var(--ease-pop); }
+.nc-field:focus-within { background: rgba(255,255,255,.13); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.28), 0 10px 26px rgba(0,0,0,.25); transform: translateY(-2px); }
+.nc-field input, .nc-field textarea { width: 100%; background: transparent; border: 0; outline: none; color: #fff; font-size: 16px; line-height: 22px;
+  padding: 24px 14px 9px; border-radius: 16px; resize: none; }
+.nc-field span { position: absolute; left: 14px; top: 16px; font-size: 15px; color: rgba(255,255,255,.7); pointer-events: none;
+  transform-origin: 0 0; transition: transform .35s var(--ease-out), color .3s; }
+.nc-field input:focus + span, .nc-field input:not(:placeholder-shown) + span,
+.nc-field textarea:focus + span, .nc-field textarea:not(:placeholder-shown) + span { transform: translateY(-9px) scale(.74); color: #fff; }
+.nc-field i { position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #fff, rgba(29,160,224,.9));
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--ease-out); }
+.nc-field:focus-within i { transform: scaleX(1); }
+.nc-field.invalid { box-shadow: inset 0 0 0 1px #ff8a8a; animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.nc-hint { font-size: 12px; line-height: 17px; margin: -4px 0 12px; opacity: .85; }
+.nc-save { position: relative; overflow: hidden; width: 100%; border: 0; border-radius: 999px; padding: 16px; cursor: pointer; font-weight: 700; font-size: 16px;
+  color: #000; background: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.35); transition: transform .35s var(--ease-pop); }
+.nc-save:active { transform: scale(.96); }
+.nc-save-label { position: relative; z-index: 1; }
+.nc-save-fill { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(29,160,224,.35), rgba(0,23,71,.25)); transform: translateX(-101%); }
+.nc-save.saving .nc-save-fill { animation: liquid-fill .7s var(--ease-in-out, ease-in-out) forwards; }
+@keyframes liquid-fill { to { transform: none; } }
+/* Succès : coche qui se dessine dans un cercle qui pulse */
+.nc-success { text-align: center; padding: 12px 0 8px; }
+.nc-success[hidden] { display: none; }
+.nc-check { width: 96px; height: 96px; margin: 8px auto 16px; display: block; }
+.nc-check circle { fill: none; stroke: #fff; stroke-width: 2.5; stroke-dasharray: 151; stroke-dashoffset: 151; animation: draw .7s .05s var(--ease-out) forwards, ring 1.2s .7s ease-out; transform-origin: center; }
+.nc-check path { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .45s .55s var(--ease-out) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes ring { 0% { filter: drop-shadow(0 0 0 rgba(255,255,255,.8)); } 100% { filter: drop-shadow(0 0 18px rgba(255,255,255,0)); } }
+.nc-success-title { font-family: var(--font-headline); font-weight: 700; font-size: 40px; line-height: .74; text-transform: uppercase; margin: 0 0 12px; padding-top: 6px; animation: blur-up .6s .7s var(--ease-out) backwards; }
+.nc-success-text { font-size: 14px; line-height: 20px; margin: 0; animation: blur-up .6s .85s var(--ease-out) backwards; }
+
+/* Ouverture : le fond se floute, le panneau bascule en 3D, les champs arrivent un par un */
+@keyframes nc-swing-in { from { opacity: 0; transform: rotateX(-70deg) translateY(30%) scale(.88); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes nc-swing-out { to { opacity: 0; transform: rotateX(45deg) translateY(25%) scale(.9); } }
+@keyframes nc-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.nc.is-opening .nc-backdrop { animation: nc-fade-in .45s ease both; }
+.nc.is-opening .nc-panel { animation: nc-swing-in .9s cubic-bezier(.2, 1.15, .3, 1) both; }
+.nc.is-opening .nc-kicker { animation: track-in .8s .25s var(--ease-out) backwards; }
+.nc.is-opening .nc-title .line-inner { animation: line-in .9s calc(.3s + var(--i, 0) * .1s) var(--ease-out) backwards; }
+.nc.is-opening .nc-fields > [style*="--i"], .nc.is-opening .nc-row > [style*="--i"] { animation: blur-up .7s calc(.45s + var(--i, 0) * .07s) var(--ease-out) backwards; }
+.nc.is-closing .nc-backdrop { animation: nc-fade-in .35s ease reverse both; }
+.nc.is-closing .nc-panel { animation: nc-swing-out .4s var(--ease-in) both; }
+@media (prefers-reduced-motion: reduce) {
+  .contact-btn::after, .card-stage > .contact-btn, .nc-orb, .nc.is-opening *, .nc.is-closing *, .nc-check *, .nc-success-title, .nc-success-text, .nc-field.invalid { animation: none !important; }
+  .nc-check circle, .nc-check path { stroke-dashoffset: 0; }
+}
+
+/* =====================================================================
+   VERSION EN LIGNE : en-tête, actions, réalisations, outils, salon
+   ===================================================================== */
+.topbar { display: flex; align-items: center; justify-content: space-between; }
+.topbar .logo { align-self: center; }
+/* Sélecteur de langue en verre liquide, avec goutte qui glisse */
+.lang { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.1);
+  -webkit-backdrop-filter: blur(14px) saturate(170%); backdrop-filter: blur(14px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.12); }
+.lang button { position: relative; z-index: 1; border: 0; background: none; color: rgba(255,255,255,.7); font-weight: 700; font-size: 12px; padding: 7px 12px; border-radius: 999px; cursor: pointer; touch-action: manipulation; }
+.lang button[aria-pressed="true"] { color: #000; }
+.lang-drop { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: #fff;
+  transform: translateX(calc(var(--lang, 0) * 100%)); transition: transform .55s cubic-bezier(.34, 1.45, .64, 1); }
+
+.owner-only { display: none !important; }
+body.is-owner .owner-only { display: revert !important; }
+body.is-owner .contact-btn.owner-only { display: grid !important; }
+/* Onglets et QR codes : réservés à mon téléphone, jamais affichés chez l'interlocuteur */
+body:not(.is-owner) .tabbar, body:not(.is-owner) #panel-card, body:not(.is-owner) #panel-whatsapp, body:not(.is-owner) #qrAgency { display: none !important; }
+/* Boutons « Ajouter à mes contacts » et « Prendre rendez-vous » : seulement chez l'interlocuteur */
+body.is-owner .cta { display: none !important; }
+/* L'interlocuteur garde seulement le partage de la présentation via WhatsApp */
+body:not(.is-owner) #panel-agence { display: grid !important; grid-template-columns: 48px 1fr; grid-template-rows: auto; align-items: center; }
+body:not(.is-owner) #panel-agence .wa-share { grid-column: 1; grid-row: 1; align-self: center; }
+body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
+
+.cta { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); animation: rise .7s 1.2s var(--ease-out) backwards; }
+.cta .btn { text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center; touch-action: manipulation; }
+.cta .btn[hidden] { display: none; }
+.cta:has(.btn[hidden]) { grid-template-columns: 1fr; }
+
+.video { margin-top: var(--space-3); border-radius: 18px; overflow: hidden; aspect-ratio: 16 / 9; background: #000; }
+.video[hidden] { display: none; }
+.video iframe, .video video { width: 100%; height: 100%; border: 0; display: block; }
+#introVideo { aspect-ratio: 3 / 4; max-width: 320px; }
+#introVideo video { object-fit: cover; }
+#introVideo { position: relative; }
+.unmute { position: absolute; right: 12px; bottom: 60px; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 9px 14px 9px 11px; border: 0; border-radius: 999px;
+  background: rgba(0,12,40,.72); color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; touch-action: manipulation;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); animation: pop .5s var(--ease-pop) both; }
+.unmute svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.unmute[hidden] { display: none; }
+
+
+/* Réalisations */
+.works { position: relative; overflow: hidden; padding: var(--space-3) var(--space-4) var(--space-4); border-radius: 24px;
+  background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+  -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 0 0 1px rgba(255,255,255,.1), 0 18px 40px rgba(0,0,0,.35); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: var(--space-3); }
+.stat { padding: 14px; border-radius: 18px; background: rgba(0,23,71,.45); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(255,255,255,.1); }
+.stat .count { display: block; font-family: var(--font-headline); font-weight: 700; font-size: 52px; line-height: .8; padding-top: 6px; }
+.stat span { display: block; font-size: 12px; line-height: 16px; margin-top: 8px; opacity: .9; }
+.works.in-view .stat { animation: pop .7s calc(var(--i, 0) * .08s) var(--ease-pop) backwards; }
+.awards { display: grid; gap: 10px; margin-bottom: var(--space-2); }
+.award { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 18px; background: linear-gradient(120deg, rgba(207,114,126,.35), rgba(0,23,71,.4));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.12); }
+.award svg { width: 26px; height: 26px; flex: none; fill: #fff; }
+.award strong { display: block; font-size: 14px; line-height: 18px; }
+.award span { display: block; font-size: 12px; line-height: 16px; opacity: .85; }
+.works.in-view .award { animation: slide-left .7s .35s var(--ease-out) backwards; }
+.works-label { font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: .08em; text-transform: uppercase; margin: var(--space-3) 0 var(--space-1); opacity: .85; }
+/* Bandeaux de marques qui défilent en boucle */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee-track { display: inline-flex; gap: 12px; white-space: nowrap; animation: marquee 38s linear infinite; font-weight: 700; font-size: 16px; line-height: 30px; }
+.marquee.reverse .marquee-track { animation-direction: reverse; animation-duration: 32s; font-weight: 500; }
+.marquee-track i { opacity: .45; font-style: normal; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 1px rgba(255,255,255,.12); }
+.works.in-view .chip { animation: pop .6s calc(.5s + var(--i, 0) * .06s) var(--ease-pop) backwards; }
+
+/* Outils du propriétaire */
+.owner { padding: var(--space-2) 0 0; }
+.owner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tool { border: 0; border-radius: 18px; padding: 16px 12px; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; touch-action: manipulation;
+  background: rgba(255,255,255,.1); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.12); transition: transform .35s var(--ease-pop); }
+.tool:active { transform: scale(.95); }
+.tool.wide { grid-column: 1 / -1; }
+
+/* Message de suivi et historique */
+.nc-follow { display: inline-block; margin-top: var(--space-3); padding: 13px 18px; border-radius: 999px; background: #fff; color: #000; font-weight: 700; text-decoration: none; animation: pop .6s 1s var(--ease-pop) backwards; }
+.nc-follow[hidden] { display: none; }
+.history-list { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: grid; gap: 10px; }
+.history-list li { padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); animation: blur-up .5s calc(.3s + var(--i, 0) * .05s) var(--ease-out) backwards; }
+.history-list strong { display: block; font-size: 16px; }
+.history-list .meta, .history-list .note { display: block; font-size: 12px; line-height: 16px; opacity: .85; margin-top: 2px; }
+#exportCsvBtn[hidden], #historyEmpty[hidden] { display: none; }
+
+/* Mode salon */
+.salon { position: fixed; inset: 0; z-index: 30; background: #001747 url(assets/mccann-gradient.jpg) center bottom / cover no-repeat; display: grid; place-items: center; cursor: pointer; }
+.salon[hidden] { display: none; }
+.salon-inner { width: min(92vw, 520px); display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 24px; }
+.salon-logo { height: 26px; width: auto; }
+.salon-label { font-family: var(--font-headline); font-weight: 700; font-size: 56px; line-height: .8; text-transform: uppercase; margin: 10px 0 0; padding-top: 6px; }
+.salon-qr { width: 100%; aspect-ratio: 1; background: #fff; padding: 22px; border-radius: 28px; box-shadow: 0 40px 90px rgba(0,0,0,.5); }
+.salon-qr svg { width: 100%; height: 100%; display: block; }
+.salon-qr.flip { animation: qr-flip-right .8s var(--ease-out) both; }
+.salon-name { font-weight: 700; font-size: 18px; margin: 0; }
+.salon-dots { display: flex; gap: 8px; }
+.salon-dots span { width: 28px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.35); }
+.salon-dots span.on { background: #fff; }
+.salon-dots span[hidden] { display: none; }
+.salon-exit { font-size: 12px; opacity: .75; margin: 0; }
+
+/* Toast */
+.toast { position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 20px); z-index: 40; translate: -50% 140%; max-width: calc(100% - 32px);
+  padding: 12px 18px; border-radius: 18px; color: #fff; font-size: 14px; line-height: 19px; background: rgba(0,23,71,.8);
+  -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 18px 40px rgba(0,0,0,.45); transition: translate .5s var(--ease-out), opacity .3s; pointer-events: none;
+  opacity: 0; visibility: hidden; }
+.toast.show { translate: -50% 0; opacity: 1; visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cta, .works.in-view .stat, .works.in-view .award, .works.in-view .chip, .marquee-track, .nc-follow, .history-list li, .salon-qr.flip { animation: none !important; }
+  .toast, .lang-drop { transition: none; }
+}
+</style>
+</head>
+<body class="t-bleu">
+<!-- Fond liquide : formes McCANN qui dérivent et se déforment lentement derrière le verre -->
+<div class="liquid-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
+<main class="app">
+  <header class="topbar">
+    <img class="logo" src="assets/logo-white.png" alt="McCANN">
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <span class="lang-drop" aria-hidden="true"></span>
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <section class="view" id="view-card" aria-label="Carte de visite">
+  <div class="card-stage">
+  <div class="tilt">
+  <section class="card play" id="card">
+    <div class="glass-shine" aria-hidden="true"></div>
+    <div class="hero no-photo" id="hero">
+      <div class="hero-media">
+        <div class="slides" id="slides">
+          <div class="slide" hidden><img class="hero-photo" alt=""></div>
+          <div class="slide" hidden><img class="hero-photo" alt=""></div>
+          <div class="slide" hidden><img class="hero-photo" alt=""></div>
+          <div class="slide" hidden><img class="hero-photo" alt=""></div>
+          <div class="slide" hidden><img class="hero-photo" alt=""></div>
+        </div>
+        <div class="hero-shade"></div>
+        <img class="twt-stamp" id="twtStamp" src="assets/twt-stamp-white.png" alt="" aria-hidden="true">
+        <div class="slide-bars" id="slideBars" hidden aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="hero-text">
+        <p class="kicker" data-i18n="kicker"></p>
+        <h1 class="name" id="vName"></h1>
+      </div>
+    </div>
+    <div class="body">
+      <p class="role" id="vTitle"></p>
+      <p class="company" id="vCompany"></p>
+      <div class="tabbar" id="tabbar" role="tablist">
+        <span class="tab-drop" id="tabDrop" aria-hidden="true"></span>
+        <div class="tab-menu" id="cardMenu" role="menu" hidden>
+          <button class="tab-menu-item is-checked" type="button" role="menuitemradio" aria-checked="true" data-card-mode="online">
+            <span class="tab-menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg></span>
+            <span><strong data-i18n="menu.online"></strong><small data-i18n="menu.onlineSub"></small></span>
+          </button>
+          <button class="tab-menu-item" type="button" role="menuitemradio" aria-checked="false" data-card-mode="offline">
+            <span class="tab-menu-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2"/><path d="M3 3l18 18"/></svg></span>
+            <span><strong data-i18n="menu.offline"></strong><small data-i18n="menu.offlineSub"></small></span>
+          </button>
+        </div>
+        <button class="tab is-active" type="button" role="tab" id="tab-card" data-tab="card" aria-selected="true" aria-controls="panel-card" aria-haspopup="menu" aria-expanded="false" data-i18n="tab.card"></button>
+        <button class="tab" type="button" role="tab" id="tab-whatsapp" data-tab="whatsapp" aria-selected="false" aria-controls="panel-whatsapp" data-i18n="tab.whatsapp"></button>
+        <button class="tab" type="button" role="tab" id="tab-agence" data-tab="agence" aria-selected="false" aria-controls="panel-agence" data-i18n="tab.agency"></button>
+      </div>
+      <div class="tab-panels">
+        <div class="scan tab-panel" id="panel-card" role="tabpanel" aria-labelledby="tab-card">
+          <button class="qr" id="qr" type="button" data-hint-key="hint.card"></button>
+          <p class="caption"><strong id="cardCapTitle" data-i18n="card.capTitle"></strong><span id="cardCapText" data-i18n="card.capText"></span></p>
+        </div>
+        <div class="scan tab-panel" id="panel-whatsapp" role="tabpanel" aria-labelledby="tab-whatsapp" hidden>
+          <button class="qr" id="qrWa" type="button" data-hint-key="hint.whatsapp"></button>
+          <p class="caption" id="waCaption"><strong data-i18n="wa.capTitle"></strong><span id="waNumber"></span><a class="caption-link" id="waLink" target="_blank" rel="noopener" data-i18n="wa.open"></a></p>
+        </div>
+        <div class="scan tab-panel" id="panel-agence" role="tabpanel" aria-labelledby="tab-agence" hidden>
+          <button class="qr" id="qrAgency" type="button" data-hint-key="hint.agency"></button>
+          <a class="wa-share" id="agencyShare" target="_blank" rel="noopener" data-i18n-aria="agency.shareWa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+          <p class="caption" id="agencyCaption"><strong data-i18n="agency.capTitle"></strong><span id="agencyName"></span><a class="caption-link" id="agencyLink" target="_blank" rel="noopener"></a></p>
+        </div>
+      </div>
+    </div>
+    <div class="qr-stage" id="qrStage" aria-hidden="true">
+      <div class="qr-big" id="qrBig"></div>
+      <p class="hint" id="qrHint"></p>
+      <div class="qr-progress"><span></span></div>
+    </div>
+  </section>
+  </div>
+  <a class="contact-btn cv-btn owner-only" id="cvShare" target="_blank" rel="noopener" data-i18n-aria="cv.share">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8.5 12.5h7M8.5 16h4.5"/></svg>
+    <span class="cv-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>
+  </a>
+  <button class="contact-btn owner-only" id="contactBtn" type="button" aria-haspopup="dialog" data-i18n-aria="nc.open">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="8" r="3.6"/><path d="M2.8 20c.6-3.7 3.4-6 6.7-6 1.5 0 2.9.5 4 1.3"/><path d="M18 13.5v7M14.5 17h7"/></svg>
+  </button>
+  </div>
+
+  <!-- Actions principales pour la personne qui consulte la carte -->
+  <div class="cta">
+    <button class="btn btn-white" id="addContactBtn" type="button"><span data-i18n="cta.add"></span></button>
+    <a class="btn btn-blue" id="bookBtn" target="_blank" rel="noopener"><span data-i18n="cta.book"></span></a>
+  </div>
+
+  <section class="whoami play" id="whoami" aria-labelledby="whoamiTitle">
+    <div class="glass-shine" aria-hidden="true"></div>
+    <h2 class="whoami-title" id="whoamiTitle" data-i18n="whoami.title"></h2>
+    <p class="whoami-text" id="vBio"></p>
+    <div class="video" id="introVideo" hidden></div>
+  </section>
+
+  <!-- Réalisations : chiffres clés, distinctions, marques, expertises -->
+  <section class="works" id="works" aria-labelledby="worksTitle">
+    <div class="glass-shine" aria-hidden="true"></div>
+    <h2 class="whoami-title" id="worksTitle" data-i18n="works.title"></h2>
+    <div class="stats" id="stats"></div>
+    <div class="awards" id="awards"></div>
+    <div class="video" id="showreel" hidden></div>
+    <p class="works-label" data-i18n="works.brands"></p>
+    <div class="marquee"><div class="marquee-track" id="brands"></div></div>
+    <p class="works-label" data-i18n="works.institutions"></p>
+    <div class="marquee reverse"><div class="marquee-track" id="institutions"></div></div>
+    <p class="works-label" data-i18n="works.skills"></p>
+    <div class="chips" id="skills"></div>
+  </section>
+
+  <nav class="links play" id="links" data-i18n-aria="links.aria"></nav>
+
+  <!-- Outils du propriétaire (visibles avec ?moi) -->
+  <section class="owner owner-only" aria-labelledby="ownerTitle">
+    <p class="works-label" id="ownerTitle" data-i18n="owner.title"></p>
+    <div class="owner-grid">
+      <button class="tool" type="button" id="salonBtn"><span data-i18n="owner.salon"></span></button>
+      <button class="tool" type="button" id="historyBtn"><span data-i18n="owner.history"></span></button>
+      <button class="tool" type="button" id="storyBtn"><span data-i18n="owner.story"></span></button>
+      <button class="tool" type="button" id="linkedinBtn"><span data-i18n="owner.linkedin"></span></button>
+      <button class="tool wide" type="button" id="signatureBtn"><span data-i18n="owner.signature"></span></button>
+    </div>
+  </section>
+  </section>
+</main>
+
+<!-- Page animée : enregistrer une personne rencontrée -->
+<div class="nc" id="newContact" role="dialog" aria-modal="true" aria-labelledby="ncTitle" hidden>
+  <div class="nc-backdrop" data-nc-close></div>
+  <form class="nc-panel" id="ncForm" novalidate>
+    <div class="glass-shine" aria-hidden="true"></div>
+    <span class="nc-orb nc-orb-1" aria-hidden="true"></span><span class="nc-orb nc-orb-2" aria-hidden="true"></span>
+    <button type="button" class="nc-close" data-nc-close data-i18n-aria="close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="nc-kicker" data-i18n="nc.kicker"></p>
+    <h2 class="nc-title" id="ncTitle"><span class="line"><span class="line-inner" style="--i:0" data-i18n="nc.title1"></span></span><span class="line"><span class="line-inner" style="--i:1" data-i18n="nc.title2"></span></span></h2>
+    <div class="nc-fields" id="ncFields">
+      <div class="nc-row">
+        <label class="nc-field" style="--i:0"><input name="ncFirst" placeholder=" " autocomplete="off" autocapitalize="words"><span data-i18n="nc.first"></span><i aria-hidden="true"></i></label>
+        <label class="nc-field" style="--i:1"><input name="ncLast" placeholder=" " autocomplete="off" autocapitalize="words"><span data-i18n="nc.last"></span><i aria-hidden="true"></i></label>
+      </div>
+      <label class="nc-field" style="--i:2"><input name="ncPhone" type="tel" placeholder=" " autocomplete="off"><span data-i18n="nc.phone"></span><i aria-hidden="true"></i></label>
+      <label class="nc-field" style="--i:3"><input name="ncEmail" type="email" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false"><span data-i18n="nc.email"></span><i aria-hidden="true"></i></label>
+      <label class="nc-field nc-area" style="--i:4"><textarea name="ncFirstContact" rows="3" placeholder=" " maxlength="300"></textarea><span data-i18n="nc.firstContact"></span><i aria-hidden="true"></i></label>
+      <p class="nc-hint" style="--i:5"><span data-i18n="nc.hint"></span> <strong id="ncDate"></strong></p>
+      <p class="err" id="ncErr" role="alert"></p>
+      <button type="submit" class="nc-save" id="ncSave" style="--i:6"><span class="nc-save-label" data-i18n="nc.save"></span><span class="nc-save-fill" aria-hidden="true"></span></button>
+    </div>
+    <div class="nc-success" id="ncSuccess" hidden>
+      <svg class="nc-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg>
+      <p class="nc-success-title" data-i18n="nc.ready"></p>
+      <p class="nc-success-text" data-i18n="nc.readyText"></p>
+      <a class="nc-follow" id="ncFollow" target="_blank" rel="noopener" hidden><span data-i18n="nc.follow"></span></a>
+    </div>
+  </form>
+</div>
+
+<!-- Mes rencontres : historique local, relance WhatsApp, export CSV -->
+<div class="nc" id="history" role="dialog" aria-modal="true" aria-labelledby="historyTitle" hidden>
+  <div class="nc-backdrop" data-history-close></div>
+  <div class="nc-panel">
+    <div class="glass-shine" aria-hidden="true"></div>
+    <button type="button" class="nc-close" data-history-close data-i18n-aria="close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <p class="nc-kicker" data-i18n="history.kicker"></p>
+    <h2 class="nc-title" id="historyTitle"><span class="line"><span class="line-inner" style="--i:0" data-i18n="history.title1"></span></span><span class="line"><span class="line-inner" style="--i:1" data-i18n="history.title2"></span></span></h2>
+    <ul class="history-list" id="historyList"></ul>
+    <p class="nc-hint" id="historyEmpty" data-i18n="history.empty"></p>
+    <button type="button" class="nc-save" id="exportCsvBtn"><span class="nc-save-label" data-i18n="history.export"></span></button>
+  </div>
+</div>
+
+<!-- Mode salon : QR géant qui alterne entre les 3 onglets -->
+<div class="salon" id="salon" role="dialog" aria-modal="true" hidden>
+  <div class="salon-inner">
+    <img class="salon-logo" src="assets/logo-white.png" alt="McCANN">
+    <p class="salon-label" id="salonLabel"></p>
+    <div class="salon-qr" id="salonQr"></div>
+    <p class="salon-name" id="salonName"></p>
+    <div class="salon-dots" id="salonDots"><span></span><span></span><span></span></div>
+    <p class="salon-exit" data-i18n="salon.exit"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/qrcode.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'mccann-card-v2';
+  const QR_QUIET_ZONE = 4;
+  const QR_LOW_CORRECTION_THRESHOLD = 1000;
+  const EXPORT_W = 1080;
+  const EXPORT_H = 1920;
+  const BLUE = '#001747';
+  const LOGO_RATIO = 3946 / 943;
+  const HERO_FOCUS_Y = 0.22;
+  /** Étalonnage bleu des photos, identique à la carte (voir --photo-depth et --photo-tint). */
+  const PHOTO_DEPTH = 0.45;
+  const PHOTO_TINT = 0.5;
+  /** Durée pendant laquelle le QR reste agrandi pour être scanné. */
+  const QR_ZOOM_MS = 5000;
+  /** Durée d'affichage de chaque photo du diaporama. */
+  const SLIDE_MS = 4000;
+  const SLIDE_FADE_MS = 1100;
+  const SLIDE_KEYS = ['photo', 'photo2', 'photo3', 'photo4', 'photo5'];
+  const QR_ZOOM_ANIM_MS = 650;
+  /** Le QR s'agrandit tout seul à l'ouverture de la carte (après l'animation d'entrée). */
+  const QR_AUTO_ZOOM_DELAY_MS = 900;
+  const QR_AUTO_ZOOM_ON_OPEN = false;
+  const THEME = {"id": "bleu", "logo": "white"};
+  const THEME_STYLES = {
+    bleu: { card: '#001747', shade: '0,23,71', ink: '#fff', role: '#fff', rule: 'rgba(255,255,255,.25)', nameOver: true, gradientLower: false },
+    noir: { card: '#000000', shade: '0,0,0', ink: '#fff', role: '#fff', rule: 'rgba(255,255,255,.25)', nameOver: true, gradientLower: false },
+    degrade: { card: '#051745', shade: null, ink: '#fff', role: '#fff', rule: 'rgba(255,255,255,.3)', nameOver: false, gradientLower: true },
+    blanc: { card: '#ffffff', shade: null, ink: '#000', role: '#001747', rule: 'rgba(0,0,0,.2)', nameOver: false, gradientLower: false },
+  };
+  const STYLE = THEME_STYLES[THEME.id] || THEME_STYLES.bleu;
+  const PHOTO_QR_MAX_B64 = 1500;
+  const PHOTO_QR_ATTEMPTS = [[64, 0.45], [56, 0.4], [48, 0.35], [40, 0.3]];
+  const PHOTO_VERTICAL_FOCUS = 0.25;
+  const MAX_TEXT = 80;
+
+  /** Adresse publique de la carte (GitHub Pages). */
+  const SITE_URL = 'https://martimalle.github.io/carte/';
+
+  /** Les 5 photos du diaporama, intégrées au site. La photo 1 sert aussi pour la fiche contact et les images. */
+  const BUILTIN_PHOTOS = Object.freeze({
+    photo: 'assets/portrait-1.jpg',
+    photo2: 'assets/portrait-2.jpg',
+    photo3: 'assets/portrait-3.jpg',
+    photo4: 'assets/portrait-4.jpg',
+    photo5: 'assets/portrait-5.jpg',
+  });
+
+  /** Contenu de la carte (version pro publique). Pour le modifier : changer ici puis republier. */
+  const CARD_DEFAULT = Object.freeze({
+    common: {
+      firstName: 'Mamadou', lastName: 'Mallé', company: 'McCANN Conakry',
+      phoneMobile: '+224 626 26 26 74', phoneWork: '+224 610 26 26 73', phoneOther: '',
+      emailWork: 'm.malle@mccannconakry.com', emailPersonal: 'martimalle@gmail.com',
+      website: 'https://www.mccann-afrique.com',
+      bookingUrl: '',      // lien de prise de rendez-vous (Outlook, Calendly…) — vide : demande par WhatsApp
+      introVideoUrl: '',   // vidéo de présentation (YouTube, Vimeo ou fichier .mp4)
+      showreelUrl: '',     // showreel (YouTube, Vimeo ou fichier .mp4)
+    },
+    fr: {
+      title: 'Directeur de création',
+      office: { place: 'Hôtel Radisson Blu', city: 'Conakry', country: 'Guinée' },
+      introVideoUrl: 'assets/intro-fr.mp4', introPoster: 'assets/intro-fr.jpg', // film motion design de 68 s, voix off d'après le CV (src/motion)
+      presentation: `${SITE_URL}presentation/`, deckLabel: 'Présentation',
+      cvUrl: `${SITE_URL}cv/CV-Mamadou-Malle-2026.pdf`, // mon CV, partagé par WhatsApp depuis mon téléphone
+      bio: "Directeur de création chez McCANN Conakry depuis 2018, je transforme des briefs en campagnes depuis vingt ans, au Mali puis en Guinée. Graphiste et vidéaste de formation, je construis des plateformes de marque et des campagnes 360° pour plus de 60 marques et institutions, d’Orange à l’UNICEF. Film, motion 3D et IA générative font partie de mes outils au quotidien.",
+    },
+    en: {
+      title: 'Creative Director',
+      office: { place: 'Radisson Blu Hotel', city: 'Conakry', country: 'Guinea' },
+      introVideoUrl: 'assets/intro-en.mp4', introPoster: 'assets/intro-en.jpg',
+      presentation: `${SITE_URL}presentation/en/`, deckLabel: 'Presentation', // version anglaise de la présentation
+      cvUrl: `${SITE_URL}cv/CV-Mamadou-Malle-2026-EN.pdf`,
+      bio: "Creative Director at McCANN Conakry since 2018, I have been turning briefs into campaigns for twenty years, first in Mali, then in Guinea. A graphic designer and video maker by training, I build brand platforms and 360° campaigns for more than 60 brands and institutions, from Orange to UNICEF. Film, 3D motion and generative AI are part of my everyday toolkit.",
+    },
+  });
+
+  /** Réalisations, d'après le CV 2026. */
+  const WORKS_DEFAULT = Object.freeze({
+    stats: [
+      { value: 20, suffix: '', fr: 'ans dans la publicité, depuis 2006', en: 'years in advertising, since 2006' },
+      { value: 15, suffix: '', fr: 'ans comme DA puis directeur de création', en: 'years as art director, then creative director' },
+      { value: 60, suffix: '+', fr: 'marques et institutions accompagnées', en: 'brands and institutions served' },
+      { value: 10, suffix: '+', fr: "outils d'IA utilisés en production", en: 'AI tools used in production' },
+    ],
+    awards: [
+      { fr: 'Cristal de Bronze — Film régional', en: 'Bronze Cristal — Regional Film', sub: 'African Cristal Festival 2018' },
+      { fr: 'Plusieurs pitchs Orange MEA remportés', en: 'Several Orange MEA pitches won', sub: 'Orange Middle East & Africa' },
+    ],
+    brands: ['Orange', 'Société Générale', 'Shell', 'Total', 'Canal+', 'Huawei', 'Ecobank', 'Bank of Africa', 'Radisson Blu', 'Sheraton Grand', 'Sobragui', 'SMB', 'Free', 'NSIA'],
+    institutions: ['UNICEF', 'USAID', 'PNUD', 'HCR', 'UNFPA', 'ONU Femmes', 'Union européenne', 'AFD', 'BCEAO', 'UEMOA', 'Plan International', 'Save the Children'],
+    skills: {
+      fr: ['Stratégie de marque', 'Film et contenu', 'Motion et 3D', 'IA générative', 'Management', 'Illustration'],
+      en: ['Brand strategy', 'Film & content', 'Motion & 3D', 'Generative AI', 'Management', 'Illustration'],
+    },
+  });
+
+  /** Textes de l'interface en français et en anglais. */
+  const I18N_DEFAULT = Object.freeze({
+    fr: {
+      kicker: 'Carte de visite', 'tab.card': 'Ma carte', 'tab.whatsapp': 'Mon WhatsApp', 'tab.agency': 'Présentation Agence',
+      'menu.online': 'Ma carte en ligne', 'menu.onlineSub': 'Ouvre cette page (Internet)', 'menu.offline': 'Ma carte sans connexion', 'menu.offlineSub': 'Mes contacts directement, sans Internet',
+      'card.offTitle': 'Ma carte sans connexion', 'card.offText': "Scannez avec l'appareil photo : mes coordonnées s'ajoutent à vos contacts, sans Internet. Touchez le code pour l'agrandir.",
+      'hint.offline': "Scannez maintenant : mes coordonnées s'enregistrent sans Internet.",
+      'card.capTitle': 'Ma carte en ligne', 'card.capText': "Scannez pour ouvrir cette carte et m'ajouter à vos contacts. Touchez le code : il s'agrandit 5 secondes.",
+      'wa.capTitle': 'Écrivez-moi sur WhatsApp', 'wa.open': 'Ouvrir WhatsApp →',
+      'agency.capTitle': "Découvrez l'agence", 'agency.deckName': 'McCANN Conakry — Présentation 2026', 'agency.present': 'Voir la présentation →', 'agency.site': 'Visiter le site →',
+      'agency.shareWa': 'Partager la présentation sur WhatsApp', 'agency.shareText': 'Découvrez McCANN Conakry, la présentation de l’agence 2026 :',
+      'hint.card': 'Scannez maintenant pour ouvrir ma carte.', 'hint.whatsapp': "Scannez maintenant pour m'écrire sur WhatsApp.", 'hint.agency': "Scannez maintenant pour découvrir l'agence.",
+      'qr.aria': 'Afficher le QR code en grand',
+      'cta.add': 'Ajouter à mes contacts', 'cta.book': 'Prendre rendez-vous',
+      'book.message': 'Bonjour Mamadou, je souhaiterais planifier un rendez-vous avec vous.',
+      'whoami.title': 'Qui suis-je ?', 'video.unmute': 'Activer le son', 'works.title': 'Réalisations', 'works.brands': 'Ils m’ont confié leur marque',
+      'works.institutions': 'Institutions', 'works.skills': 'Expertises',
+      'links.aria': 'Coordonnées', 'link.mobile': 'Mobile', 'link.work': 'Bureau', 'link.phone2': 'Téléphone 2', 'link.office': 'Bureau', 'link.whatsapp': 'WhatsApp', 'link.emailWork': 'E-mail McCANN',
+      'link.emailPersonal': 'Gmail', 'link.site': 'Site web', 'link.presentation': "Présentation de l'agence",
+      'owner.title': 'Mes outils', 'owner.salon': 'Mode salon', 'owner.history': 'Mes rencontres', 'owner.story': 'Image Story',
+      'owner.linkedin': 'Bannière LinkedIn', 'owner.signature': 'Copier ma signature e-mail',
+      'cv.share': 'Partager mon CV sur WhatsApp', 'cv.message': 'Bonjour, voici mon CV :',
+      'nc.open': 'Enregistrer un nouveau contact', close: 'Fermer', 'nc.kicker': 'Nouveau contact', 'nc.title1': 'Enregistrer', 'nc.title2': 'un contact',
+      'nc.first': 'Prénom *', 'nc.last': 'Nom *', 'nc.phone': 'Numéro', 'nc.email': 'Adresse e-mail', 'nc.firstContact': 'Premier contact',
+      'nc.hint': 'Où et comment vous vous êtes rencontrés. Date ajoutée automatiquement :', 'nc.save': 'Enregistrer dans mes contacts',
+      'nc.ready': 'Contact prêt', 'nc.readyText': 'Sur iPhone, touchez « Créer un contact » ou « Ajouter aux contacts » pour terminer.',
+      'nc.follow': 'Lui envoyer un message WhatsApp →',
+      'nc.errName': 'Indiquez au moins le prénom ou le nom.', 'nc.errPhone': 'Numéro invalide.', 'nc.errEmail': 'Adresse e-mail invalide.',
+      'nc.errReach': 'Indiquez au moins un numéro ou une adresse e-mail.', 'nc.errSave': 'Impossible de créer la fiche contact sur cet appareil.',
+      'nc.firstContactNote': 'Premier contact', 'nc.metOn': 'Rencontré le', 'nc.cardOf': 'carte de',
+      'follow.message': 'Bonjour {name}, ravi de notre rencontre{where}. Voici ma carte : {url} — Mamadou Mallé, McCANN Conakry',
+      'history.kicker': 'Mes rencontres', 'history.title1': 'Les personnes', 'history.title2': 'rencontrées',
+      'history.empty': 'Les contacts enregistrés avec l’icône apparaîtront ici (uniquement sur cet appareil).',
+      'history.export': 'Exporter en tableau (CSV)', 'history.follow': 'Relancer sur WhatsApp →',
+      'salon.exit': 'Touchez l’écran pour quitter', 'salon.card': 'Ma carte', 'salon.whatsapp': 'Mon WhatsApp', 'salon.agency': 'Présentation Agence',
+      'toast.signature': 'Signature copiée : collez-la dans Outlook (Paramètres › Signature).', 'toast.signatureFail': 'Copie impossible sur cet appareil.',
+      'toast.contact': 'Fiche contact prête : touchez « Créer un contact ».', 'toast.image': "L'image est prête.",
+      'vcard.note': 'Carte en ligne', 'signature.link': 'Ma carte de visite →',
+    },
+    en: {
+      kicker: 'Business card', 'tab.card': 'My card', 'tab.whatsapp': 'My WhatsApp', 'tab.agency': 'Agency overview',
+      'menu.online': 'My online card', 'menu.onlineSub': 'Opens this page (internet)', 'menu.offline': 'My offline card', 'menu.offlineSub': 'My contact details, no internet needed',
+      'card.offTitle': 'My offline card', 'card.offText': 'Scan with the camera: my details go straight into your contacts, no internet needed. Tap the code to enlarge it.',
+      'hint.offline': 'Scan now: my details save without internet.',
+      'card.capTitle': 'My online card', 'card.capText': 'Scan to open this card and add me to your contacts. Tap the code: it grows for 5 seconds.',
+      'wa.capTitle': 'Message me on WhatsApp', 'wa.open': 'Open WhatsApp →',
+      'agency.capTitle': 'Discover the agency', 'agency.deckName': 'McCANN Conakry — 2026 overview', 'agency.present': 'View the presentation →', 'agency.site': 'Visit the website →',
+      'agency.shareWa': 'Share the presentation on WhatsApp', 'agency.shareText': 'Discover McCANN Conakry, our 2026 agency presentation:',
+      'hint.card': 'Scan now to open my card.', 'hint.whatsapp': 'Scan now to message me on WhatsApp.', 'hint.agency': 'Scan now to discover the agency.',
+      'qr.aria': 'Show the QR code larger',
+      'cta.add': 'Add to my contacts', 'cta.book': 'Book a meeting',
+      'book.message': 'Hello Mamadou, I would like to schedule a meeting with you.',
+      'whoami.title': 'About me', 'video.unmute': 'Turn sound on', 'works.title': 'Track record', 'works.brands': 'Brands that trusted me',
+      'works.institutions': 'Institutions', 'works.skills': 'Expertise',
+      'links.aria': 'Contact details', 'link.mobile': 'Mobile', 'link.work': 'Office', 'link.phone2': 'Phone 2', 'link.office': 'Office', 'link.whatsapp': 'WhatsApp', 'link.emailWork': 'McCANN email',
+      'link.emailPersonal': 'Gmail', 'link.site': 'Website', 'link.presentation': 'Agency presentation',
+      'owner.title': 'My tools', 'owner.salon': 'Event mode', 'owner.history': 'People I met', 'owner.story': 'Story image',
+      'owner.linkedin': 'LinkedIn banner', 'owner.signature': 'Copy my email signature',
+      'cv.share': 'Share my CV on WhatsApp', 'cv.message': 'Hello, here is my CV:',
+      'nc.open': 'Save a new contact', close: 'Close', 'nc.kicker': 'New contact', 'nc.title1': 'Save', 'nc.title2': 'a contact',
+      'nc.first': 'First name *', 'nc.last': 'Last name *', 'nc.phone': 'Phone', 'nc.email': 'Email address', 'nc.firstContact': 'First contact',
+      'nc.hint': 'Where and how you met. Date added automatically:', 'nc.save': 'Save to my contacts',
+      'nc.ready': 'Contact ready', 'nc.readyText': 'On iPhone, tap “Create New Contact” or “Add to Contacts” to finish.',
+      'nc.follow': 'Send a WhatsApp message →',
+      'nc.errName': 'Enter at least a first or last name.', 'nc.errPhone': 'Invalid phone number.', 'nc.errEmail': 'Invalid email address.',
+      'nc.errReach': 'Enter at least a phone number or an email.', 'nc.errSave': 'Could not create the contact on this device.',
+      'nc.firstContactNote': 'First contact', 'nc.metOn': 'Met on', 'nc.cardOf': 'card of',
+      'follow.message': 'Hello {name}, great to meet you{where}. Here is my card: {url} — Mamadou Mallé, McCANN Conakry',
+      'history.kicker': 'People I met', 'history.title1': 'Contacts', 'history.title2': 'I met',
+      'history.empty': 'Contacts saved with the icon will appear here (on this device only).',
+      'history.export': 'Export as spreadsheet (CSV)', 'history.follow': 'Follow up on WhatsApp →',
+      'salon.exit': 'Tap the screen to exit', 'salon.card': 'My card', 'salon.whatsapp': 'My WhatsApp', 'salon.agency': 'Agency overview',
+      'toast.signature': 'Signature copied: paste it in Outlook (Settings › Signature).', 'toast.signatureFail': 'Copy is not available on this device.',
+      'toast.contact': 'Contact card ready: tap “Create New Contact”.', 'toast.image': 'Your image is ready.',
+      'vcard.note': 'Online card', 'signature.link': 'My business card →',
+    },
+  });
+
+  const LANG_KEY = 'mccann-card-lang';
+  const OWNER_KEY = 'mccann-card-owner';
+  const HISTORY_KEY = 'mccann-card-met-v1';
+  const safeStorage = {
+    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); return true; } catch { return false; } },
+    remove(key) { try { localStorage.removeItem(key); } catch { /* stockage indisponible */ } },
+  };
+  const params = new URLSearchParams(location.search);
+  const initialLang = (() => {
+    const fromUrl = params.get('lang');
+    if (fromUrl === 'fr' || fromUrl === 'en') return fromUrl;
+    const saved = safeStorage.get(LANG_KEY);
+    if (saved === 'fr' || saved === 'en') return saved;
+    return (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  })();
+  let lang = initialLang;
+
+  const CARD = CARD_DEFAULT;
+  const WORKS = WORKS_DEFAULT;
+  const I18N = I18N_DEFAULT;
+
+  const t = key => (I18N[lang] && I18N[lang][key]) || I18N.fr[key] || '';
+  const profileFor = l => Object.freeze({ ...CARD.common, ...CARD[l], ...BUILTIN_PHOTOS, photoQr: '', photoInQr: false });
+
+  const PHONES = [
+    { key: 'phoneMobile', label: 'link.mobile', vType: 'CELL' },
+    { key: 'phoneWork', label: 'link.phone2', vType: 'CELL' },
+    { key: 'phoneOther', label: 'link.whatsapp', vType: 'CELL' },
+  ];
+  const EMAILS = [
+    { key: 'emailWork', label: 'link.emailWork', vType: 'INTERNET,WORK' },
+    { key: 'emailPersonal', label: 'link.emailPersonal', vType: 'INTERNET,HOME' },
+  ];
+
+  const $ = id => document.getElementById(id);
+
+  // ---------- Validation ----------
+  function normalizeUrl(value) {
+    if (!value) return '';
+    const candidate = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+    try {
+      const u = new URL(candidate);
+      return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href : null;
+    } catch { return null; }
+  }
+  const normalizePhone = v => (!v ? '' : /^\+?[\d\s().-]{6,20}$/.test(v) ? v : null);
+  const normalizeEmail = v => {
+    const lower = v.toLowerCase();
+    return !lower ? '' : /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(lower) ? lower : null;
+  };
+  const NORMALIZERS = { url: normalizeUrl, tel: normalizePhone, email: normalizeEmail };
+  const INVALID_MSG = { url: 'Lien invalide', tel: 'Numéro invalide', email: 'Adresse e-mail invalide' };
+
+  // ---------- vCard ----------
+  const vEsc = s => s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
+
+  function buildVCard(p, photoB64 = '') {
+    const fullName = [p.firstName, p.lastName].filter(Boolean).join(' ');
+    return [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      `N:${vEsc(p.lastName)};${vEsc(p.firstName)};;;`,
+      `FN:${vEsc(fullName)}`,
+      p.company && `ORG:${vEsc(p.company)}`,
+      p.title && `TITLE:${vEsc(p.title)}`,
+      ...PHONES.filter(t => p[t.key]).map(t => `TEL;TYPE=${t.vType}:${p[t.key]}`),
+      ...EMAILS.filter(e => p[e.key]).map(e => `EMAIL;TYPE=${e.vType}:${p[e.key]}`),
+      p.office && `ADR;TYPE=WORK:;;${vEsc(p.office.place)};${vEsc(p.office.city)};;;${vEsc(p.office.country)}`,
+      p.website && `URL;TYPE=WORK:${p.website}`,
+      p.presentation && `item1.URL:${p.presentation}`,
+      p.presentation && `item1.X-ABLabel:${p.deckLabel}`,
+      p.bio && `NOTE:${vEsc(p.bio)}`,
+      photoB64 && `PHOTO;ENCODING=b;TYPE=JPEG:${photoB64}`,
+      'END:VCARD',
+    ].filter(Boolean).join('\r\n');
+  }
+
+  /** vCard compacte pour le QR « sans connexion » : sans photo ni bio, pour rester lisible par l'appareil photo. */
+  function buildOfflineVCard(p) {
+    return [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      `N:${vEsc(p.lastName)};${vEsc(p.firstName)};;;`,
+      `FN:${vEsc([p.firstName, p.lastName].filter(Boolean).join(' '))}`,
+      p.company && `ORG:${vEsc(p.company)}`,
+      p.title && `TITLE:${vEsc(p.title)}`,
+      ...PHONES.filter(t => p[t.key]).map(t => `TEL;TYPE=${t.vType}:${p[t.key].replace(/\s/g, '')}`),
+      ...EMAILS.filter(e => p[e.key]).map(e => `EMAIL;TYPE=${e.vType}:${p[e.key]}`),
+      p.office && `ADR;TYPE=WORK:;;${vEsc(p.office.place)};${vEsc(p.office.city)};;;${vEsc(p.office.country)}`,
+      p.website && `URL:${p.website}`,
+      'END:VCARD',
+    ].filter(Boolean).join('\r\n');
+  }
+
+  // ---------- QR ----------
+  function makeQr(text) {
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    const qr = qrcode(0, text.length > QR_LOW_CORRECTION_THRESHOLD ? 'L' : 'M');
+    qr.addData(text, 'Byte');
+    qr.make();
+    return qr;
+  }
+
+  function qrToSvg(qr) {
+    const n = qr.getModuleCount();
+    const parts = [];
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (qr.isDark(r, c)) parts.push(`M${c} ${r}h1v1h-1z`);
+      }
+    }
+    const size = n + QR_QUIET_ZONE * 2;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-QR_QUIET_ZONE} ${-QR_QUIET_ZONE} ${size} ${size}" shape-rendering="crispEdges"><path fill="#000" d="${parts.join('')}"/></svg>`;
+  }
+
+  // ---------- Affichage ----------
+  const nameLines = (p, configured) => (configured ? [p.firstName, p.lastName].filter(Boolean) : ['Prénom', 'Nom']);
+  const prettyUrl = url => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const telHref = phone => `tel:${phone.replace(/[^\d+]/g, '')}`;
+
+  const officeLabel = o => [o.place, o.city, o.country].filter(Boolean).join(', ');
+  // Plan : recherche « Radisson Blu Conakry », ouvre l'app de cartes du téléphone
+  const mapsUrl = o => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Radisson Blu ${o.city} ${o.country}`)}`;
+
+  function linkItems(p) {
+    return [
+      ...PHONES.filter(ph => p[ph.key]).map(ph => ({ label: t(ph.label), value: p[ph.key], href: telHref(p[ph.key]) })),
+      ...EMAILS.filter(e => p[e.key]).map(e => ({ label: t(e.label), value: p[e.key], href: `mailto:${p[e.key]}` })),
+      p.office && { label: t('link.office'), value: officeLabel(p.office), href: mapsUrl(p.office), external: true },
+      p.website && { label: t('link.site'), value: prettyUrl(p.website), href: p.website, external: true },
+      p.presentation && { label: t('link.presentation'), value: t('agency.deckName'), href: p.presentation, external: true },
+    ].filter(Boolean);
+  }
+
+  function renderLinks(container, items) {
+    container.replaceChildren(...items.map((item, i) => {
+      const a = document.createElement('a');
+      a.className = 'link';
+      a.style.setProperty('--i', i);
+      a.href = item.href;
+      if (item.external) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.innerHTML = '<span class="txt"><div class="lbl"></div><div class="val"></div></span><span class="arrow" aria-hidden="true">→</span>';
+      a.querySelector('.lbl').textContent = item.label;
+      a.querySelector('.val').textContent = item.value;
+      return a;
+    }));
+    container.hidden = items.length === 0;
+  }
+
+  /** Lien de la carte, avec la langue et la source (pour de futures statistiques). */
+  const cardUrl = src => `${SITE_URL}?src=${src}${lang === 'en' ? '&lang=en' : ''}`;
+
+  // Onglet « Ma carte » : QR en ligne (lien de la page) ou sans connexion (coordonnées dans le QR)
+  let cardMode = 'online';
+
+  function renderQr(p) {
+    const offline = cardMode === 'offline';
+    const svg = qrToSvg(makeQr(offline ? buildOfflineVCard(p) : cardUrl('qr')));
+    $('qr').innerHTML = svg;
+    $('qrBig').innerHTML = svg;
+    $('qr').dataset.hintKey = offline ? 'hint.offline' : 'hint.card';
+    $('cardCapTitle').dataset.i18n = offline ? 'card.offTitle' : 'card.capTitle';
+    $('cardCapText').dataset.i18n = offline ? 'card.offText' : 'card.capText';
+    $('cardCapTitle').textContent = t($('cardCapTitle').dataset.i18n);
+    $('cardCapText').textContent = t($('cardCapText').dataset.i18n);
+  }
+
+  function render(p, configured) {
+    $('vName').replaceChildren(...nameLines(p, configured).map((text, i) => {
+      // Chaque ligne du nom surgit de sous un masque, comme les titres de mccann.com
+      const line = document.createElement('span');
+      line.className = 'line';
+      const inner = document.createElement('span');
+      inner.className = 'line-inner';
+      inner.textContent = text;
+      inner.style.setProperty('--i', i);
+      line.append(inner);
+      return line;
+    }));
+    $('vTitle').textContent = p.title;
+    $('vTitle').hidden = !p.title;
+    $('vCompany').textContent = p.company;
+    $('vCompany').hidden = !p.company;
+    renderSlides(p);
+    renderQr(p);
+    renderLinks($('links'), linkItems(p));
+    renderBio(p);
+    renderWhatsApp(p);
+    renderAgency(p);
+    renderCvShare(p);
+  }
+
+  // ---------- Qui suis-je ? ----------
+
+  function renderBio(p) {
+    const text = $('vBio');
+    text.textContent = p.bio;
+    text.classList.toggle('empty', !p.bio);
+  }
+
+  // ---------- Onglet WhatsApp : son propre QR (lien wa.me) ----------
+  const MIN_WHATSAPP_DIGITS = 8;
+  const whatsappNumber = p => p.phoneOther || p.phoneMobile || '';
+
+  function renderWhatsApp(p) {
+    const number = whatsappNumber(p);
+    const digits = number.replace(/\D/g, '');
+    const available = digits.length >= MIN_WHATSAPP_DIGITS;
+    $('qrWa').hidden = !available;
+    $('waCaption').hidden = !available;
+    if (!available) return;
+    const url = `https://wa.me/${digits}`;
+    $('qrWa').innerHTML = qrToSvg(makeQr(url));
+    $('waLink').href = url;
+    $('waNumber').textContent = number;
+  }
+
+  // ---------- Onglet Présentation Agence : son propre QR (lien de la présentation, sinon le site) ----------
+  // ---------- Mes CV : partage via WhatsApp (bouton visible par moi seul) ----------
+  function renderCvShare(p) {
+    const share = $('cvShare');
+    share.hidden = !p.cvUrl;
+    if (!p.cvUrl) return;
+    share.href = `https://wa.me/?text=${encodeURIComponent(`${t('cv.message')} ${p.cvUrl}`)}`;
+    share.setAttribute('aria-label', t('cv.share'));
+    share.title = t('cv.share');
+  }
+
+  function renderAgency(p) {
+    const url = p.presentation || p.website;
+    $('qrAgency').hidden = !url;
+    $('agencyShare').hidden = !url;
+    $('agencyCaption').hidden = !url;
+    if (!url) return;
+    $('qrAgency').innerHTML = qrToSvg(makeQr(url));
+    $('agencyName').textContent = p.company || 'McCANN';
+    $('agencyLink').href = url;
+    $('agencyLink').textContent = t(p.presentation ? 'agency.present' : 'agency.site');
+    // Partage via WhatsApp : message prêt à envoyer, le destinataire est choisi dans WhatsApp
+    const share = $('agencyShare');
+    share.href = `https://wa.me/?text=${encodeURIComponent(`${t('agency.shareText')} ${url}`)}`;
+    share.setAttribute('aria-label', t('agency.shareWa'));
+    share.title = t('agency.shareWa');
+  }
+
+  // ---------- Diaporama ----------
+  let slideIndex = 0;
+  let slideTimer = null;
+  let visibleSlides = [];
+
+  function renderSlides(p) {
+    const slides = [...document.querySelectorAll('#slides .slide')];
+    slides.forEach((slide, i) => {
+      const src = p[SLIDE_KEYS[i]];
+      slide.hidden = !src;
+      slide.classList.remove('is-active', 'leaving');
+      if (src) slide.querySelector('img').src = src;
+    });
+    visibleSlides = slides.filter(slide => !slide.hidden);
+    $('hero').classList.toggle('no-photo', visibleSlides.length === 0);
+    const bars = [...document.querySelectorAll('#slideBars span')];
+    bars.forEach((bar, i) => { bar.hidden = i >= visibleSlides.length; });
+    $('slideBars').hidden = visibleSlides.length < 2;
+    startSlideshow();
+  }
+
+  function showSlide(index) {
+    const previous = visibleSlides.find(slide => slide.classList.contains('is-active'));
+    if (previous && previous !== visibleSlides[index]) {
+      spinStamp();
+      previous.classList.replace('is-active', 'leaving');
+      setTimeout(() => previous.classList.remove('leaving'), SLIDE_FADE_MS);
+    }
+    visibleSlides[index].classList.add('is-active');
+    const bars = [...document.querySelectorAll('#slideBars span')].slice(0, visibleSlides.length);
+    bars.forEach((bar, i) => {
+      bar.classList.remove('active');
+      bar.classList.toggle('done', i < index);
+    });
+    void $('slideBars').offsetWidth; // relance le remplissage de la barre active
+    if (bars[index]) bars[index].classList.add('active');
+  }
+
+  /** Fait tourner le tampon TRUTH WELL TOLD™ en 3D pendant le fondu entre deux photos. */
+  function spinStamp() {
+    const stamp = $('twtStamp');
+    if (!stamp || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    stamp.classList.remove('spin');
+    void stamp.offsetWidth; // relance l'animation
+    stamp.classList.add('spin');
+  }
+
+  function nextSlide() {
+    if (visibleSlides.length < 2) return;
+    slideIndex = (slideIndex + 1) % visibleSlides.length;
+    showSlide(slideIndex);
+  }
+
+  function startSlideshow() {
+    clearInterval(slideTimer);
+    slideIndex = 0;
+    if (visibleSlides.length === 0) return;
+    $('card').style.setProperty('--slide-ms', `${SLIDE_MS}ms`);
+    showSlide(0);
+    if (visibleSlides.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Le diaporama se met en pause pendant que le QR est agrandi
+      slideTimer = setInterval(() => { if (!$('card').classList.contains('zooming')) nextSlide(); }, SLIDE_MS);
+    }
+  }
+
+  // ---------- Photo ----------
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('Image illisible.'));
+      img.src = src;
+    });
+  }
+
+  function squareJpeg(img, side, quality) {
+    const c = document.createElement('canvas');
+    c.width = c.height = side;
+    const scale = Math.max(side / img.naturalWidth, side / img.naturalHeight);
+    const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+    c.getContext('2d').drawImage(img, (side - w) / 2, (side - h) * PHOTO_VERTICAL_FOCUS, w, h);
+    return c.toDataURL('image/jpeg', quality);
+  }
+
+  // ---------- Export image ----------
+  function wrapWords(ctx, text, maxWidth) {
+    return text.split(/\s+/).reduce((lines, word) => {
+      const last = lines[lines.length - 1];
+      const test = last ? `${last} ${word}` : word;
+      return ctx.measureText(test).width <= maxWidth || !last ? [...lines.slice(0, -1), test] : [...lines, word];
+    }, ['']);
+  }
+
+  /** Dessine une image en mode « cover » dans un rectangle, avec un point focal vertical. */
+  function drawCover(ctx, img, x, y, w, h, focusY) {
+    const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+    const sw = w / scale, sh = h / scale;
+    const sx = (img.naturalWidth - sw) / 2;
+    const sy = (img.naturalHeight - sh) * focusY;
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+
+  function drawQr(ctx, p, x, y, box) {
+    const qr = makeQr(cardUrl('image'));
+    const n = qr.getModuleCount();
+    ctx.fillStyle = '#fff'; ctx.fillRect(x, y, box, box);
+    const cell = Math.floor((box - 48) / n);
+    const ox = x + (box - cell * n) / 2, oy = y + (box - cell * n) / 2;
+    ctx.fillStyle = '#000';
+    for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) {
+      if (qr.isDark(r, col)) ctx.fillRect(ox + col * cell, oy + r * cell, cell, cell);
+    }
+  }
+
+  /** Applique sur l'image exportée le même étalonnage bleu que dans la carte. */
+  function tintPhoto(ctx, x, y, w, h) {
+    ctx.save();
+    ctx.fillStyle = BLUE;
+    ctx.globalCompositeOperation = 'soft-light';
+    ctx.globalAlpha = PHOTO_DEPTH;
+    ctx.fillRect(x, y, w, h);
+    ctx.globalCompositeOperation = 'color';
+    ctx.globalAlpha = PHOTO_TINT;
+    ctx.fillRect(x, y, w, h);
+    ctx.restore();
+  }
+
+  async function drawExport(p, configured) {
+    await document.fonts.ready;
+    const c = document.createElement('canvas');
+    c.width = EXPORT_W; c.height = EXPORT_H;
+    const ctx = c.getContext('2d');
+    const pad = 96;
+    const textW = EXPORT_W - pad * 2;
+    const heroH = STYLE.nameOver ? EXPORT_W : 880;
+    const headSize = STYLE.nameOver ? 190 : 150;
+    const box = STYLE.nameOver ? 480 : 400;
+    const gradient = await loadImage($('gradientSrc').src);
+
+    // Fond de carte (dégradé : partie basse seulement, jamais tourné)
+    ctx.fillStyle = STYLE.card; ctx.fillRect(0, 0, EXPORT_W, EXPORT_H);
+    if (STYLE.gradientLower) drawCover(ctx, gradient, 0, EXPORT_H - EXPORT_H * 2.4, EXPORT_W, EXPORT_H * 2.4, 0.5);
+
+    // Moitié haute : portrait (ou dégradé McCANN / bleu sans photo)
+    if (p.photo) {
+      drawCover(ctx, await loadImage(p.photo), 0, 0, EXPORT_W, heroH, HERO_FOCUS_Y);
+      tintPhoto(ctx, 0, 0, EXPORT_W, heroH);
+      if (STYLE.shade) {
+        const shade = ctx.createLinearGradient(0, 0, 0, heroH);
+        shade.addColorStop(0.38, `rgba(${STYLE.shade},0)`);
+        shade.addColorStop(0.66, `rgba(${STYLE.shade},.55)`);
+        shade.addColorStop(0.88, `rgba(${STYLE.shade},.92)`);
+        shade.addColorStop(1, `rgb(${STYLE.shade})`);
+        ctx.fillStyle = shade; ctx.fillRect(0, 0, EXPORT_W, heroH);
+      }
+    } else if (STYLE.gradientLower) {
+      ctx.fillStyle = BLUE; ctx.fillRect(0, 0, EXPORT_W, heroH);
+    } else {
+      drawCover(ctx, gradient, 0, 0, EXPORT_W, heroH, 0.5);
+    }
+
+    // Nom en McCANN Headline : sur le bas de la photo, ou juste dessous
+    const lines = nameLines(p, configured);
+    const step = headSize * 0.86; // interligne élargi pour les accents en capitales
+    const lastBaseline = STYLE.nameOver ? heroH - 72 : heroH + 64 + headSize * 0.74 + (lines.length - 1) * step;
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = STYLE.nameOver ? '#fff' : STYLE.ink;
+    if (STYLE.nameOver) {
+      ctx.font = '500 34px Inter, sans-serif';
+      ctx.fillText('CARTE DE VISITE', pad, lastBaseline - (lines.length - 1) * step - headSize * 0.8 - 30);
+    }
+    ctx.font = `700 ${headSize}px "McCann Headline", Impact, sans-serif`;
+    lines.forEach((line, i) => ctx.fillText(line.toUpperCase(), pad, lastBaseline - (lines.length - 1 - i) * step, textW));
+
+    // Poste et société (une ligne chacun, réduits si trop longs)
+    let y = (STYLE.nameOver ? heroH + 40 : lastBaseline + 16);
+    if (p.title) { ctx.fillStyle = STYLE.role; ctx.font = '700 58px Inter, sans-serif'; y += 72; ctx.fillText(p.title, pad, y, textW); }
+    if (p.company) { ctx.fillStyle = STYLE.ink; ctx.font = '500 42px Inter, sans-serif'; y += 62; ctx.fillText(p.company, pad, y, textW); }
+
+    // Bas : filet, QR, appel à scanner et logo
+    const qy = EXPORT_H - pad - box;
+    ctx.fillStyle = STYLE.rule; ctx.fillRect(pad, qy - 56, textW, 2);
+    drawQr(ctx, p, pad, qy, box);
+    const tx = pad + box + 48;
+    ctx.fillStyle = STYLE.ink;
+    ctx.font = '700 36px Inter, sans-serif';
+    ctx.fillText('Ajoutez-moi', tx, qy + 60);
+    ctx.fillText('à vos contacts', tx, qy + 104);
+    ctx.font = '400 30px Inter, sans-serif';
+    ctx.fillText('Scannez avec', tx, qy + 160);
+    ctx.fillText("l'appareil photo.", tx, qy + 200);
+    const logo = await loadImage($('logoSrc').src);
+    const logoH = 52;
+    ctx.drawImage(logo, EXPORT_W - pad - logoH * LOGO_RATIO, EXPORT_H - pad - logoH, logoH * LOGO_RATIO, logoH);
+    return c;
+  }
+
+  async function exportImage(p, configured) {
+    try {
+      const canvas = await drawExport(p, configured);
+      const blob = await new Promise((res, rej) => canvas.toBlob(b => (b ? res(b) : rej(new Error('Export impossible'))), 'image/png'));
+      const fileName = `carte-mccann-${THEME.id}-${(p.lastName || 'contact').toLowerCase().replace(/\s+/g, '-')}.png`;
+      const file = new File([blob], fileName, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'Ma carte de visite' });
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = Object.assign(document.createElement('a'), { href: url, download: fileName });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      console.error(err);
+      alert("Impossible d'enregistrer l'image. Faites une capture d'écran à la place.");
+    }
+  }
+
+  // ---------- App ----------
+  let state = { profile: profileFor(lang), configured: true };
+
+  // ---------- QR agrandi 3 secondes au-dessus de la carte (animation FLIP) ----------
+  const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let zoomTimer = null;
+  let isZoomed = false;
+  let zoomSource = null; // le QR (de l'onglet actif) qui est agrandi
+
+  /** Transformation qui superpose le grand QR exactement sur le petit QR de la carte. */
+  function flipTransform(from, to) {
+    const scale = from.width / to.width;
+    return `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${scale})`;
+  }
+
+  function setBigTransform(transform, animate) {
+    const big = $('qrBig');
+    big.style.transition = animate && !prefersReducedMotion() ? `transform ${QR_ZOOM_ANIM_MS}ms ${isZoomed && big.dataset.dir === 'in' ? 'cubic-bezier(.34, 1.4, .64, 1)' : 'cubic-bezier(.16, 1, .3, 1)'}` : 'none';
+    big.style.transform = transform;
+  }
+
+  function restartCountdown(stage) {
+    stage.classList.remove('counting');
+    void stage.offsetWidth; // relance l'animation CSS de la barre
+    stage.classList.add('counting');
+  }
+
+  /** Rejoue l'animation d'entrée des composants (photo, nom, textes, QR, liens). */
+  function playIntro() {
+    const parts = [$('card'), $('links'), $('whoami')];
+    parts.forEach(el => el.classList.remove('play'));
+    void $('card').offsetWidth; // force le navigateur à repartir de zéro
+    parts.forEach(el => el.classList.add('play'));
+  }
+
+  function zoomQr(source = $('qr')) {
+    if (isZoomed || document.body.classList.contains('open') || !source || source.hidden) return;
+    isZoomed = true;
+    zoomSource = source;
+    $('qrBig').innerHTML = source.innerHTML;
+    $('qrHint').textContent = t(source.dataset.hintKey || 'hint.card');
+    setTiltFlat(true);
+    const stage = $('qrStage');
+    const big = $('qrBig');
+    stage.style.setProperty('--qr-zoom-ms', `${QR_ZOOM_MS}ms`);
+    // Le grand QR part exactement de la position du petit QR, puis grandit au-dessus de la carte
+    setBigTransform(flipTransform(zoomSource.getBoundingClientRect(), big.getBoundingClientRect()), false);
+    big.style.visibility = 'visible';
+    big.dataset.dir = 'in';
+    zoomSource.classList.add('zoomed');
+    void big.offsetWidth;
+    $('card').classList.add('zooming');
+    setBigTransform('none', true);
+    restartCountdown(stage);
+    zoomTimer = setTimeout(unzoomQr, QR_ZOOM_MS);
+  }
+
+  function unzoomQr() {
+    if (!isZoomed) return;
+    clearTimeout(zoomTimer);
+    const big = $('qrBig');
+    big.dataset.dir = 'out';
+    setBigTransform(flipTransform(zoomSource.getBoundingClientRect(), big.getBoundingClientRect()), true);
+    $('card').classList.remove('zooming');
+    $('qrStage').classList.remove('counting');
+    // Après le QR, toute la carte se réanime et le diaporama repart du début
+    playIntro();
+    startSlideshow();
+    setTimeout(() => {
+      zoomSource.classList.remove('zoomed');
+      big.style.visibility = 'hidden';
+      setBigTransform('none', false);
+      isZoomed = false;
+      setTiltFlat(false);
+    }, prefersReducedMotion() ? 0 : QR_ZOOM_ANIM_MS);
+  }
+
+  // ---------- 3D : inclinaison au doigt, à la souris et au gyroscope ----------
+  const TILT_MAX_X_DEG = 8;
+  const TILT_MAX_Y_DEG = 11;
+  const TILT_SMOOTHING = 0.08;
+  const TILT_IDLE_MS = 2500;
+  const GYRO_RANGE_DEG = 25;
+  const GYRO_REST_BETA_DEG = 45;
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+  // Seuls les éléments inclinés reçoivent les valeurs à chaque image (plus léger que toute la page)
+  const tiltElements = [...document.querySelectorAll('.tilt, .panel, .whoami')];
+  const setTiltVar = (name, value) => tiltElements.forEach(el => el.style.setProperty(name, value));
+  let tilt = Object.freeze({ target: { x: 0, y: 0 }, current: { x: 0, y: 0 }, lastInput: 0, flat: false });
+
+  function setTiltTarget(x, y) {
+    tilt = Object.freeze({ ...tilt, target: { x: clamp(x, -1, 1), y: clamp(y, -1, 1) }, lastInput: performance.now() });
+  }
+
+  function setTiltFlat(flat) {
+    tilt = Object.freeze({ ...tilt, flat, current: flat ? { x: 0, y: 0 } : tilt.current });
+    document.documentElement.classList.toggle('tilt-flat', flat);
+  }
+
+  window.addEventListener('pointermove', e => {
+    setTiltTarget((e.clientX / innerWidth - 0.5) * 2, (e.clientY / innerHeight - 0.5) * 2);
+  }, { passive: true });
+
+  function onOrientation(e) {
+    if (e.gamma == null || e.beta == null) return;
+    setTiltTarget(e.gamma / GYRO_RANGE_DEG, (e.beta - GYRO_REST_BETA_DEG) / GYRO_RANGE_DEG);
+  }
+
+  // iPhone : l'accès au gyroscope se demande au premier toucher
+  const Orientation = window.DeviceOrientationEvent;
+  if (Orientation && typeof Orientation.requestPermission === 'function') {
+    document.addEventListener('touchend', () => {
+      Orientation.requestPermission()
+        .then(status => { if (status === 'granted') window.addEventListener('deviceorientation', onOrientation); })
+        .catch(err => console.warn('Gyroscope indisponible', err));
+    }, { once: true });
+  } else if (Orientation) {
+    window.addEventListener('deviceorientation', onOrientation);
+  }
+
+  // Pendant un toucher, l'inclinaison est figée : Safari sur iPhone ignore parfois un toucher sur un élément qui bouge
+  const TOUCH_RELEASE_MS = 350;
+  let touching = false;
+  let touchReleaseTimer = null;
+  document.addEventListener('touchstart', () => { touching = true; clearTimeout(touchReleaseTimer); }, { passive: true, capture: true });
+  document.addEventListener('touchend', () => { touchReleaseTimer = setTimeout(() => { touching = false; }, TOUCH_RELEASE_MS); }, { passive: true, capture: true });
+
+  function tiltFrame(time) {
+    const idle = performance.now() - tilt.lastInput > TILT_IDLE_MS;
+    // Au repos, la carte revient à plat (elle tourne déjà automatiquement)
+    const target = idle ? { x: 0, y: 0 } : tilt.target;
+    const current = {
+      x: tilt.current.x + (target.x - tilt.current.x) * TILT_SMOOTHING,
+      y: tilt.current.y + (target.y - tilt.current.y) * TILT_SMOOTHING,
+    };
+    tilt = Object.freeze({ ...tilt, current });
+    if (!tilt.flat && !touching) {
+      setTiltVar('--rx', `${(-current.y * TILT_MAX_X_DEG).toFixed(2)}deg`);
+      setTiltVar('--ry', `${(current.x * TILT_MAX_Y_DEG).toFixed(2)}deg`);
+      setTiltVar('--px', current.x.toFixed(3));
+      setTiltVar('--py', current.y.toFixed(3));
+      setTiltVar('--gx', `${(50 + current.x * 40).toFixed(1)}%`);
+      setTiltVar('--gy', `${(25 + current.y * 35).toFixed(1)}%`);
+    }
+    requestAnimationFrame(tiltFrame);
+  }
+  if (!prefersReducedMotion()) requestAnimationFrame(tiltFrame);
+
+  // ---------- Retournement de la carte (glisser à gauche ou à droite) ----------
+  // La carte tourne jusqu'à la tranche (90°), puis repart de l'autre côté (-90° -> 0°) :
+  // le « dos » montre exactement la même face, sans copie de la carte (tout reste cliquable).
+  const FLIP_MIN_DISTANCE_PX = 50;
+  const FLIP_MAX_DURATION_MS = 700;
+  const FLIP_HALF_IN_MS = 320;
+  const FLIP_HALF_OUT_MS = 520;
+  const cardStage = document.querySelector('.card-stage');
+  let flipStart = null;
+  let flipping = false;
+  let suppressClickUntil = 0;
+
+  // Profondeur de champ : chaque couche est « posée » à une hauteur différente au-dessus de la carte
+  // (px ; négatif = derrière la surface). Pendant la rotation, une couche haute glisse davantage
+  // que la carte et la photo glisse en sens inverse : l'œil lit l'écart comme de la profondeur.
+  const FLIP_DEPTH_LAYERS = [
+    // [sélecteur, hauteur en px, agrandissement, flou de profondeur de champ en px]
+    ['.slides', -52, 1.14, 3.5],
+    ['.kicker', 46, 1.05, 0],
+    ['.name', 92, 1.14, 0],
+    ['.role', 66, 1.08, 0],
+    ['.company', 54, 1.06, 0],
+    ['.tabbar', 28, 1.03, 0],
+    ['.tab-panels', 38, 1.05, 0],
+    ['.glass-shine', -110, 1, 0],
+  ];
+  const depthEls = FLIP_DEPTH_LAYERS
+    .map(([sel, depth, scale, blur]) => ({ el: document.querySelector(`#card ${sel}`), depth, scale, blur }))
+    .filter(layer => layer.el);
+
+  /** Fait glisser les couches pendant une moitié de rotation (phase « out » vers la tranche, « in » au retour). */
+  function animateDepth(phase, sign, duration, easing) {
+    return depthEls.map(({ el, depth, scale, blur }) => {
+      const x = sign * depth;
+      const f = (tx, sc, bl) => (blur ? { transform: `translateX(${tx}px) scale(${sc})`, filter: `blur(${bl}px)` } : { transform: `translateX(${tx}px) scale(${sc})` });
+      const frames = phase === 'out'
+        ? [f(0, 1, 0), f(x, scale, blur)]
+        : [{ ...f(-x, scale, blur) }, { ...f(x * .12, 1 + (scale - 1) * .3, blur * .3), offset: .7 }, f(0, 1, 0)];
+      return el.animate(frames, { duration, easing }).finished;
+    });
+  }
+
+  async function flipCard(direction) {
+    if (flipping || isZoomed || !$('cardMenu').hidden || document.documentElement.classList.contains('tilt-flat')
+      || document.body.classList.contains('nc-open') || document.body.classList.contains('open')) return;
+    flipping = true;
+    cardStage.classList.add('is-flipping');
+    const sign = direction === 'left' ? -1 : 1;
+    try {
+      if (prefersReducedMotion()) {
+        await cardStage.animate([{ opacity: 1 }, { opacity: .2 }], { duration: 200 }).finished;
+        nextSlideForFlip();
+        await cardStage.animate([{ opacity: .2 }, { opacity: 1 }], { duration: 200 }).finished;
+        return;
+      }
+      const easeOut = 'cubic-bezier(.55,0,.85,.4)';
+      await Promise.all([cardStage.animate([
+        { transform: 'perspective(1100px) rotateY(0deg) scale(1)' },
+        { transform: `perspective(1100px) rotateY(${sign * 90}deg) scale(.9)` },
+      ], { duration: FLIP_HALF_IN_MS, easing: easeOut }).finished, ...animateDepth('out', sign, FLIP_HALF_IN_MS, easeOut)]);
+      nextSlideForFlip(); // carte vue par la tranche : la nouvelle face montre une autre photo
+      const easeBack = 'cubic-bezier(.2,.7,.3,1)';
+      await Promise.all([cardStage.animate([
+        { transform: `perspective(1100px) rotateY(${sign * -90}deg) scale(.9)` },
+        { transform: `perspective(1100px) rotateY(${sign * 8}deg) scale(1.02)`, offset: .7 },
+        { transform: 'perspective(1100px) rotateY(0deg) scale(1)' },
+      ], { duration: FLIP_HALF_OUT_MS, easing: easeBack }).finished, ...animateDepth('in', sign, FLIP_HALF_OUT_MS, easeBack)]);
+      rollName(); // le nom s'anime à chaque fin de rotation
+    } catch (err) {
+      console.warn('Retournement interrompu', err);
+    } finally {
+      cardStage.classList.remove('is-flipping');
+      flipping = false;
+    }
+  }
+
+  /** Photo suivante au milieu d'une rotation ; le minuteur du diaporama repart de zéro (pas de double changement). */
+  function nextSlideForFlip() {
+    if (visibleSlides.length < 2) return;
+    clearInterval(slideTimer);
+    nextSlide();
+    slideTimer = setInterval(() => { if (!$('card').classList.contains('zooming')) nextSlide(); }, SLIDE_MS);
+  }
+
+  // Doigt : touchstart / touchend (le plus fiable sur iPhone). Souris : pointerdown / pointerup.
+  function flipGestureStart(x, y) { flipStart = { x, y, time: performance.now() }; }
+  function flipGestureEnd(x, y) {
+    if (!flipStart) return;
+    const dx = x - flipStart.x;
+    const dy = y - flipStart.y;
+    const quick = performance.now() - flipStart.time < FLIP_MAX_DURATION_MS;
+    flipStart = null;
+    if (!quick || Math.abs(dx) < FLIP_MIN_DISTANCE_PX || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    suppressClickUntil = performance.now() + 400; // un glissement ne doit pas aussi changer de photo
+    flipCard(dx < 0 ? 'left' : 'right');
+  }
+  $('card').addEventListener('touchstart', e => { const t0 = e.changedTouches[0]; flipGestureStart(t0.clientX, t0.clientY); }, { passive: true });
+  $('card').addEventListener('touchend', e => { const t0 = e.changedTouches[0]; flipGestureEnd(t0.clientX, t0.clientY); }, { passive: true });
+  $('card').addEventListener('touchcancel', () => { flipStart = null; }, { passive: true });
+  $('card').addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') flipGestureStart(e.clientX, e.clientY); });
+  $('card').addEventListener('pointerup', e => { if (e.pointerType === 'mouse') flipGestureEnd(e.clientX, e.clientY); });
+  // Toucher ou clic sur un bord de la carte (hors boutons, onglets et QR) : elle tourne de ce côté
+  const FLIP_EDGE_RATIO = 0.22;
+  $('card').addEventListener('click', e => {
+    if (e.target.closest('button, a, .tabbar, .tab-menu, .qr, input, textarea')) return;
+    const r = $('card').getBoundingClientRect();
+    const ratio = (e.clientX - r.left) / r.width;
+    if (ratio > FLIP_EDGE_RATIO && ratio < 1 - FLIP_EDGE_RATIO) return; // le centre garde son rôle (photo suivante)
+    e.stopPropagation();
+    flipCard(ratio <= FLIP_EDGE_RATIO ? 'left' : 'right');
+  }, true);
+
+  // Rotation automatique : 2 s de pause entre deux tours, en alternant le sens.
+  // Elle s'interrompt quand on touche la carte (pour viser un bouton ou faire scanner un QR), puis reprend.
+  const FLIP_AUTO_PAUSE_MS = 2000;
+  const FLIP_AUTO_START_MS = 3400; // après l'entrée de la carte
+  const FLIP_AUTO_RESUME_MS = 8000;
+  let lastInteraction = 0;
+  let autoDirection = 'left';
+  ['touchstart', 'pointerdown', 'keydown'].forEach(type => document.addEventListener(type, () => { lastInteraction = performance.now(); }, { passive: true, capture: true }));
+
+  async function autoFlipLoop() {
+    const userBusy = performance.now() - lastInteraction < FLIP_AUTO_RESUME_MS;
+    if (!document.hidden && !userBusy) {
+      await flipCard(autoDirection);
+      autoDirection = autoDirection === 'left' ? 'right' : 'left';
+    }
+    setTimeout(autoFlipLoop, FLIP_AUTO_PAUSE_MS);
+  }
+  if (!prefersReducedMotion()) setTimeout(autoFlipLoop, FLIP_AUTO_START_MS);
+  $('card').addEventListener('click', e => {
+    if (performance.now() < suppressClickUntil) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+
+  // ---------- Onglets dans la carte : Ma carte, Mon WhatsApp, Présentation Agence ----------
+  const TAB_ORDER = ['card', 'whatsapp', 'agence'];
+  let currentTab = 'card';
+
+  function showTab(name) {
+    if (name === currentTab || isZoomed || !TAB_ORDER.includes(name)) return;
+    const forward = TAB_ORDER.indexOf(name) > TAB_ORDER.indexOf(currentTab);
+    $(`panel-${currentTab}`).hidden = true;
+    const panel = $(`panel-${name}`);
+    panel.classList.remove('enter-left', 'enter-right');
+    panel.hidden = false;
+    void panel.offsetWidth; // relance l'animation 3D du QR
+    if (!prefersReducedMotion()) panel.classList.add(forward ? 'enter-right' : 'enter-left');
+    currentTab = name;
+    document.querySelectorAll('.tab').forEach(tab => {
+      const active = tab.dataset.tab === name;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+    const drop = $('tabDrop');
+    drop.style.setProperty('--tab', TAB_ORDER.indexOf(name));
+    drop.classList.remove('stretch');
+    void drop.offsetWidth;
+    drop.classList.add('stretch');
+  }
+
+  document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+    if (tab.dataset.tab === 'card') {
+      if (currentTab === 'card') toggleCardMenu();
+      else showTab('card');
+      return;
+    }
+    toggleCardMenu(false);
+    showTab(tab.dataset.tab);
+  }));
+
+  function toggleCardMenu(open = $('cardMenu').hidden) {
+    $('cardMenu').hidden = !open;
+    $('tab-card').setAttribute('aria-expanded', String(open));
+  }
+
+  function setCardMode(mode) {
+    cardMode = mode;
+    document.querySelectorAll('[data-card-mode]').forEach(item => {
+      const checked = item.dataset.cardMode === mode;
+      item.classList.toggle('is-checked', checked);
+      item.setAttribute('aria-checked', String(checked));
+    });
+    renderQr(state.profile);
+    const panel = $('panel-card');
+    panel.classList.remove('enter-left', 'enter-right');
+    void panel.offsetWidth; // relance l'animation 3D du QR
+    if (!prefersReducedMotion()) panel.classList.add('enter-right');
+  }
+
+  document.querySelectorAll('[data-card-mode]').forEach(item => item.addEventListener('click', e => {
+    e.stopPropagation();
+    setCardMode(item.dataset.cardMode);
+    toggleCardMenu(false);
+  }));
+  document.addEventListener('click', e => {
+    if (!$('cardMenu').hidden && !e.target.closest('#cardMenu, #tab-card')) toggleCardMenu(false);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleCardMenu(false); });
+
+  // ---------- Le nom s'anime toutes les 2 secondes ----------
+  const NAME_ANIM_MS = 2000;
+  const NAME_ANIM_START_MS = 2200; // après l'animation d'entrée de la carte
+  function rollName() {
+    const name = $('vName');
+    if (isZoomed || document.body.classList.contains('open') || document.body.classList.contains('nc-open') || document.hidden) return;
+    name.classList.remove('roll');
+    void name.offsetWidth; // relance l'animation
+    name.classList.add('roll');
+  }
+  if (!prefersReducedMotion()) {
+    // Allègement : le nom ne s'anime plus en boucle (la carte tourne déjà toutes les 2 s)
+  }
+  document.querySelectorAll('.card .qr').forEach(btn => btn.addEventListener('click', () => zoomQr(btn)));
+  $('qrStage').addEventListener('click', unzoomQr);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { unzoomQr(); closeNewContact(); closeHistory(); closeSalon(); } });
+
+  // ---------- Nouveau contact : enregistrer une personne rencontrée sur le téléphone ----------
+  const NC_CLOSE_MS = 400;
+  const NC_SUCCESS_CLOSE_MS = 2600;
+  const NC_MAX_NOTE = 300;
+  const ncDateLabel = () => new Date().toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  let ncCloseTimer = null;
+
+  function resetNewContact() {
+    $('ncForm').reset();
+    $('ncErr').textContent = '';
+    $('ncFields').hidden = false;
+    $('ncSuccess').hidden = true;
+    $('ncSave').classList.remove('saving');
+    $('ncFollow').hidden = true;
+    document.querySelectorAll('.nc-field').forEach(f => f.classList.remove('invalid'));
+  }
+
+  function openNewContact() {
+    if (isZoomed) return;
+    clearTimeout(ncCloseTimer);
+    resetNewContact();
+    $('ncDate').textContent = ncDateLabel();
+    const nc = $('newContact');
+    nc.classList.remove('is-closing');
+    nc.hidden = false;
+    void nc.offsetWidth; // relance les animations d'ouverture
+    nc.classList.add('is-opening');
+    document.body.classList.add('nc-open');
+    setTimeout(() => nc.querySelector('input[name=ncFirst]').focus({ preventScroll: true }), prefersReducedMotion() ? 0 : 650);
+  }
+
+  function closeNewContact() {
+    const nc = $('newContact');
+    if (nc.hidden) return;
+    clearTimeout(ncCloseTimer);
+    nc.classList.remove('is-opening');
+    nc.classList.add('is-closing');
+    document.body.classList.remove('nc-open');
+    setTimeout(() => { nc.hidden = true; nc.classList.remove('is-closing'); }, prefersReducedMotion() ? 0 : NC_CLOSE_MS);
+  }
+
+  function readNewContact(form) {
+    const get = name => String(form.elements[name].value || '').trim();
+    const contact = {
+      first: get('ncFirst').slice(0, MAX_TEXT),
+      last: get('ncLast').slice(0, MAX_TEXT),
+      phone: normalizePhone(get('ncPhone')),
+      email: normalizeEmail(get('ncEmail')),
+      firstContact: get('ncFirstContact').slice(0, NC_MAX_NOTE),
+    };
+    const errors = [];
+    if (!contact.first && !contact.last) errors.push({ name: 'ncFirst', msg: t('nc.errName') });
+    if (contact.phone === null) errors.push({ name: 'ncPhone', msg: t('nc.errPhone') });
+    if (contact.email === null) errors.push({ name: 'ncEmail', msg: t('nc.errEmail') });
+    if (!errors.length && !contact.phone && !contact.email) errors.push({ name: 'ncPhone', msg: t('nc.errReach') });
+    return { contact: Object.freeze(contact), errors };
+  }
+
+  function buildContactVCard(c) {
+    const owner = [state.profile.firstName, state.profile.lastName].filter(Boolean).join(' ');
+    const note = [
+      c.firstContact && `${t('nc.firstContactNote')} : ${c.firstContact}`,
+      `${t('nc.metOn')} ${ncDateLabel()}${owner ? ` (${t('nc.cardOf')} ${owner})` : ''}`,
+    ].filter(Boolean).join('\n');
+    return [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      `N:${vEsc(c.last)};${vEsc(c.first)};;;`,
+      `FN:${vEsc([c.first, c.last].filter(Boolean).join(' '))}`,
+      c.phone && `TEL;TYPE=CELL:${c.phone}`,
+      c.email && `EMAIL;TYPE=INTERNET:${c.email}`,
+      `NOTE:${vEsc(note)}`,
+      'END:VCARD',
+    ].filter(Boolean).join('\r\n');
+  }
+
+  /** Remet la fiche au téléphone : sur iPhone, Safari ouvre l'écran « Créer un contact ». */
+  function deliverVCard(vcard, fileName) {
+    const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), { href: url, download: fileName });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  $('ncForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const form = e.target;
+    const { contact, errors } = readNewContact(form);
+    document.querySelectorAll('.nc-field').forEach(f => f.classList.remove('invalid'));
+    if (errors.length) {
+      errors.forEach(er => form.elements[er.name].closest('.nc-field').classList.add('invalid'));
+      $('ncErr').textContent = errors[0].msg;
+      return;
+    }
+    $('ncErr').textContent = '';
+    $('ncSave').classList.add('saving');
+    const fileName = `${[contact.first, contact.last].filter(Boolean).join(' ') || 'contact'}.vcf`;
+    try {
+      deliverVCard(buildContactVCard(contact), fileName);
+    } catch (err) {
+      console.error(err);
+      $('ncSave').classList.remove('saving');
+      $('ncErr').textContent = t('nc.errSave');
+      return;
+    }
+    addToHistory(contact);
+    const follow = followUpUrl(contact);
+    $('ncFollow').hidden = !follow;
+    if (follow) $('ncFollow').href = follow;
+    setTimeout(() => {
+      $('ncFields').hidden = true;
+      $('ncSuccess').hidden = false;
+      // Avec un numéro, on laisse le temps d'envoyer le message de suivi
+      if (!follow) ncCloseTimer = setTimeout(closeNewContact, NC_SUCCESS_CLOSE_MS);
+    }, prefersReducedMotion() ? 0 : 550);
+  });
+
+  $('contactBtn').addEventListener('click', e => { e.stopPropagation(); openNewContact(); });
+  document.querySelectorAll('[data-nc-close]').forEach(el => el.addEventListener('click', closeNewContact));
+
+  // Toucher la photo passe à la suivante
+  $('slides').addEventListener('click', () => {
+    if (visibleSlides.length < 2) return;
+    clearInterval(slideTimer);
+    nextSlide();
+    slideTimer = setInterval(() => { if (!$('card').classList.contains('zooming')) nextSlide(); }, SLIDE_MS);
+  });
+
+  // =====================================================================
+  // NOUVEAUTÉS DE LA VERSION EN LIGNE
+  // =====================================================================
+
+  // ---------- Langue FR / EN ----------
+  function applyI18n() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+    document.querySelectorAll('.card .qr').forEach(btn => btn.setAttribute('aria-label', t('qr.aria')));
+    document.querySelectorAll('.lang button').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang)));
+    document.querySelector('.lang').style.setProperty('--lang', lang === 'en' ? 1 : 0);
+    $('tabbar').setAttribute('aria-label', t('tab.card'));
+    $('ncDate').textContent = ncDateLabel();
+  }
+
+  function setLang(next) {
+    if (next === lang || !I18N[next]) return;
+    lang = next;
+    safeStorage.set(LANG_KEY, lang);
+    rerenderTexts(); // textes et vidéo de la nouvelle langue
+    playIntro();
+  }
+  document.querySelectorAll('.lang button').forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
+
+  // ---------- Mode propriétaire (?moi) / visiteur (?visiteur) ----------
+  // /moi/ : adresse propriétaire permanente (raccourci de l'écran d'accueil sur iPhone, qui perd le « ?moi »)
+  const onOwnerPage = /\/moi\/(index\.html)?$/.test(location.pathname);
+  if (params.has('moi') || onOwnerPage) safeStorage.set(OWNER_KEY, '1');
+  if (params.has('visiteur')) safeStorage.remove(OWNER_KEY);
+  const isOwner = safeStorage.get(OWNER_KEY) === '1';
+  document.body.classList.toggle('is-owner', isOwner);
+
+  // ---------- Toast ----------
+  let toastTimer = null;
+  function toast(message) {
+    const el = $('toast');
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+  }
+
+  // ---------- Ajouter à mes contacts (fiche .vcf avec photo et « Qui suis-je ? ») ----------
+  const CONTACT_PHOTO_PX = 320;
+  const CONTACT_PHOTO_QUALITY = 0.82;
+  async function contactPhotoB64() {
+    try {
+      const img = await loadImage(BUILTIN_PHOTOS.photo);
+      return squareJpeg(img, CONTACT_PHOTO_PX, CONTACT_PHOTO_QUALITY).split(',')[1];
+    } catch (err) {
+      console.warn('Photo du contact indisponible', err);
+      return '';
+    }
+  }
+  $('addContactBtn').addEventListener('click', async () => {
+    const p = state.profile;
+    const vcard = buildVCard(p, await contactPhotoB64());
+    deliverVCard(vcard, `${p.firstName} ${p.lastName}.vcf`);
+    toast(t('toast.contact'));
+  });
+
+  // ---------- Prendre rendez-vous ----------
+  function renderCta() {
+    const p = state.profile;
+    const digits = whatsappNumber(p).replace(/\D/g, '');
+    const fallback = digits ? `https://wa.me/${digits}?text=${encodeURIComponent(t('book.message'))}` : '';
+    const url = p.bookingUrl || fallback;
+    $('bookBtn').hidden = !url;
+    if (url) $('bookBtn').href = url;
+  }
+
+  // ---------- Réalisations ----------
+  const COUNT_MS = 1400;
+  function renderWorks() {
+    $('stats').replaceChildren(...WORKS.stats.map((s, i) => {
+      const tile = document.createElement('div');
+      tile.className = 'stat';
+      tile.style.setProperty('--i', i);
+      tile.innerHTML = '<strong class="count"></strong><span></span>';
+      tile.querySelector('.count').dataset.to = s.value;
+      tile.querySelector('.count').dataset.suffix = s.suffix;
+      tile.querySelector('.count').textContent = `${s.value}${s.suffix}`;
+      tile.querySelector('span').textContent = s[lang];
+      return tile;
+    }));
+    $('awards').replaceChildren(...WORKS.awards.map(a => {
+      const el = document.createElement('div');
+      el.className = 'award';
+      el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 15.7 6.7 18.5l1.1-6L3.4 8.3l6-.8z"/></svg><div><strong></strong><span></span></div>';
+      el.querySelector('strong').textContent = a[lang];
+      el.querySelector('span').textContent = a.sub;
+      return el;
+    }));
+    const fillMarquee = (el, items) => {
+      const row = items.map(name => `<span>${name.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</span>`).join('<i>·</i>');
+      el.innerHTML = `${row}<i>·</i>${row}<i>·</i>`; // doublé pour une boucle continue
+    };
+    fillMarquee($('brands'), WORKS.brands);
+    fillMarquee($('institutions'), WORKS.institutions);
+    $('skills').replaceChildren(...WORKS.skills[lang].map((skill, i) => {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.style.setProperty('--i', i);
+      chip.textContent = skill;
+      return chip;
+    }));
+    renderVideo($('showreel'), state.profile.showreelUrl);
+    renderVideo($('introVideo'), state.profile.introVideoUrl, state.profile.introPoster);
+  }
+
+  /** Intègre une vidéo YouTube, Vimeo ou .mp4 si un lien est renseigné. */
+  function renderVideo(container, url, poster) {
+    container.hidden = !url;
+    if (!url) { container.replaceChildren(); return; }
+    const yt = url.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{6,})/);
+    const vimeo = url.match(/vimeo\.com\/(\d+)/);
+    if (yt || vimeo) {
+      const frame = document.createElement('iframe');
+      frame.src = yt ? `https://www.youtube-nocookie.com/embed/${yt[1]}` : `https://player.vimeo.com/video/${vimeo[1]}`;
+      frame.allow = 'autoplay; fullscreen; picture-in-picture';
+      frame.loading = 'lazy';
+      frame.title = 'Vidéo';
+      container.replaceChildren(frame);
+    } else {
+      const video = Object.assign(document.createElement('video'), { src: url, controls: true, playsInline: true, preload: 'metadata', poster: poster || BUILTIN_PHOTOS.photo });
+      container.replaceChildren(video);
+    }
+  }
+
+  function countUp(el) {
+    const to = Number(el.dataset.to);
+    const suffix = el.dataset.suffix || '';
+    if (prefersReducedMotion()) { el.textContent = `${to}${suffix}`; return; }
+    const start = performance.now();
+    const step = now => {
+      const k = Math.min(1, (now - start) / COUNT_MS);
+      const eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = `${Math.round(to * eased)}${suffix}`;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const worksObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in-view');
+      entry.target.querySelectorAll('.count').forEach(countUp);
+      worksObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.25 }) : null;
+
+  // ---------- Mes rencontres (historique sur cet appareil) ----------
+  const loadHistory = () => {
+    try { return JSON.parse(safeStorage.get(HISTORY_KEY) || '[]').filter(x => x && typeof x === 'object'); } catch { return []; }
+  };
+  function addToHistory(c) {
+    const entry = { ...c, date: new Date().toISOString() };
+    if (!safeStorage.set(HISTORY_KEY, JSON.stringify([entry, ...loadHistory()]))) console.warn('Historique non enregistré');
+  }
+  function followUpUrl(c) {
+    const digits = (c.phone || '').replace(/\D/g, '');
+    if (digits.length < MIN_WHATSAPP_DIGITS) return '';
+    const where = c.firstContact ? (lang === 'en' ? ` (${c.firstContact})` : ` (${c.firstContact})`) : '';
+    const text = t('follow.message').replace('{name}', c.first || c.last).replace('{where}', where).replace('{url}', SITE_URL);
+    return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+  }
+  function renderHistory() {
+    const list = loadHistory();
+    $('historyEmpty').hidden = list.length > 0;
+    $('exportCsvBtn').hidden = list.length === 0;
+    $('historyList').replaceChildren(...list.map((c, i) => {
+      const li = document.createElement('li');
+      li.style.setProperty('--i', i);
+      li.innerHTML = '<strong></strong><span class="meta"></span><span class="note"></span>';
+      li.querySelector('strong').textContent = [c.first, c.last].filter(Boolean).join(' ');
+      li.querySelector('.meta').textContent = [c.phone, c.email, new Date(c.date).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR')].filter(Boolean).join(' · ');
+      li.querySelector('.note').textContent = c.firstContact || '';
+      const follow = followUpUrl(c);
+      if (follow) {
+        const a = Object.assign(document.createElement('a'), { href: follow, target: '_blank', rel: 'noopener', className: 'caption-link', textContent: t('history.follow') });
+        li.append(a);
+      }
+      return li;
+    }));
+  }
+  function openDialog(id) {
+    const el = $(id);
+    el.classList.remove('is-closing');
+    el.hidden = false;
+    void el.offsetWidth;
+    el.classList.add('is-opening');
+    document.body.classList.add('nc-open');
+  }
+  function closeDialog(id) {
+    const el = $(id);
+    if (el.hidden) return;
+    el.classList.remove('is-opening');
+    el.classList.add('is-closing');
+    document.body.classList.remove('nc-open');
+    setTimeout(() => { el.hidden = true; el.classList.remove('is-closing'); }, prefersReducedMotion() ? 0 : NC_CLOSE_MS);
+  }
+  function openHistory() { renderHistory(); openDialog('history'); }
+  function closeHistory() { closeDialog('history'); }
+  $('historyBtn').addEventListener('click', openHistory);
+  document.querySelectorAll('[data-history-close]').forEach(el => el.addEventListener('click', closeHistory));
+  $('exportCsvBtn').addEventListener('click', () => {
+    const esc = v => `"${String(v || '').replace(/"/g, '""')}"`;
+    const rows = [['Prénom', 'Nom', 'Numéro', 'E-mail', 'Premier contact', 'Date'],
+      ...loadHistory().map(c => [c.first, c.last, c.phone, c.email, c.firstContact, c.date.slice(0, 10)])];
+    const csv = '﻿' + rows.map(r => r.map(esc).join(';')).join('\r\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: 'mes-rencontres.csv' });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  });
+
+  // ---------- Mode salon : QR géant qui alterne, écran maintenu allumé ----------
+  const SALON_MS = 6000;
+  let salonTimer = null;
+  let salonIndex = 0;
+  let wakeLock = null;
+  function salonItems() {
+    const p = state.profile;
+    const digits = whatsappNumber(p).replace(/\D/g, '');
+    return [
+      { label: t('salon.card'), url: cardUrl('salon') },
+      digits && { label: t('salon.whatsapp'), url: `https://wa.me/${digits}` },
+      (p.presentation || p.website) && { label: t('salon.agency'), url: p.presentation || p.website },
+    ].filter(Boolean);
+  }
+  function showSalonItem() {
+    const items = salonItems();
+    const item = items[salonIndex % items.length];
+    const box = $('salonQr');
+    box.classList.remove('flip');
+    void box.offsetWidth;
+    box.classList.add('flip');
+    box.innerHTML = qrToSvg(makeQr(item.url));
+    $('salonLabel').textContent = item.label;
+    [...$('salonDots').children].forEach((dot, i) => { dot.hidden = i >= items.length; dot.classList.toggle('on', i === salonIndex % items.length); });
+  }
+  async function openSalon() {
+    salonIndex = 0;
+    $('salonName').textContent = `${state.profile.firstName} ${state.profile.lastName} · ${state.profile.title}`;
+    $('salon').hidden = false;
+    document.body.classList.add('nc-open');
+    showSalonItem();
+    salonTimer = setInterval(() => { salonIndex += 1; showSalonItem(); }, SALON_MS);
+    try { if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); } catch { /* plein écran refusé */ }
+    try { if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request('screen'); } catch { /* écran allumé non garanti */ }
+  }
+  function closeSalon() {
+    if ($('salon').hidden) return;
+    clearInterval(salonTimer);
+    $('salon').hidden = true;
+    document.body.classList.remove('nc-open');
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+  }
+  $('salonBtn').addEventListener('click', openSalon);
+  $('salon').addEventListener('click', closeSalon);
+
+  // ---------- Formats : Story, bannière LinkedIn, signature e-mail ----------
+  $('storyBtn').addEventListener('click', () => exportImage(state.profile, true));
+
+  const LINKEDIN_W = 1584;
+  const LINKEDIN_H = 396;
+  async function drawLinkedIn(p) {
+    await document.fonts.ready;
+    const c = Object.assign(document.createElement('canvas'), { width: LINKEDIN_W, height: LINKEDIN_H });
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = BLUE; ctx.fillRect(0, 0, LINKEDIN_W, LINKEDIN_H);
+    // Photo étalonnée en bleu à droite, fondue dans le McCANN blue
+    const photo = await loadImage(BUILTIN_PHOTOS.photo);
+    drawCover(ctx, photo, LINKEDIN_W - 396, 0, 396, LINKEDIN_H, HERO_FOCUS_Y);
+    tintPhoto(ctx, LINKEDIN_W - 396, 0, 396, LINKEDIN_H);
+    const fade = ctx.createLinearGradient(LINKEDIN_W - 520, 0, LINKEDIN_W - 300, 0);
+    fade.addColorStop(0, 'rgba(0,23,71,1)'); fade.addColorStop(1, 'rgba(0,23,71,0)');
+    ctx.fillStyle = fade; ctx.fillRect(LINKEDIN_W - 520, 0, 220, LINKEDIN_H);
+    const logo = await loadImage($('logoSrc').src);
+    ctx.drawImage(logo, 380, 64, 40 * LOGO_RATIO, 40);
+    ctx.fillStyle = '#fff';
+    ctx.font = '700 104px "McCann Headline", Impact, sans-serif';
+    ctx.fillText(`${p.firstName} ${p.lastName}`.toUpperCase(), 380, 218);
+    ctx.font = '700 34px Inter, sans-serif';
+    ctx.fillText(p.title, 380, 276);
+    ctx.font = '500 26px Inter, sans-serif';
+    ctx.fillText(p.company, 380, 320);
+    return c;
+  }
+  async function shareCanvas(canvas, fileName) {
+    const blob = await new Promise((res, rej) => canvas.toBlob(b => (b ? res(b) : rej(new Error('Export impossible'))), 'image/png'));
+    const file = new File([blob], fileName, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file] });
+      return;
+    }
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement('a'), { href: url, download: fileName });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast(t('toast.image'));
+  }
+  $('linkedinBtn').addEventListener('click', async () => {
+    try { await shareCanvas(await drawLinkedIn(state.profile), 'banniere-linkedin-mamadou-malle.png'); }
+    catch (err) { if (err && err.name !== 'AbortError') console.error(err); }
+  });
+
+  /** Signature e-mail au style McCANN (logo noir sur fond blanc), copiée pour Outlook. */
+  function signatureHtml(p) {
+    const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    return `<table cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif;color:#000;font-size:13px;line-height:18px">
+<tr><td style="padding-bottom:10px"><img src="${SITE_URL}assets/logo-black.png" alt="McCANN" height="18" style="display:block;height:18px"></td></tr>
+<tr><td style="font-size:16px;font-weight:bold;text-transform:uppercase">${esc(p.firstName)} ${esc(p.lastName)}</td></tr>
+<tr><td style="font-weight:bold">${esc(p.title)}</td></tr>
+<tr><td>${esc(p.company)}</td></tr>
+<tr><td style="padding-top:8px"><a href="tel:${p.phoneMobile.replace(/[^\d+]/g, '')}" style="color:#000;text-decoration:none">${esc(p.phoneMobile)}</a></td></tr>
+<tr><td><a href="${SITE_URL}" style="color:#001747;font-weight:bold;text-decoration:none">${esc(t('signature.link'))}</a></td></tr>
+</table>`;
+  }
+  $('signatureBtn').addEventListener('click', async () => {
+    const p = state.profile;
+    const html = signatureHtml(p);
+    const text = `${p.firstName} ${p.lastName}\n${p.title}\n${p.company}\n${p.phoneMobile}`;
+    try {
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' }),
+        })]);
+      } else {
+        await navigator.clipboard.writeText(text);
+      }
+      toast(t('toast.signature'));
+    } catch (err) {
+      console.warn(err);
+      toast(t('toast.signatureFail'));
+    }
+  });
+
+  // ---------- Vidéo « Qui suis-je ? » : lecture automatique à chaque fois qu'elle apparaît ----------
+  // Les navigateurs n'autorisent la lecture automatique qu'en muet : on essaie avec le son si la
+  // personne l'a déjà activé, sinon en muet avec un bouton « Activer le son ».
+  const VIDEO_VISIBLE_RATIO = 0.55;
+  let wantsSound = false;
+  const UNMUTE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+  function introVideoEl() { return $('introVideo').querySelector('video'); }
+
+  function ensureUnmuteButton(video) {
+    let btn = $('introVideo').querySelector('.unmute');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'unmute';
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const v = introVideoEl();
+        if (!v) return;
+        wantsSound = true;
+        v.muted = false;
+        v.play().catch(err => console.warn('Lecture avec le son refusée', err));
+        btn.hidden = true;
+      });
+      $('introVideo').append(btn);
+    }
+    btn.innerHTML = `${UNMUTE_ICON}<span>${t('video.unmute')}</span>`;
+    btn.hidden = !video.muted;
+    return btn;
+  }
+
+  async function autoplayIntro() {
+    const video = introVideoEl();
+    if (!video || !video.paused) return;
+    if (video.ended) video.currentTime = 0;
+    video.muted = !wantsSound;
+    try {
+      await video.play();
+    } catch (err) {
+      if (video.muted) { console.warn('Lecture automatique impossible', err); return; }
+      video.muted = true; // le son n'est pas autorisé sans geste : on relance en muet
+      try { await video.play(); } catch (err2) { console.warn('Lecture automatique impossible', err2); return; }
+    }
+    ensureUnmuteButton(video);
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => entries.forEach(entry => {
+      const video = introVideoEl();
+      if (!video) return;
+      if (entry.isIntersecting && entry.intersectionRatio >= VIDEO_VISIBLE_RATIO) autoplayIntro();
+      else if (!video.paused) video.pause();
+    }), { threshold: [0, VIDEO_VISIBLE_RATIO] }).observe($('introVideo'));
+  }
+  // La personne coupe ou remet le son avec les commandes de la vidéo : on s'en souvient
+  $('introVideo').addEventListener('volumechange', e => {
+    if (e.target.tagName !== 'VIDEO') return;
+    wantsSound = !e.target.muted;
+    const btn = $('introVideo').querySelector('.unmute');
+    if (btn) btn.hidden = !e.target.muted;
+  }, true);
+
+  // ---------- Démarrage ----------
+  function rerenderTexts() {
+    state = { ...state, profile: profileFor(lang) };
+    applyI18n();
+    render(state.profile, true);
+    renderWorks();
+    renderCta();
+    const video = introVideoEl(); // nouvelle langue : nouvelle vidéo, relancée si elle est à l'écran
+    if (video) requestAnimationFrame(() => {
+      const r = $('introVideo').getBoundingClientRect();
+      if (r.top < innerHeight * (1 - VIDEO_VISIBLE_RATIO) && r.bottom > innerHeight * VIDEO_VISIBLE_RATIO) autoplayIntro();
+    });
+  }
+
+  function start() {
+    rerenderTexts();
+    if (worksObserver) worksObserver.observe($('works'));
+    else $('works').classList.add('in-view');
+  }
+
+  start();
+
+  // Hors ligne : la carte reste disponible une fois ouverte
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('sw.js').catch(err => console.warn('Mode hors ligne indisponible', err));
+  }
+})();
+</script>
+<img id="logoSrc" src="assets/logo-white.png" alt="" hidden>
+<img id="gradientSrc" src="assets/mccann-gradient.jpg" alt="" hidden>
+</body>
+</html>

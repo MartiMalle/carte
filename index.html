@@ -1976,7 +1976,9 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
   document.querySelectorAll('.lang button').forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.lang)));
 
   // ---------- Mode propriétaire (?moi) / visiteur (?visiteur) ----------
-  if (params.has('moi')) safeStorage.set(OWNER_KEY, '1');
+  // /moi/ : adresse propriétaire permanente (raccourci de l'écran d'accueil sur iPhone, qui perd le « ?moi »)
+  const onOwnerPage = /\/moi\/(index\.html)?$/.test(location.pathname);
+  if (params.has('moi') || onOwnerPage) safeStorage.set(OWNER_KEY, '1');
   if (params.has('visiteur')) safeStorage.remove(OWNER_KEY);
   const isOwner = safeStorage.get(OWNER_KEY) === '1';
   document.body.classList.toggle('is-owner', isOwner);
