@@ -523,6 +523,16 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
 body:not(.is-owner) .tabbar, body:not(.is-owner) #panel-card, body:not(.is-owner) #panel-whatsapp, body:not(.is-owner) #qrAgency { display: none !important; }
 /* Boutons « Ajouter à mes contacts » et « Prendre rendez-vous » : seulement chez l'interlocuteur */
 body.is-owner .cta { display: none !important; }
+/* Sur mon interface : Qui suis-je, Réalisations et Contacts repliés par défaut, réouverts d'un clic */
+body.is-owner.sections-closed #whoami, body.is-owner.sections-closed #works, body.is-owner.sections-closed #links { display: none !important; }
+.sections-toggle { display: none; width: 100%; align-items: center; justify-content: center; gap: 8px; padding: 14px 18px; border-radius: 9999px;
+  border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.1); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  color: #fff; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; touch-action: manipulation; transition: transform .2s, background .2s; }
+body.is-owner .sections-toggle { display: flex; }
+.sections-toggle:active { transform: scale(.97); }
+.sections-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--ease-out); }
+.sections-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+body.is-owner:not(.sections-closed) #whoami, body.is-owner:not(.sections-closed) #works, body.is-owner:not(.sections-closed) #links { animation: rise .5s var(--ease-out) backwards; }
 /* L'interlocuteur garde seulement le partage de la présentation via WhatsApp */
 body:not(.is-owner) #panel-agence { display: grid !important; grid-template-columns: 48px 1fr; grid-template-rows: auto; align-items: center; }
 body:not(.is-owner) #panel-agence .wa-share { grid-column: 1; grid-row: 1; align-self: center; }
@@ -714,6 +724,12 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     <button class="btn btn-white" id="addContactBtn" type="button"><span data-i18n="cta.add"></span></button>
     <a class="btn btn-blue" id="bookBtn" target="_blank" rel="noopener"><span data-i18n="cta.book"></span></a>
   </div>
+
+  <!-- Mon interface : replier / déplier les rubriques de présentation -->
+  <button class="sections-toggle" id="sectionsToggle" type="button" aria-controls="whoami works links" aria-expanded="false">
+    <span id="sectionsToggleLabel"></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
 
   <section class="whoami play" id="whoami" aria-labelledby="whoamiTitle">
     <div class="glass-shine" aria-hidden="true"></div>
@@ -936,6 +952,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
       'link.emailPersonal': 'Gmail', 'link.site': 'Site web', 'link.presentation': "Présentation de l'agence",
       'owner.title': 'Mes outils', 'owner.salon': 'Mode salon', 'owner.history': 'Mes rencontres', 'owner.story': 'Image Story',
       'owner.linkedin': 'Bannière LinkedIn', 'owner.signature': 'Copier ma signature e-mail',
+      'sections.show': 'Afficher ma présentation', 'sections.hide': 'Masquer ma présentation',
       'cv.share': 'Partager mon CV sur WhatsApp', 'cv.message': 'Bonjour, voici mon CV :',
       'nc.open': 'Enregistrer un nouveau contact', close: 'Fermer', 'nc.kicker': 'Nouveau contact', 'nc.title1': 'Enregistrer', 'nc.title2': 'un contact',
       'nc.first': 'Prénom *', 'nc.last': 'Nom *', 'nc.phone': 'Numéro', 'nc.email': 'Adresse e-mail', 'nc.firstContact': 'Premier contact',
@@ -973,6 +990,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
       'link.emailPersonal': 'Gmail', 'link.site': 'Website', 'link.presentation': 'Agency presentation',
       'owner.title': 'My tools', 'owner.salon': 'Event mode', 'owner.history': 'People I met', 'owner.story': 'Story image',
       'owner.linkedin': 'LinkedIn banner', 'owner.signature': 'Copy my email signature',
+      'sections.show': 'Show my profile', 'sections.hide': 'Hide my profile',
       'cv.share': 'Share my CV on WhatsApp', 'cv.message': 'Hello, here is my CV:',
       'nc.open': 'Save a new contact', close: 'Close', 'nc.kicker': 'New contact', 'nc.title1': 'Save', 'nc.title2': 'a contact',
       'nc.first': 'First name *', 'nc.last': 'Last name *', 'nc.phone': 'Phone', 'nc.email': 'Email address', 'nc.firstContact': 'First contact',
@@ -1966,6 +1984,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
     document.querySelector('.lang').style.setProperty('--lang', lang === 'en' ? 1 : 0);
     $('tabbar').setAttribute('aria-label', t('tab.card'));
     $('ncDate').textContent = ncDateLabel();
+    applySections(sectionsOpen());
   }
 
   function setLang(next) {
@@ -1984,6 +2003,22 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
   if (params.has('visiteur')) safeStorage.remove(OWNER_KEY);
   const isOwner = safeStorage.get(OWNER_KEY) === '1';
   document.body.classList.toggle('is-owner', isOwner);
+
+  // ---------- Mon interface : rubriques repliées par défaut, mémorisé sur l'appareil ----------
+  const SECTIONS_KEY = 'mccann-card-owner-sections';
+  function applySections(open) {
+    document.body.classList.toggle('sections-closed', !open);
+    const btn = $('sectionsToggle');
+    btn.setAttribute('aria-expanded', String(open));
+    $('sectionsToggleLabel').textContent = t(open ? 'sections.hide' : 'sections.show');
+  }
+  function sectionsOpen() { return safeStorage.get(SECTIONS_KEY) === 'open'; }
+  $('sectionsToggle').addEventListener('click', () => {
+    const open = !sectionsOpen();
+    if (open) safeStorage.set(SECTIONS_KEY, 'open'); else safeStorage.remove(SECTIONS_KEY);
+    applySections(open);
+    if (open) $('whoami').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   // ---------- Toast ----------
   let toastTimer = null;
