@@ -523,8 +523,8 @@ body.is-owner .contact-btn.owner-only { display: grid !important; }
 body:not(.is-owner) .tabbar, body:not(.is-owner) #panel-card, body:not(.is-owner) #panel-whatsapp, body:not(.is-owner) #qrAgency { display: none !important; }
 /* Boutons « Ajouter à mes contacts » et « Prendre rendez-vous » : seulement chez l'interlocuteur */
 body.is-owner .cta { display: none !important; }
-/* Sur mon interface : Qui suis-je, Réalisations et Contacts repliés par défaut, réouverts d'un clic */
-body.is-owner.sections-closed #whoami, body.is-owner.sections-closed #works, body.is-owner.sections-closed #links { display: none !important; }
+/* Sur mon interface : Qui suis-je, Réalisations, Contacts et Mes outils repliés par défaut, réouverts d'un clic */
+body.is-owner.sections-closed #whoami, body.is-owner.sections-closed #works, body.is-owner.sections-closed #links, body.is-owner.sections-closed #ownerTools { display: none !important; }
 .sections-toggle { display: none; width: 100%; align-items: center; justify-content: center; gap: 8px; padding: 14px 18px; border-radius: 9999px;
   border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.1); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   color: #fff; font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; touch-action: manipulation; transition: transform .2s, background .2s; }
@@ -532,7 +532,7 @@ body.is-owner .sections-toggle { display: flex; }
 .sections-toggle:active { transform: scale(.97); }
 .sections-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s var(--ease-out); }
 .sections-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-body.is-owner:not(.sections-closed) #whoami, body.is-owner:not(.sections-closed) #works, body.is-owner:not(.sections-closed) #links { animation: rise .5s var(--ease-out) backwards; }
+body.is-owner:not(.sections-closed) #whoami, body.is-owner:not(.sections-closed) #works, body.is-owner:not(.sections-closed) #links, body.is-owner:not(.sections-closed) #ownerTools { animation: rise .5s var(--ease-out) backwards; }
 /* L'interlocuteur garde seulement le partage de la présentation via WhatsApp */
 body:not(.is-owner) #panel-agence { display: grid !important; grid-template-columns: 48px 1fr; grid-template-rows: auto; align-items: center; }
 body:not(.is-owner) #panel-agence .wa-share { grid-column: 1; grid-row: 1; align-self: center; }
@@ -726,7 +726,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
   </div>
 
   <!-- Mon interface : replier / déplier les rubriques de présentation -->
-  <button class="sections-toggle" id="sectionsToggle" type="button" aria-controls="whoami works links" aria-expanded="false">
+  <button class="sections-toggle" id="sectionsToggle" type="button" aria-controls="whoami works links ownerTools" aria-expanded="false">
     <span id="sectionsToggleLabel"></span>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
   </button>
@@ -756,7 +756,7 @@ body:not(.is-owner) #panel-agence .caption { grid-column: 2; grid-row: 1; }
   <nav class="links play" id="links" data-i18n-aria="links.aria"></nav>
 
   <!-- Outils du propriétaire (visibles avec ?moi) -->
-  <section class="owner owner-only" aria-labelledby="ownerTitle">
+  <section class="owner owner-only" id="ownerTools" aria-labelledby="ownerTitle">
     <p class="works-label" id="ownerTitle" data-i18n="owner.title"></p>
     <div class="owner-grid">
       <button class="tool" type="button" id="salonBtn"><span data-i18n="owner.salon"></span></button>
